@@ -1,0 +1,702 @@
+ResellerKey,NombreNegocio,TipoNegocio,AñoApertura,IngresoAnualEmpresa,Banco,Ciudad,País,Volumen_Ventas,Promedio_Orden,Cantidad_Ordenes,Descuentos_Totales,Ordenes_Unicas,Vendedores_Diferentes,Antigüedad_Años,Promedio_Descuento_%,Venta_Neta,Rentabilidad_Relativa
+1,A Bike Store,Value Added Reseller,1974,30000.0,International Bank,Seattle,United States,85177.0812,1166.8093315068493,73,0.0,4,1,52,0.0,85177.0812,283.92
+2,Progressive Sports,Specialty Bike Shop,1976,80000.0,International Security,Renton,United States,25199.4994,359.99284857142857,70,5.2882,8,1,50,0.02,25194.2112,31.49
+3,Advanced Bike Components,Warehouse,1978,150000.0,Primary International,Irving,United States,361999.0583,918.779335786802,394,1132.3236,12,2,48,0.31,360866.7347,240.58
+4,Modular Cycle Systems,Value Added Reseller,1980,30000.0,United Security,Austin,United States,586524.9474,2495.8508399999996,235,218.8546,8,2,46,0.04,586306.0928,1954.35
+5,Metropolitan Sports Supply,Specialty Bike Shop,1982,80000.0,Primary Bank & Reserve,Fremont,United States,86177.84700000001,1013.8570235294119,85,1.46,8,1,44,0.0,86176.387,107.72
+6,Aerobic Exercise Company,Warehouse,1984,150000.0,Guardian Bank,Camarillo,United States,2676.654,267.6654,10,0.0,4,1,42,0.0,2676.654,1.78
+7,Associated Bikes,Value Added Reseller,1986,30000.0,Reserve Security,Salt Lake City,United States,7780.3387999999995,486.27117499999997,16,0.0,4,2,40,0.0,7780.3387999999995,25.93
+8,Exemplary Cycles,Specialty Bike Shop,1988,80000.0,International Bank,Miami,United States,22181.7291,715.5396483870968,31,341.0514,4,1,38,1.54,21840.6777,27.3
+9,Tandem Bicycle Store,Warehouse,1990,150000.0,International Security,Millington,United States,12634.9793,421.1659766666667,30,45.1992,7,1,36,0.36,12589.780100000002,8.39
+10,Rural Cycle Emporium,Value Added Reseller,1992,80000.0,Primary International,Burnaby,Canada,443861.8244,1662.4038367041198,267,1528.6316,8,1,34,0.34,442333.19279999996,552.92
+11,Sharp Bikes,Specialty Bike Shop,1994,80000.0,United Security,Toronto,Canada,48761.856,2566.4134736842107,19,0.0,4,1,32,0.0,48761.856,60.95
+12,Bikes and Motorbikes,Warehouse,1996,150000.0,Primary Bank & Reserve,Toronto,Canada,249295.5484,993.2093561752988,251,3721.5463,8,1,30,1.49,245574.0021,163.72
+13,Country Parts Shop,Value Added Reseller,1998,80000.0,Guardian Bank,Les Ulis,France,0.0,0.0,1,0.0,0,0,28,,0.0,0.0
+14,Bicycle Warehouse Inc.,Specialty Bike Shop,2000,100000.0,Reserve Security,Frankfurt am Main,Germany,5426.7937999999995,139.14855897435896,39,9.7426,6,1,26,0.18,5417.0512,5.42
+15,Budget Toy Store,Warehouse,2002,300000.0,International Bank,Lavender Bay,Australia,145380.1284,1109.7719725190839,131,135.5976,4,1,24,0.09,145244.53079999998,48.41
+16,Bulk Discount Store,Value Added Reseller,2004,80000.0,International Security,London,United Kingdom,474401.8528,1433.238225981873,331,13.4373,8,2,22,0.0,474388.4155,592.99
+17,Trusted Catalog Store,Specialty Bike Shop,2005,100000.0,Primary International,Newport News,United States,151331.0557,1455.1063048076924,104,74.307,12,2,21,0.05,151256.7487,151.26
+18,Catalog Store,Warehouse,2003,300000.0,United Security,Zeeland,United States,373658.4657,1465.3273164705881,255,45.1992,12,2,23,0.01,373613.2665,124.54
+19,Center Cycle Shop,Value Added Reseller,2004,100000.0,Primary Bank & Reserve,Bothell,United States,249.54,124.77,2,0.0,1,1,22,0.0,249.54,0.25
+20,Central Discount Store,Specialty Bike Shop,1975,100000.0,Guardian Bank,Kent,United States,109764.0707,1155.4112705263158,95,1484.443,12,1,51,1.35,108279.6277,108.28
+21,Chic Department Stores,Warehouse,2003,300000.0,Reserve Security,Irving,United States,293829.1868,1130.112256923077,260,287.8992,8,2,23,0.1,293541.28760000004,97.85
+22,Travel Systems,Value Added Reseller,1979,80000.0,International Bank,North Sioux City,United States,21339.3147,609.6947057142856,35,0.0,10,2,47,0.0,21339.3147,26.67
+23,Bike World,Specialty Bike Shop,2002,150000.0,International Security,San Ramon,United States,94534.8418,1016.5036752688171,93,61.2574,8,1,24,0.06,94473.58439999999,62.98
+24,Eastside Department Store,Warehouse,1983,300000.0,Primary International,Union City,United States,636226.4703,1586.5996765586035,401,9336.4692,8,1,43,1.47,626890.0011,208.96
+25,Coalition Bike Company,Value Added Reseller,2001,80000.0,United Security,El Segundo,United States,14175.7189,262.51331296296297,54,45.1992,8,1,25,0.32,14130.5197,17.66
+26,Stylish Department Stores,Specialty Bike Shop,1987,150000.0,Primary Bank & Reserve,Miami,United States,11250.2604,803.5900285714285,14,0.0,3,1,39,0.0,11250.2604,7.5
+27,Sports Sales and Rental,Warehouse,2000,300000.0,Guardian Bank,Millington,United States,154348.98859999998,3507.9315590909086,44,0.0,9,1,26,0.0,154348.98859999998,51.45
+28,Commuter Bicycle Store,Value Added Reseller,1991,80000.0,Reserve Security,Toronto,Canada,2999.466,149.9733,20,0.0,4,1,35,0.0,2999.466,3.75
+29,Cross-Country Riding Supplies,Specialty Bike Shop,1999,150000.0,International Bank,Chalk Riber,Canada,69150.3094,2766.012376,25,0.0,4,1,27,0.0,69150.3094,46.1
+30,Cycle Merchants,Warehouse,1995,300000.0,International Security,Quebec,Canada,6287.7839,369.8696411764706,17,0.0,8,1,31,0.0,6287.7839,2.1
+31,Wheels Inc.,Value Added Reseller,1998,80000.0,Primary International,Paris,France,2074.698,691.5659999999999,3,0.0,2,1,28,0.0,2074.698,2.59
+32,Precision Gears Inc.,Specialty Bike Shop,1999,150000.0,United Security,Stuttgart,Germany,0.0,0.0,1,0.0,0,0,27,,0.0,0.0
+33,Global Sports Outlet,Warehouse,1997,300000.0,Primary Bank & Reserve,Lavender Bay,Australia,4257.6168,532.2021,8,45.1992,4,1,29,1.06,4212.4176,1.4
+34,Cycles Wholesaler & Mfg.,Value Added Reseller,2003,80000.0,Guardian Bank,Warrington,United Kingdom,103282.8153,993.1039932692308,104,1314.0973,4,1,23,1.27,101968.71800000001,127.46
+35,Economic Parts Supply,Specialty Bike Shop,1996,150000.0,Reserve Security,West Kingston,United States,0.0,0.0,1,0.0,0,0,30,,0.0,0.0
+36,Exotic Bikes,Warehouse,2002,300000.0,International Bank,South Bend,United States,70893.8461,1143.4491306451612,62,0.0,10,2,24,0.0,70893.8461,23.63
+37,Two Bike Shops,Value Added Reseller,1995,80000.0,International Security,Puyallup,United States,7860.6248,655.0520666666666,12,0.0,8,2,31,0.0,7860.6248,9.83
+38,Finer Mart,Specialty Bike Shop,2001,150000.0,Primary International,Billings,United States,9530.0235,794.1686249999999,12,200.43449999999999,4,2,25,2.1,9329.589,6.22
+39,Fitness Hotel,Warehouse,1994,300000.0,United Security,Edina,United States,10598.5425,529.9271249999999,20,0.0,8,2,32,0.0,10598.5425,3.53
+40,Journey Sporting Goods,Value Added Reseller,2000,80000.0,Primary Bank & Reserve,Laredo,United States,175502.1574,3375.0414884615384,52,1.5428,4,1,26,0.0,175500.6146,219.38
+41,Distant Inn,Specialty Bike Shop,1993,150000.0,Guardian Bank,Milpitas,United States,60119.315,626.2428645833334,96,268.9566,8,1,33,0.45,59850.358400000005,39.9
+42,Healthy Activity Store,Warehouse,1999,300000.0,Reserve Security,Newport Beach,United States,0.0,0.0,1,0.0,0,0,27,,0.0,0.0
+43,Frugal Bike Shop,Value Added Reseller,1992,80000.0,International Bank,Salt Lake City,United States,268660.7966,1392.024852849741,193,448.83729999999997,8,1,34,0.17,268211.9593,335.26
+44,Games and Sport Supply Company,Specialty Bike Shop,1998,150000.0,International Security,Huntsville,United States,18055.392,2006.1546666666666,9,0.0,4,1,28,0.0,18055.392,12.04
+45,Every Bike Shop,Warehouse,1991,300000.0,Primary International,La Vergne,United States,223285.3949,1213.5075809782609,184,0.0,12,1,35,0.0,223285.3949,74.43
+46,Gear-Shift Bikes Limited,Value Added Reseller,1997,80000.0,United Security,Calgary,Canada,202.332,202.332,1,0.0,1,1,29,0.0,202.332,0.25
+47,Greater Bike Store,Specialty Bike Shop,1990,150000.0,Primary Bank & Reserve,Toronto,Canada,94372.203,1310.7250416666666,72,2982.6476000000002,12,3,36,3.16,91389.5554,60.93
+48,Grand Industries,Warehouse,1996,300000.0,Guardian Bank,Montreal,Canada,141941.6478,1843.3980233766235,77,1915.4008,4,1,30,1.35,140026.247,46.68
+49,Neighborhood Bicycle Storehouse,Value Added Reseller,1989,80000.0,Reserve Security,Roncq,France,560.352,80.0502857142857,7,0.0,3,1,37,0.0,560.352,0.7
+50,Hometown Riding Supplies,Specialty Bike Shop,1995,150000.0,International Bank,Berlin,Germany,144.0,144.0,1,0.0,1,1,31,0.0,144.0,0.1
+51,Ideal Components,Warehouse,1988,300000.0,International Security,Cloverdale,Australia,6678.108,2226.036,3,0.0,3,1,38,0.0,6678.108,2.23
+52,Instruments and Parts Company,Value Added Reseller,1994,30000.0,Primary International,Gloucestershire,United Kingdom,201888.6635,1615.109308,125,2738.1207,4,1,32,1.36,199150.5428,663.84
+53,Incomparable Bicycle Store,Specialty Bike Shop,1987,150000.0,United Security,Norwood,United States,24342.4729,1159.1653761904763,21,50.1086,4,1,39,0.21,24292.3643,16.19
+54,Larger Cycle Shop,Warehouse,1993,300000.0,Primary Bank & Reserve,Melville,United States,537528.0959,1115.2035184647302,482,1215.4704,12,2,33,0.23,536312.6255,178.77
+55,Kickstands and Accessories Company,Value Added Reseller,1986,30000.0,Guardian Bank,Medford,United States,115533.2761,1079.7502439252337,107,1133.0806,4,1,40,0.98,114400.1955,381.33
+56,Latest Accessories Sales,Specialty Bike Shop,1992,150000.0,Reserve Security,Portland,United States,16169.8899,1243.8376846153847,13,70.4691,5,1,34,0.44,16099.4208,10.73
+57,Leading Sales & Repair,Warehouse,1985,300000.0,International Bank,West Chicago,United States,146233.55980000002,1419.7432990291263,103,1.2033,4,1,41,0.0,146232.35650000002,48.74
+58,Largest Bike Store,Value Added Reseller,1991,30000.0,International Security,Chicago,United States,1938.9202,242.365025,8,0.0,5,2,35,0.0,1938.9202,6.46
+59,Locks Company,Specialty Bike Shop,1984,150000.0,Primary International,Visalia,United States,43699.0953,993.1612568181819,44,1645.4399999999998,4,1,42,3.77,42053.6553,28.04
+60,Main Bicycle Services,Warehouse,1990,300000.0,United Security,Hayward,United States,0.0,0.0,1,0.0,0,0,36,,0.0,0.0
+61,Many Bikes Store,Value Added Reseller,1983,30000.0,Primary Bank & Reserve,Fullerton,United States,349342.1078,1160.6050093023255,301,714.1294,8,1,43,0.2,348627.9784,1162.09
+62,Manufacturers Inc,Specialty Bike Shop,1989,150000.0,Guardian Bank,Nashville,United States,66265.5107,907.7467219178083,73,70.4691,8,1,37,0.11,66195.0416,44.13
+63,Metro Bike Mart,Warehouse,1982,300000.0,Reserve Security,Greensboro,United States,149121.222,1035.5640416666668,144,393.7936,11,1,44,0.26,148727.4284,49.58
+64,Metal Clearing House,Value Added Reseller,1988,30000.0,International Bank,Toronto,Canada,91879.1241,928.0719606060607,99,2026.8910999999998,4,1,38,2.21,89852.23300000001,299.51
+65,Metro Manufacturing,Specialty Bike Shop,1981,150000.0,International Security,Weston,Canada,52301.5365,637.8236158536586,82,5.2882,8,1,45,0.01,52296.2483,34.86
+66,Neighborhood Store,Warehouse,1987,300000.0,Primary International,Burnaby,Canada,112263.7267,738.5771493421053,152,943.4884000000001,4,1,39,0.84,111320.2383,37.11
+67,Self-Contained Cycle Parts Company,Value Added Reseller,1980,30000.0,United Security,Verrieres Le Buisson,France,4456.5315,495.17016666666666,9,0.0,7,2,46,0.0,4456.5315,14.86
+68,North Bike Company,Specialty Bike Shop,1986,150000.0,Primary Bank & Reserve,Muehlheim,Germany,22090.0415,394.46502678571426,56,4.9445,7,1,40,0.02,22085.096999999998,14.72
+69,Online Bike Catalog,Warehouse,1979,300000.0,Guardian Bank,Lavender Bay,Australia,2850.498,407.214,7,0.0,4,2,47,0.0,2850.498,0.95
+70,Outdoor Aerobic Systems Company,Value Added Reseller,1985,30000.0,Reserve Security,London,United Kingdom,3288.918,1096.306,3,0.0,3,2,41,0.0,3288.918,10.96
+71,Outdoor Distributors,Specialty Bike Shop,1978,150000.0,International Bank,Farmington,United States,0.0,0.0,1,0.0,0,0,48,,0.0,0.0
+72,Outdoor Equipment Store,Warehouse,1984,300000.0,International Security,Nashua,United States,746317.5292999999,2247.9443653614458,332,5315.3283,8,2,42,0.71,741002.2009999999,247.0
+73,Outdoor Sports Supply,Value Added Reseller,1977,30000.0,Primary International,North Bend,United States,162313.2916,3005.801696296296,54,6.0249,7,2,49,0.0,162307.2667,541.02
+74,Parcel Express Delivery Service,Specialty Bike Shop,1983,150000.0,United Security,Portland,United States,419.4589,419.4589,1,0.0,1,1,43,0.0,419.4589,0.28
+75,Paint Supply,Warehouse,1976,300000.0,Primary Bank & Reserve,Garland,United States,395867.2728,1052.8384914893616,376,4624.7873,12,2,50,1.17,391242.48549999995,130.41
+76,Out-of-the-Way Hotels,Value Added Reseller,1982,30000.0,Guardian Bank,Wood Dale,United States,0.0,0.0,1,0.0,0,0,44,,0.0,0.0
+77,Mechanical Products Ltd.,Specialty Bike Shop,1975,150000.0,Reserve Security,San Diego,United States,41195.5525,396.11108173076923,104,140.9382,8,1,51,0.34,41054.6143,27.37
+78,Preferred Bikes,Warehouse,1981,300000.0,International Bank,Ontario,United States,413054.8167,1259.3134655487806,328,1022.2497,8,1,45,0.25,412032.56700000004,137.34
+79,Reasonable Bicycle Sales,Value Added Reseller,1974,30000.0,International Security,Greeley,United States,572035.1121,1738.7085474164135,329,524.6229000000001,8,1,52,0.09,571510.4892000001,1905.03
+80,Racks and Security Systems,Specialty Bike Shop,1980,150000.0,Primary International,Sunrise,United States,10135.8348,1689.3058,6,381.4512,4,1,46,3.76,9754.383600000001,6.5
+81,Rally Day Mall,Warehouse,1991,300000.0,United Security,Miami,United States,334662.9861,934.8128103351954,358,1752.9476,8,1,35,0.52,332910.03849999997,110.97
+82,Refined Department Stores,Value Added Reseller,1979,30000.0,Primary Bank & Reserve,Vancouver,Canada,0.0,0.0,1,0.0,0,0,47,,0.0,0.0
+83,Requisite Part Supply,Specialty Bike Shop,1992,150000.0,Guardian Bank,Ottawa,Canada,36649.9908,1357.4070666666667,27,0.0,4,1,34,0.0,36649.9908,24.43
+84,Rewarding Activities Company,Warehouse,1978,300000.0,Reserve Security,Etobicoke,Canada,482738.705,1107.198864678899,436,586.3772,12,1,48,0.12,482152.3278,160.72
+85,Roadway Bicycle Supply,Value Added Reseller,1974,80000.0,International Bank,Courbevoie,France,436921.6551,3013.252793793103,145,6782.8814999999995,4,1,52,1.55,430138.77359999996,537.67
+86,Bicycle Exporters,Specialty Bike Shop,1976,150000.0,International Security,Essen,Germany,30648.094,806.5287894736842,38,391.15999999999997,4,1,50,1.28,30256.934,20.17
+87,Rich Department Store,Warehouse,1978,300000.0,Primary International,Lane Cove,Australia,148996.5063,2041.0480315068494,73,5668.2712,4,1,48,3.8,143328.23510000002,47.78
+88,Closest Bicycle Store,Value Added Reseller,1980,80000.0,United Security,Milton Keynes,United Kingdom,117491.42480000001,1004.2002119658121,117,363.7573,4,2,46,0.31,117127.66750000001,146.41
+89,Riverside Company,Specialty Bike Shop,1982,150000.0,Primary Bank & Reserve,Oberlin,United States,31960.3362,940.0098882352942,34,291.5182,7,2,44,0.91,31668.818000000003,21.11
+90,Sales and Supply Company,Warehouse,1984,300000.0,Guardian Bank,Chantilly,United States,416702.7291,1370.7326615131578,304,2358.5762,8,3,42,0.57,414344.1529,138.11
+91,Scooters and Bikes Store,Value Added Reseller,1986,80000.0,Reserve Security,Beaverton,United States,193258.6708,1823.1950075471698,106,0.0,4,1,40,0.0,193258.6708,241.57
+92,Sports Commodities,Specialty Bike Shop,1988,150000.0,International Bank,Woodinville,United States,44945.467599999996,2042.9758,22,1189.9964,4,1,38,2.65,43755.4712,29.17
+93,Stationary Bikes and Stands,Warehouse,1990,300000.0,International Security,Round Rock,United States,61616.5168,821.5535573333333,75,0.0,4,1,36,0.0,61616.5168,20.54
+94,Specialty Sports Store,Value Added Reseller,1992,80000.0,Primary International,Fort Worth,United States,3531.504,235.43359999999998,15,0.0,8,2,34,0.0,3531.504,4.41
+95,Rural Department Store,Specialty Bike Shop,1994,150000.0,United Security,Pleasanton,United States,26844.251,1118.5104583333334,24,672.394,4,1,32,2.5,26171.857,17.45
+96,More Bikes!,Warehouse,1996,300000.0,Primary Bank & Reserve,Santa Ana,United States,7719.6876,1286.6146,6,0.0,3,1,30,0.0,7719.6876,2.57
+97,Mountain Bike Center,Value Added Reseller,1998,80000.0,Guardian Bank,Newark,United States,456739.4746,1791.135194509804,255,142.2939,8,1,28,0.03,456597.1807,570.75
+98,Superlative Bikes,Specialty Bike Shop,2000,150000.0,Reserve Security,Miami,United States,25242.5317,647.2444025641025,39,0.0,8,1,26,0.0,25242.5317,16.83
+99,Unified Sports Company,Warehouse,2002,300000.0,International Bank,Sarasota,United States,165815.3344,2909.0409543859646,57,45.1992,11,1,24,0.03,165770.1352,55.26
+100,Up-To-Date Sports,Value Added Reseller,2004,100000.0,International Security,Markham,Canada,125793.7992,1093.859123478261,115,56.565599999999996,4,1,22,0.04,125737.23359999999,125.74
+101,Urban Sports Emporium,Specialty Bike Shop,2005,100000.0,Primary International,Toronto,Canada,35248.765,342.2210194174757,103,0.0,8,1,21,0.0,35248.765,35.25
+102,National Manufacturing,Warehouse,2003,300000.0,United Security,Toronto,Canada,153402.3663,1394.5669663636363,110,0.0,8,1,23,0.0,153402.3663,51.13
+103,The Bike Outlet,Value Added Reseller,2004,80000.0,Primary Bank & Reserve,Pantin,France,105389.106,1053.89106,100,2418.0512,4,2,22,2.29,102971.0548,128.71
+104,Very Best Sports Supply,Specialty Bike Shop,1975,100000.0,Guardian Bank,Duesseldorf,Germany,12240.162,408.0054,30,0.0,7,1,51,0.0,12240.162,12.24
+105,Volume Bike Sellers,Warehouse,2003,300000.0,Reserve Security,Alexandria,Australia,0.0,0.0,1,0.0,0,0,23,,0.0,0.0
+106,West Side Mart,Value Added Reseller,1979,80000.0,International Bank,Wokingham,United Kingdom,340.15200000000004,113.38400000000001,3,0.0,3,1,47,0.0,340.15200000000004,0.43
+107,Wholesale Bikes,Specialty Bike Shop,2002,100000.0,International Security,Randolph,United States,41565.9496,681.4090098360656,61,0.0,12,3,24,0.0,41565.9496,41.57
+108,Wheelsets Storehouse,Warehouse,1983,300000.0,Primary International,Kittery,United States,220888.849,869.6411377952755,254,1937.0067999999999,8,2,43,0.88,218951.84219999998,72.98
+109,Travel Sports,Value Added Reseller,2001,80000.0,United Security,Issaquah,United States,161109.3682,976.4204133333333,165,481.0087,4,1,25,0.3,160628.3595,200.79
+110,Vintage Sport Boutique,Value Added Reseller,1974,30000.0,Primary Bank & Reserve,Idaho Falls,United States,213751.9969,1464.0547732876712,146,2647.6124,4,1,52,1.24,211104.3845,703.68
+111,Westside Cycle Store,Specialty Bike Shop,1976,80000.0,Guardian Bank,Elgin,United States,2414.8467,241.48467,10,0.0,4,1,50,0.0,2414.8467,3.02
+112,Town Industries,Warehouse,1978,150000.0,Reserve Security,Dallas,United States,9969.0468,1993.80936,5,381.4512,3,1,48,3.83,9587.5956,6.39
+113,Trendy Department Stores,Value Added Reseller,1980,30000.0,International Bank,Fontana,United States,4636.4220000000005,662.3460000000001,7,0.0,4,1,46,0.0,4636.4220000000005,15.45
+114,Two Wheels Cycle Store,Specialty Bike Shop,1982,80000.0,International Security,San Francisco,United States,22340.7593,930.8649708333334,24,0.0,4,1,44,0.0,22340.7593,27.93
+115,Security Racks and Locks Wholesalers,Warehouse,1984,150000.0,Primary International,Sparks,United States,5040.2241,420.01867500000003,12,45.1992,8,2,42,0.9,4995.0249,3.33
+116,Retirement Activities Association,Value Added Reseller,1986,30000.0,United Security,Atlanta,United States,1060.1100000000001,265.02750000000003,4,0.0,4,2,40,0.0,1060.1100000000001,3.53
+117,Pedals Warehouse,Specialty Bike Shop,1988,80000.0,Primary Bank & Reserve,Suwanee,United States,2845.7808999999997,355.72261249999997,8,0.0,6,1,38,0.0,2845.7808999999997,3.56
+118,Rapid Bikes,Warehouse,1990,150000.0,Guardian Bank,Toronto,Canada,397553.2712,891.3750475336324,446,4720.450699999999,12,2,36,1.19,392832.82050000003,261.89
+119,Red Bicycle Company,Value Added Reseller,1992,80000.0,Reserve Security,Pnot-Rouge,Canada,392495.8789,1784.0721768181818,220,212.2609,12,2,34,0.05,392283.618,490.35
+120,Machines & Cycles Store,Specialty Bike Shop,1994,80000.0,International Bank,Montreal,Canada,46616.6681,847.5757836363637,55,1013.4454,4,2,32,2.17,45603.222700000006,57.0
+121,Metro Sports Equipment,Warehouse,1996,150000.0,International Security,Saint Ouen,France,99968.7104,854.4334222222221,117,32.7203,7,1,30,0.03,99935.9901,66.62
+122,Off-Price Bike Center,Value Added Reseller,1998,80000.0,Primary International,Berlin,Germany,1847.0629,461.765725,4,50.1086,4,2,28,2.71,1796.9542999999999,2.25
+123,First Supplies,Specialty Bike Shop,2000,100000.0,United Security,North Ryde,Australia,30845.6093,811.7265605263158,38,631.9943999999999,4,1,26,2.05,30213.6149,30.21
+124,Nearby Sporting Goods,Warehouse,2002,300000.0,Primary Bank & Reserve,W. York,United Kingdom,7695.7047,1539.14094,5,0.0,5,1,24,0.0,7695.7047,2.57
+125,Immediate Repair Shop,Value Added Reseller,2004,80000.0,Guardian Bank,Stamford,United States,288827.1098,1458.7227767676766,198,210.57209999999998,8,2,22,0.07,288616.5377,360.77
+126,Famous Bike Sales and Service,Specialty Bike Shop,2005,100000.0,Reserve Security,Endicott,United States,37289.1751,573.6796169230769,65,0.0,11,3,21,0.0,37289.1751,37.29
+127,Front Sporting Goods,Warehouse,2003,300000.0,International Bank,Redmond,United States,130949.0946,723.4756607734806,181,46.8602,4,2,23,0.04,130902.2344,43.63
+128,Demand Distributors,Value Added Reseller,2004,100000.0,International Security,Wenatchee,United States,4204.0294,382.1844909090909,11,0.0,6,1,22,0.0,4204.0294,4.2
+129,Discount Bicycle Specialists,Specialty Bike Shop,1975,100000.0,Primary International,Wood Dale,United States,419.4589,419.4589,1,0.0,1,1,51,0.0,419.4589,0.42
+130,Elite Bikes,Warehouse,2003,300000.0,United Security,Dallas,United States,179831.3507,951.4886280423281,189,164.2117,4,2,23,0.09,179667.139,59.89
+131,Eighth Bike Store,Value Added Reseller,1979,80000.0,Primary Bank & Reserve,El Segundo,United States,107115.3315,1050.1503088235295,102,1996.2004,4,1,47,1.86,105119.1311,131.4
+132,Another Sporting Goods Company,Specialty Bike Shop,2002,150000.0,Guardian Bank,Westminster,United States,0.0,0.0,1,0.0,0,0,24,,0.0,0.0
+133,Commercial Sporting Goods,Warehouse,1983,300000.0,Reserve Security,Modesto,United States,268209.286,1434.274256684492,187,706.3124,4,1,43,0.26,267502.9736,89.17
+134,Budget Bike Company,Value Added Reseller,2001,80000.0,International Bank,Millington,United States,1066.446,355.48199999999997,3,0.0,3,1,25,0.0,1066.446,1.33
+135,Wonderful Bikes Inc.,Specialty Bike Shop,1987,150000.0,International Security,Memphis,United States,47318.0679,876.2605166666667,54,160.766,4,1,39,0.34,47157.3019,31.44
+136,Wholesale Parts,Warehouse,2000,300000.0,Primary International,Calgary,Canada,71252.8201,1207.6749169491525,59,0.0,4,1,26,0.0,71252.8201,23.75
+137,Transportation Options,Value Added Reseller,1991,80000.0,United Security,Calgary,Canada,3975.272,567.896,7,0.0,5,2,35,0.0,3975.272,4.97
+138,South Bike Company,Specialty Bike Shop,1999,150000.0,Primary Bank & Reserve,Vancouver,Canada,61696.5641,949.1779092307693,65,682.103,4,2,27,1.11,61014.4611,40.68
+139,Steel Inc.,Warehouse,1995,300000.0,Guardian Bank,Colombes,France,147554.8323,633.2825420600859,233,1157.0379,8,1,31,0.78,146397.7944,48.8
+140,Teen Discount Store,Value Added Reseller,1998,80000.0,Reserve Security,Bonn,Germany,0.0,0.0,1,0.0,0,0,28,,0.0,0.0
+141,Rental Gallery,Specialty Bike Shop,1999,150000.0,International Bank,Lavender Bay,Australia,9601.968,266.72133333333335,36,0.0,4,2,27,0.0,9601.968,6.4
+142,Riding Cycles,Warehouse,1997,300000.0,International Security,Liverpool,United Kingdom,282701.3222,1536.420229347826,184,1683.096,4,1,29,0.6,281018.2262,93.67
+143,Modern Bike Store,Value Added Reseller,2003,80000.0,Primary International,East Haven,United States,94374.0022,1110.2823788235294,85,0.0,9,2,23,0.0,94374.0022,117.97
+144,Only Bikes and Accessories,Specialty Bike Shop,1996,150000.0,United Security,New York,United States,42676.973999999995,2845.1315999999997,15,0.0,4,1,30,0.0,42676.973999999995,28.45
+145,Raw Materials Inc,Warehouse,2002,300000.0,Primary Bank & Reserve,Redmond,United States,153310.57869999998,2395.4777921874997,64,0.0,4,1,24,0.0,153310.57869999998,51.1
+146,Latest Sports Equipment,Value Added Reseller,1995,80000.0,Guardian Bank,Seattle,United States,724299.6367,2181.625411746988,332,1639.5398,12,1,31,0.23,722660.0969,903.33
+147,Local Hardware Factory,Specialty Bike Shop,2001,150000.0,Reserve Security,Chicago,United States,41816.7177,1306.772428125,32,0.0,4,2,25,0.0,41816.7177,27.88
+148,Lots of Bikes Storehouse,Warehouse,1994,300000.0,International Bank,Carol Stream,United States,3385.3678,564.2279666666667,6,0.0,5,2,32,0.0,3385.3678,1.13
+149,Initial Bike Company,Value Added Reseller,2000,80000.0,International Security,Westminster,United States,284305.6301,1076.915265530303,264,587.0117,8,2,26,0.21,283718.61840000004,354.65
+150,Fleet Bikes,Specialty Bike Shop,1993,150000.0,Primary International,Stockton,United States,6417.1108,1069.5184666666667,6,0.0,3,1,33,0.0,6417.1108,4.28
+151,Futuristic Bikes,Warehouse,1999,300000.0,United Security,Culver City,United States,5776.9527,288.84763499999997,20,0.0,7,1,27,0.0,5776.9527,1.93
+152,Distance Bikes,Value Added Reseller,1992,80000.0,Primary Bank & Reserve,Clarkston,United States,3611.2394999999997,515.8913571428571,7,0.0,6,1,34,0.0,3611.2394999999997,4.51
+153,Widget Bicycle Specialists,Specialty Bike Shop,1998,150000.0,Guardian Bank,Clearwater,United States,323.994,323.994,1,0.0,1,1,28,0.0,323.994,0.22
+154,Camping and Sports Store,Warehouse,1991,300000.0,Reserve Security,Vancouver,Canada,343349.7835,2814.3424877049183,122,10419.683299999999,4,1,35,3.03,332930.10020000004,110.98
+155,Corner Bicycle Supply,Value Added Reseller,1997,80000.0,International Bank,Toronto,Canada,787773.0436,1836.3008009324008,429,35.791399999999996,12,2,29,0.0,787737.2522,984.67
+156,Metal Processing Company,Specialty Bike Shop,1990,150000.0,International Security,Montreal,Canada,65140.3868,458.73511830985916,142,11.4827,12,1,36,0.02,65128.9041,43.42
+157,Ace Bicycle Supply,Warehouse,1996,300000.0,Primary International,Paris,France,3749.1338,624.8556333333333,6,0.0,6,2,30,0.0,3749.1338,1.25
+158,Rural Sporting Goods,Value Added Reseller,1989,80000.0,United Security,Bonn,Germany,0.0,0.0,1,0.0,0,0,37,,0.0,0.0
+159,Uncompromising Quality Co,Specialty Bike Shop,1995,150000.0,Primary Bank & Reserve,North Ryde,Australia,11676.336,1061.4850909090908,11,0.0,4,2,31,0.0,11676.336,7.78
+160,Vigorous Sports Store,Warehouse,1988,300000.0,Guardian Bank,Oxon,United Kingdom,7183.5787,598.6315583333334,12,0.0,7,1,38,0.0,7183.5787,2.39
+161,Weekend Tours,Value Added Reseller,1994,30000.0,Reserve Security,Fort Wayne,United States,90764.2081,1260.614001388889,72,0.0,8,2,32,0.0,90764.2081,302.55
+162,Tire Company,Specialty Bike Shop,1987,150000.0,International Bank,Warwick,United States,13657.5288,803.3840470588235,17,0.0,5,2,39,0.0,13657.5288,9.11
+163,Sports Merchandise,Warehouse,1993,300000.0,International Security,Klamath Falls,United States,147421.7514,2047.524325,72,2830.1932,4,1,33,1.92,144591.5582,48.2
+164,Suburban Cycle Shop,Value Added Reseller,1986,30000.0,Primary International,Troutdale,United States,78538.6919,3272.4454958333336,24,4.7025,7,1,40,0.01,78533.9894,261.78
+165,Third Bike Store,Specialty Bike Shop,1992,150000.0,United Security,Dallas,United States,18400.5905,438.1092976190476,42,0.0,8,2,34,0.0,18400.5905,12.27
+166,Fitness Toy Store,Warehouse,1985,300000.0,Primary Bank & Reserve,Garland,United States,727272.6494,2164.501932738095,336,4364.2139,12,2,41,0.6,722908.4355,240.97
+167,Farthermost Bike Shop,Value Added Reseller,1991,30000.0,Guardian Bank,Carson,United States,693502.4852,1643.3708180094786,422,642.9899,12,2,35,0.09,692859.4953,2309.53
+168,Economy Bikes Company,Specialty Bike Shop,1984,150000.0,Reserve Security,Bell Gardens,United States,6221.0526,1244.21052,5,0.0,3,1,42,0.0,6221.0526,4.15
+169,Downtown Hotel,Warehouse,1990,300000.0,International Bank,Fernley,United States,243014.55,4500.269444444444,54,11851.8402,4,1,36,4.88,231162.70979999998,77.05
+170,Excellent Riding Supplies,Value Added Reseller,1983,30000.0,International Security,Memphis,United States,853849.1795,2332.921255464481,366,1.46,12,1,43,0.0,853847.7195,2846.16
+171,Eighty Toy Stores,Specialty Bike Shop,1989,150000.0,Primary International,Mcdonough,United States,17433.196,601.1446896551724,29,2.5027999999999997,4,1,37,0.01,17430.6932,11.62
+172,Certified Sports Supply,Warehouse,1982,300000.0,United Security,Richmond,Canada,13427.694,1918.242,7,0.0,6,2,44,0.0,13427.694,4.48
+173,Sundry Sporting Goods,Value Added Reseller,1988,30000.0,Primary Bank & Reserve,Vancouver,Canada,384394.0156,1212.5994182965298,317,1.1471,12,2,38,0.0,384392.8685,1281.31
+174,Toy Manufacturing Inc,Specialty Bike Shop,1981,150000.0,Guardian Bank,Surrey,Canada,0.0,0.0,1,0.0,0,0,45,,0.0,0.0
+175,Registered Cycle Store,Warehouse,1987,300000.0,Reserve Security,Orleans,France,580222.3286,1318.6871104545455,440,2236.9912,8,1,39,0.39,577985.3374,192.66
+176,Rodeway Bike Store,Value Added Reseller,1980,30000.0,International Bank,Münster,Germany,132143.7064,800.8709478787879,165,326.4196,4,1,46,0.25,131817.2868,439.39
+177,Plastic Products Manufacturers,Specialty Bike Shop,1986,150000.0,International Security,Hawthorne,Australia,39071.476,1116.3278857142857,35,391.1601,4,1,40,1.0,38680.3159,25.79
+178,Rampart Amusement Company,Warehouse,1979,300000.0,Primary International,W. York,United Kingdom,5179.8108999999995,575.5345444444444,9,50.1086,4,1,47,0.97,5129.7023,1.71
+179,Fourth Bike Store,Value Added Reseller,1985,30000.0,United Security,Mentor,United States,126693.2424,736.5886186046512,172,1717.5628,4,1,41,1.36,124975.6796,416.59
+180,Full-Service Bike Store,Specialty Bike Shop,1978,150000.0,Primary Bank & Reserve,Pontiac,United States,51648.480899999995,1986.4800346153845,26,4746.8611,4,1,48,9.19,46901.61979999999,31.27
+181,Family Entertainment Center,Warehouse,1984,300000.0,Guardian Bank,Clackamas,United States,4708.4929,672.6418428571429,7,50.1086,4,1,42,1.06,4658.384300000001,1.55
+182,Another Bicycle Company,Value Added Reseller,1977,30000.0,Reserve Security,Milwaukie,United States,216653.6233,1230.9864960227274,176,3791.9662,4,1,49,1.75,212861.6571,709.54
+183,This Area Sporting Goods,Specialty Bike Shop,1983,150000.0,International Bank,Chicago,United States,44568.8113,990.4180288888889,45,5.2882,8,2,43,0.01,44563.5231,29.71
+184,Go-cart and Bike Specialists,Warehouse,1976,300000.0,International Security,Carrollton,United States,138416.1478,948.0558068493151,146,99.8455,4,2,50,0.07,138316.3023,46.11
+185,Weekend Bike Tours,Value Added Reseller,1982,30000.0,Primary International,San Jose,United States,1020.594,1020.594,1,0.0,1,1,44,0.0,1020.594,3.4
+186,Thrilling Bike Tours,Specialty Bike Shop,1975,150000.0,United Security,Santa Fe,United States,54331.8353,1025.1289679245283,53,631.9943,4,1,51,1.16,53699.841,35.8
+187,Trailblazing Sports,Warehouse,1981,300000.0,Primary Bank & Reserve,Cerritos,United States,372146.7266,1333.859235125448,279,4533.1979,12,1,45,1.22,367613.52869999997,122.54
+188,Variety Bike Outlet,Value Added Reseller,1974,30000.0,Guardian Bank,Miami,United States,0.0,0.0,1,0.0,0,0,52,,0.0,0.0
+189,Principal Bicycle Supply,Specialty Bike Shop,1980,150000.0,Reserve Security,Mobile,United States,0.0,0.0,1,0.0,0,0,46,,0.0,0.0
+190,Racing Partners,Warehouse,1991,300000.0,International Bank,Calgary,Canada,10044.0915,386.3112115384616,26,234.92669999999998,4,1,35,2.34,9809.1648,3.27
+191,Non-Slip Pedal Company,Value Added Reseller,1979,30000.0,International Security,Toronto,Canada,101871.2266,1289.5091974683544,79,0.0,9,2,47,0.0,101871.2266,339.57
+192,Nuts and Bolts Mfg.,Specialty Bike Shop,1992,150000.0,Primary International,Toronto,Canada,0.0,0.0,1,0.0,0,0,34,,0.0,0.0
+193,Perfect Toys,Warehouse,1978,300000.0,United Security,Colomiers,France,391040.5897,3179.191786178862,123,10681.604800000001,4,1,48,2.73,380358.98490000004,126.79
+194,Mechanical Brake Manufacturers,Value Added Reseller,1974,80000.0,Primary Bank & Reserve,München,Germany,0.0,0.0,1,0.0,0,0,52,,0.0,0.0
+195,Inexpensive Parts Shop,Specialty Bike Shop,1976,150000.0,Guardian Bank,North Sydney,Australia,10749.348,298.593,36,0.0,4,2,50,0.0,10749.348,7.17
+196,Exhibition Showroom,Warehouse,1978,300000.0,Reserve Security,Milton Keynes,United Kingdom,156957.1662,688.4086236842105,228,343.7758,4,1,48,0.22,156613.3904,52.2
+197,"Fabrikam Inc., West",Value Added Reseller,1980,80000.0,International Bank,Novi,United States,248368.8168,877.6283279151944,283,480.2205,8,2,46,0.19,247888.5963,309.86
+198,Field Trip Inc,Specialty Bike Shop,1982,150000.0,International Security,Southfield,United States,15005.0345,484.0333709677419,31,70.4691,8,2,44,0.47,14934.5654,9.96
+199,Authorized Bike Sales and Rental,Warehouse,1984,300000.0,Primary International,Renton,United States,148588.0527,1812.0494231707316,82,1633.5303,4,1,42,1.1,146954.5224,48.98
+200,Basic Bike Company,Value Added Reseller,1986,80000.0,United Security,Port Orchard,United States,13137.3691,486.56922592592593,27,0.0,8,1,40,0.0,13137.3691,16.42
+201,Unsurpassed Bikes,Specialty Bike Shop,1988,150000.0,Primary Bank & Reserve,Dallas,United States,21244.542,1011.6448571428572,21,0.0,4,1,38,0.0,21244.542,14.16
+202,Two-Seater Bikes,Warehouse,1990,300000.0,Guardian Bank,Plano,United States,2930.5488,732.6372,4,381.4512,3,1,36,13.02,2549.0976,0.85
+203,Separate Parts Corporation,Value Added Reseller,1992,80000.0,Reserve Security,Monrovia,United States,286972.0866,1070.7913679104477,268,156.078,8,1,34,0.05,286816.0086,358.52
+204,Traction Tire Company,Specialty Bike Shop,1994,150000.0,International Bank,Torrance,United States,0.0,0.0,1,0.0,0,0,32,,0.0,0.0
+205,Rally Master Company Inc,Warehouse,1996,300000.0,International Security,Chandler,United States,355141.9808,3228.563461818182,110,10388.0152,4,2,30,2.93,344753.9656,114.92
+206,New and Used Bicycles,Value Added Reseller,1998,80000.0,Primary International,Winston-Salem,United States,395413.1309,1300.701088486842,304,211.4073,12,1,28,0.05,395201.72359999997,494.0
+207,Lubricant and Grease Suppliers,Specialty Bike Shop,2000,150000.0,United Security,Rocky Mount,United States,53376.3911,643.0890493975903,83,64.6772,8,1,26,0.12,53311.7139,35.54
+208,Professional Cyclists,Warehouse,2002,300000.0,Primary Bank & Reserve,Toronto,Canada,21827.4207,1212.6344833333333,18,0.0,8,2,24,0.0,21827.4207,7.28
+209,Purple Bicycle Company,Value Added Reseller,2004,100000.0,Guardian Bank,Scarborough,Canada,0.0,0.0,1,0.0,0,0,22,,0.0,0.0
+210,Gasless Cycle Shop,Specialty Bike Shop,2005,100000.0,Reserve Security,Toronto,Canada,59958.0273,461.21559461538465,130,70.4691,12,1,21,0.12,59887.5582,59.89
+211,Sports Products Store,Warehouse,2003,300000.0,International Bank,Lieusaint,France,1732.734,346.54679999999996,5,0.0,4,1,23,0.0,1732.734,0.58
+212,Enterprise Center,Value Added Reseller,2004,80000.0,International Security,München,Germany,8582.946,536.434125,16,0.0,4,1,22,0.0,8582.946,10.73
+213,Fast Bike Works,Specialty Bike Shop,1975,100000.0,Primary International,South Melbourne,Australia,67406.0456,1497.9121244444443,45,1504.8229,4,1,51,2.23,65901.2227,65.9
+214,Exclusive Bicycle Mart,Warehouse,2003,300000.0,United Security,Lancaster,United Kingdom,4680.9267,668.7038142857143,7,0.0,6,2,23,0.0,4680.9267,1.56
+215,Eleventh Bike Store,Value Added Reseller,1979,80000.0,Primary Bank & Reserve,Westport,United States,57.6808,57.6808,1,0.0,1,1,47,0.0,57.6808,0.07
+216,Painters Bicycle Specialists,Specialty Bike Shop,2002,100000.0,Guardian Bank,Waterbury,United States,107591.669,717.2777933333333,150,17.5297,12,2,24,0.02,107574.1393,107.57
+217,City Manufacturing,Warehouse,1983,300000.0,Reserve Security,Shelton,United States,5575.2477,557.52477,10,0.0,7,1,43,0.0,5575.2477,1.86
+218,Sure & Reliable Sporting Goods,Value Added Reseller,2001,80000.0,International Bank,Longview,United States,387118.3508,1697.887503508772,228,70.4691,8,1,25,0.02,387047.8817,483.81
+219,Extras Sporting Goods,Value Added Reseller,1974,30000.0,International Security,Chicago,United States,67.539,67.539,1,0.0,1,1,52,0.0,67.539,0.23
+220,Best o' Bikes,Specialty Bike Shop,1976,80000.0,Primary International,Saint Louis,United States,18520.2608,544.7135529411764,34,216.70569999999998,4,1,50,1.17,18303.5551,22.88
+221,Bike Dealers Association,Warehouse,1978,150000.0,United Security,Las Cruces,United States,429050.873,993.1733171296297,432,1561.5764000000001,12,2,48,0.36,427489.2966,284.99
+222,Sample Bike Store,Value Added Reseller,1980,30000.0,Primary Bank & Reserve,Denver,United States,87201.3143,1503.4709362068966,58,0.0,5,1,46,0.0,87201.3143,290.67
+223,Paints and Solvents Company,Specialty Bike Shop,1982,80000.0,Guardian Bank,Englewood,United States,58775.0691,1068.63762,55,341.0514,4,1,44,0.58,58434.017700000004,73.04
+224,Pedal Systems Company,Warehouse,1984,150000.0,Reserve Security,Florence,United States,1772.4316,443.1079,4,0.0,4,1,42,0.0,1772.4316,1.18
+225,Optimal Bikes,Value Added Reseller,1986,30000.0,International Bank,Campbellsville,United States,2254.7753,161.05537857142855,14,0.0,4,1,40,0.0,2254.7753,7.52
+226,Leisure Activities,Specialty Bike Shop,1988,80000.0,International Security,Hull,Canada,19151.57,832.6769565217392,23,0.0,4,1,38,0.0,19151.57,23.94
+227,"Health Spa, Limited",Warehouse,1990,150000.0,Primary International,Toronto,Canada,730798.7139,2076.132709943182,352,4436.9898,12,2,36,0.61,726361.7241,484.24
+228,Home Town Bike Store,Value Added Reseller,1992,80000.0,United Security,Ottawa,Canada,2225.328,317.904,7,0.0,4,1,34,0.0,2225.328,2.78
+229,Instant Cycle Store,Specialty Bike Shop,1994,80000.0,Primary Bank & Reserve,Colombes,France,8075.4331,448.63517222222225,18,0.0,6,1,32,0.0,8075.4331,10.09
+230,Global Bike Retailers,Warehouse,1996,150000.0,Guardian Bank,Bad Soden,Germany,337756.7319,1723.248632142857,196,5680.5444,4,1,30,1.68,332076.1875,221.38
+231,Helmets and Cycles,Value Added Reseller,1998,80000.0,Reserve Security,Lavender Bay,Australia,116300.9474,1029.2119238938053,113,1996.2003,4,1,28,1.72,114304.74710000001,142.88
+232,Exceptional Cycle Services,Specialty Bike Shop,2000,100000.0,International Bank,Basingstoke Hants,United Kingdom,22606.1047,551.3684073170732,41,784.1587999999999,4,1,26,3.47,21821.9459,21.82
+233,Fashionable Department Stores,Warehouse,2002,300000.0,International Security,New Hartford,United States,286645.1386,714.8257820448878,401,550.1059,8,3,24,0.19,286095.0327,95.37
+234,Eastside Sporting Goods,Value Added Reseller,2004,80000.0,Primary International,Indianapolis,United States,357708.7748,1843.859663917526,194,231.0146,4,2,22,0.06,357477.7602,446.85
+235,Certified Bicycle Supply,Specialty Bike Shop,2005,100000.0,United Security,Lynnwood,United States,40148.0299,405.5356555555556,99,0.0,8,2,21,0.0,40148.0299,40.15
+236,Closeout Boutique,Warehouse,2003,300000.0,Primary Bank & Reserve,Seattle,United States,536546.1196,1430.7896522666665,375,982.9034,8,1,23,0.18,535563.2162,178.52
+237,Client Discount Store,Value Added Reseller,2004,100000.0,Guardian Bank,Chicago,United States,22007.8156,468.2513957446809,47,361.5936,8,2,22,1.64,21646.222,21.65
+238,A Great Bicycle Company,Specialty Bike Shop,1975,100000.0,Reserve Security,Jefferson City,United States,9055.2903,646.80645,14,0.0,6,2,51,0.0,9055.2903,9.06
+239,Bicycle Merchandise Warehouse,Warehouse,2003,300000.0,International Bank,Santa Monica,United States,354805.2476,1620.1152858447488,219,1996.6264,4,1,23,0.56,352808.6212,117.6
+240,Wire Baskets and Parts,Value Added Reseller,1979,80000.0,International Security,Orange,United States,88310.81790000001,981.2313100000001,90,0.0,4,1,47,0.0,88310.81790000001,110.39
+241,Vale Riding Supplies,Specialty Bike Shop,2002,150000.0,Primary International,Canoga Park,United States,21287.0581,1637.4660076923076,13,622.2854,4,1,24,2.92,20664.772699999998,13.78
+242,Spoke Manufacturers,Warehouse,1983,300000.0,United Security,Miami,United States,1615.2174,323.04348,5,0.0,5,1,43,0.0,1615.2174,0.54
+243,Recreation Supplies,Value Added Reseller,2001,80000.0,Primary Bank & Reserve,Kendall,United States,1295.988,1295.988,1,0.0,1,1,25,0.0,1295.988,1.62
+244,Retail Discount Store,Specialty Bike Shop,1987,150000.0,Guardian Bank,Montreal,Canada,672.294,672.294,1,0.0,1,1,39,0.0,672.294,0.45
+245,Leather Seat Factory,Warehouse,2000,300000.0,Reserve Security,Brossard,Canada,472819.0537,1961.9047871369294,241,858.9104,8,1,26,0.18,471960.1433,157.32
+246,Large Bike Shop,Value Added Reseller,1991,80000.0,International Bank,Montreal,Canada,58.069,29.0345,2,0.0,2,1,35,0.0,58.069,0.07
+247,Major Amusement Company,Specialty Bike Shop,1999,150000.0,International Security,Orly,France,28485.664099999998,406.93805857142854,70,0.0,8,2,27,0.0,28485.664099999998,18.99
+248,Good Bicycle Store,Warehouse,1995,300000.0,Primary International,Sulzbach Taunus,Germany,1538.172,769.086,2,0.0,2,1,31,0.0,1538.172,0.51
+249,Helpful Sales and Repair Service,Value Added Reseller,1998,80000.0,United Security,Seaford,Australia,106761.0879,731.2403280821918,146,1819.6662,4,1,28,1.7,104941.42169999999,131.18
+250,Express Bike Services,Specialty Bike Shop,1999,150000.0,Primary Bank & Reserve,London,United Kingdom,13219.944,338.97292307692305,39,0.0,4,1,27,0.0,13219.944,8.81
+251,Endurance Bikes,Warehouse,1997,300000.0,Guardian Bank,Hamden,United States,1893.504,378.70079999999996,5,0.0,4,1,29,0.0,1893.504,0.63
+252,Classic Cycle Store,Value Added Reseller,2003,80000.0,Reserve Security,Milford,United States,131724.3187,1431.786072826087,92,5.2882,9,3,23,0.0,131719.0305,164.65
+253,Roving Sports,Specialty Bike Shop,1996,150000.0,International Bank,Puyallup,United States,17320.3325,753.0579347826088,23,0.0,7,3,30,0.0,17320.3325,11.55
+254,Safe Cycles Shop,Warehouse,2002,300000.0,International Security,Bellevue,United States,443316.1125,1182.1762999999999,375,1240.3510999999999,8,1,24,0.28,442075.76139999996,147.36
+255,Swift Cycles,Value Added Reseller,1995,80000.0,Primary International,Houston,United States,228419.9459,1343.6467405882352,170,0.0,12,2,31,0.0,228419.9459,285.52
+256,Rental Bikes,Specialty Bike Shop,2001,150000.0,United Security,Dallas,United States,40581.1773,1229.7326454545455,33,0.0,6,2,25,0.0,40581.1773,27.05
+257,Number 1 Supply,Warehouse,1994,300000.0,Primary Bank & Reserve,Escondido,United States,316323.8118,1444.4009671232877,219,283.33639999999997,8,1,32,0.09,316040.47540000005,105.35
+258,Quantity Discounts,Value Added Reseller,2000,80000.0,Guardian Bank,Sacramento,United States,338939.2001,1480.083843231441,229,0.0,8,1,26,0.0,338939.2001,423.67
+259,Highway Bike Shop,Specialty Bike Shop,1993,150000.0,Reserve Security,Simi Valley,United States,68492.09820000001,617.0459297297298,111,145.3883,12,2,33,0.21,68346.7099,45.56
+260,Industrial Supplies,Warehouse,1999,300000.0,International Bank,Miami,United States,154826.7083,1959.8317506329113,79,3562.4048000000003,4,1,27,2.3,151264.3035,50.42
+261,Functional Store North,Value Added Reseller,1992,80000.0,International Security,Altamonte Springs,United States,0.0,0.0,1,0.0,0,0,34,,0.0,0.0
+262,General Industries,Specialty Bike Shop,1998,150000.0,Primary International,Calgary,Canada,8399.9938,155.55544074074075,54,9.8656,7,1,28,0.12,8390.128200000001,5.59
+263,Farthest Bike Store,Warehouse,1991,300000.0,United Security,Burnaby,Canada,196449.4375,1354.8237068965518,145,2572.8711,4,1,35,1.31,193876.5664,64.63
+264,Fasteners & Bolts Outlet,Value Added Reseller,1997,80000.0,Primary Bank & Reserve,Toronto,Canada,98367.4157,669.1660931972789,147,2037.2034999999998,4,1,29,2.07,96330.2122,120.41
+265,Full Sports Supply,Specialty Bike Shop,1990,150000.0,Guardian Bank,Paris,France,28198.3468,687.764556097561,41,18.504399999999997,4,1,36,0.07,28179.842399999998,18.79
+266,Excellent Bikes,Warehouse,1996,300000.0,Reserve Security,Grevenbroich,Germany,186217.0681,1201.4004393548387,155,3223.9175999999998,4,2,30,1.73,182993.15050000002,61.0
+267,Cycle Parts and Accessories,Value Added Reseller,1989,80000.0,International Bank,Melbourne,Australia,115085.6355,816.2101808510639,141,2234.2842,4,1,37,1.94,112851.35130000001,141.06
+268,Channel Outlet,Specialty Bike Shop,1995,150000.0,International Security,High Wycombe,United Kingdom,2157.888,107.89439999999999,20,0.0,3,1,31,0.0,2157.888,1.44
+269,Curbside Universe,Warehouse,1988,300000.0,Primary International,Euclid,United States,16320.4211,680.0175458333333,24,0.0,7,2,38,0.0,16320.4211,5.44
+270,Active Transport Inc.,Value Added Reseller,1994,30000.0,United Security,North Randall,United States,88245.8727,1242.8996154929578,71,0.0,8,2,32,0.0,88245.8727,294.15
+271,Alternative Vehicles,Specialty Bike Shop,1987,150000.0,Primary Bank & Reserve,Washougal,United States,9127.8241,829.8021909090909,11,0.0,3,1,39,0.0,9127.8241,6.09
+272,Metro Cycle Shop,Warehouse,1993,300000.0,Guardian Bank,Tacoma,United States,231593.6395,1533.7327119205297,151,4600.3606,10,1,33,1.99,226993.27889999998,75.66
+273,A Typical Bike Shop,Value Added Reseller,1986,30000.0,Reserve Security,Round Rock,United States,83457.1089,1112.7614520000002,75,0.0,4,1,40,0.0,83457.1089,278.19
+274,Active Systems,Specialty Bike Shop,1992,150000.0,International Bank,Duluth,United States,639.9813,106.66355,6,3.3644,3,2,34,0.53,636.6169,0.42
+275,Outdoor Sporting Goods,Warehouse,1985,300000.0,International Security,Lakewood,United States,10655.43,819.6484615384616,13,0.0,3,2,41,0.0,10655.43,3.55
+276,Thrifty Parts and Sales,Value Added Reseller,1991,30000.0,Primary International,Oxnard,United States,5227.494000000001,653.4367500000001,8,0.0,4,1,35,0.0,5227.494000000001,17.42
+277,The Bicycle Accessories Company,Specialty Bike Shop,1984,150000.0,United Security,Alhambra,United States,29527.9976,868.4705176470588,34,3.9627999999999997,8,1,42,0.01,29524.034799999998,19.68
+278,Tread Industries,Warehouse,1990,300000.0,Primary Bank & Reserve,Orlando,United States,431991.55,5333.229012345679,81,1883.8866,4,1,36,0.44,430107.66339999996,143.37
+279,Reliable Brake Systems,Value Added Reseller,1983,30000.0,Guardian Bank,Memphis,United States,72698.16129999999,1652.2309386363634,44,4442.7995,4,1,43,6.11,68255.3618,227.52
+280,Standard Bikes,Specialty Bike Shop,1989,150000.0,Reserve Security,Barrie,Canada,49438.8177,823.980295,60,0.0,8,1,37,0.0,49438.8177,32.96
+281,Petroleum Products Distributors,Warehouse,1982,300000.0,International Bank,Montreal,Canada,169212.2208,1007.2156000000001,168,5525.5214,4,1,44,3.27,163686.6994,54.56
+282,Quick Parts and Service,Value Added Reseller,1988,30000.0,International Security,Sainte-Foy,Canada,102230.412,1043.167469387755,98,1464.4232,4,1,38,1.43,100765.98879999999,335.89
+283,Racing Supply Distributors,Specialty Bike Shop,1981,150000.0,Primary International,Roissy en Brie,France,39484.3158,789.6863159999999,50,491.3773,4,1,45,1.24,38992.9385,26.0
+284,Nearby Bike Mall,Warehouse,1987,300000.0,United Security,Berlin,Germany,26427.372,852.4958709677419,31,0.0,4,1,39,0.0,26427.372,8.81
+285,Nearest Bike Store,Value Added Reseller,1980,30000.0,Primary Bank & Reserve,North Ryde,Australia,3009.54,501.59,6,0.0,3,1,46,0.0,3009.54,10.03
+286,Number One Bike Co.,Specialty Bike Shop,1986,150000.0,Guardian Bank,Reading,United Kingdom,44990.0055,818.0001,55,0.0,8,1,40,0.0,44990.0055,29.99
+287,Handy Bike Services,Warehouse,1979,300000.0,Reserve Security,Madison Heights,United States,9457.8078,945.78078,10,135.5976,5,2,47,1.43,9322.210200000001,3.11
+288,Kickstand Sellers,Value Added Reseller,1985,30000.0,International Bank,Westland,United States,973.6661999999999,162.27769999999998,6,0.0,3,2,41,0.0,973.6661999999999,3.25
+289,Moderately-Priced Bikes Store,Specialty Bike Shop,1978,150000.0,International Security,Renton,United States,95321.70199999999,1401.7897352941175,68,0.0,12,2,48,0.0,95321.70199999999,63.55
+290,Friendly Bike Shop,Warehouse,1984,300000.0,Primary International,Bellingham,United States,532224.7573,1854.4416630662022,287,3152.4905,8,1,42,0.59,529072.2668000001,176.36
+291,Grand Bicycle Stores,Value Added Reseller,1977,30000.0,United Security,Baytown,United States,14042.0812,1276.5528363636365,11,0.0,8,2,49,0.0,14042.0812,46.81
+292,Grease and Oil Products Company,Specialty Bike Shop,1983,150000.0,Primary Bank & Reserve,Houston,United States,54890.5721,538.1428637254902,102,308.5025,12,2,43,0.56,54582.069599999995,36.39
+293,Fashionable Bikes and Accessories,Warehouse,1976,300000.0,Guardian Bank,Park City,United States,415310.5505,1609.730815891473,258,8423.6682,12,1,50,2.03,406886.8823,135.63
+294,Flawless Bike Shop,Value Added Reseller,1982,30000.0,Reserve Security,Vista,United States,0.0,0.0,1,0.0,0,0,44,,0.0,0.0
+295,Engineered Bike Systems,Specialty Bike Shop,1975,150000.0,International Bank,Oxnard,United States,22523.182,750.7727333333333,30,391.1601,4,1,51,1.74,22132.0219,14.75
+296,Extreme Toy Store,Warehouse,1981,300000.0,International Security,Birmingham,United States,20510.735,891.7710869565218,23,0.0,7,2,45,0.0,20510.735,6.84
+297,Blue-Ribbon Bike Company,Value Added Reseller,1974,30000.0,Primary International,Saint Matthews,United States,112651.9884,979.582507826087,115,1655.1488,4,1,52,1.47,110996.8396,369.99
+298,City Cycling,Specialty Bike Shop,1980,150000.0,United Security,Winnipeg,Canada,0.0,0.0,1,0.0,0,0,46,,0.0,0.0
+299,Citywide Service and Repair,Warehouse,1991,300000.0,Primary Bank & Reserve,Saint John,Canada,325022.913,912.9857106741573,356,958.994,8,1,35,0.3,324063.919,108.02
+300,Nice Bikes,Value Added Reseller,1979,30000.0,Guardian Bank,Ottawa,Canada,11035.8233,735.7215533333333,15,0.0,4,1,47,0.0,11035.8233,36.79
+301,Rural Mountain Bike Mart,Specialty Bike Shop,1992,150000.0,Reserve Security,Paris,France,88448.9226,1700.9408192307694,52,281.8764,8,2,34,0.32,88167.04620000001,58.78
+302,Best Cycle Store,Warehouse,1978,300000.0,International Bank,Offenbach,Germany,272052.2258,1537.018224858757,177,6200.4492,4,1,48,2.28,265851.77660000004,88.62
+303,Seaside Bike Works,Value Added Reseller,1974,80000.0,International Security,North Sydney,Australia,9413.352,553.7265882352941,17,0.0,4,1,52,0.0,9413.352,11.77
+304,Essential Bike Works,Specialty Bike Shop,1976,150000.0,Primary International,Abingdon,United Kingdom,59.334,29.667,2,0.0,2,1,50,0.0,59.334,0.04
+305,Professional Sporting Goods,Warehouse,1978,300000.0,United Security,Michigan City,United States,4466.8308,744.4717999999999,6,381.4512,4,1,48,8.54,4085.3795999999998,1.36
+306,Work and Play Association,Value Added Reseller,1980,80000.0,Primary Bank & Reserve,Southgate,United States,144109.8667,1412.841830392157,102,0.0,8,2,46,0.0,144109.8667,180.14
+307,Riding Associates,Specialty Bike Shop,1982,150000.0,Guardian Bank,Puyallup,United States,10349.1255,574.9514166666667,18,8.9307,4,2,44,0.09,10340.1948,6.89
+308,Rugged Bikes,Warehouse,1984,300000.0,Reserve Security,Everett,United States,208802.8733,2485.7484916666667,84,4540.361,4,1,42,2.17,204262.5123,68.09
+309,The Gear Store,Value Added Reseller,1986,80000.0,International Bank,Houston,United States,618616.1283,1574.0868404580153,393,852.6832,12,3,40,0.14,617763.4451,772.2
+310,Orange Bicycle Company,Specialty Bike Shop,1988,150000.0,International Security,Peoria,United States,10016.3426,178.8632607142857,56,13.9417,7,2,38,0.14,10002.4009,6.67
+311,Principal Bike Company,Warehouse,1990,300000.0,Primary International,Upland,United States,86197.0946,1346.829603125,64,0.0,8,1,36,0.0,86197.0946,28.73
+312,Resale Services,Value Added Reseller,1992,80000.0,United Security,Culver City,United States,492362.7634,1316.4779770053476,374,436.9356,12,1,34,0.09,491925.82779999997,614.91
+313,Metropolitan Manufacturing,Specialty Bike Shop,1994,150000.0,Primary Bank & Reserve,El Cajon,United States,31900.0983,469.11909264705884,68,216.599,11,1,32,0.68,31683.499300000003,21.12
+314,One-Piece Handle Bars,Warehouse,1996,300000.0,Guardian Bank,Tupelo,United States,722.5949,722.5949,1,0.0,1,1,30,0.0,722.5949,0.24
+315,Juvenile Sports Equipment,Value Added Reseller,1998,80000.0,Reserve Security,Merritt Island,United States,212208.83669999999,1263.1478375,168,160.79899999999998,8,1,28,0.08,212048.0377,265.06
+316,Low Price Cycles,Specialty Bike Shop,2000,150000.0,International Bank,Mississauga,Canada,11277.198,805.5141428571429,14,0.0,4,1,26,0.0,11277.198,7.52
+317,Finer Riding Supplies,Warehouse,2002,300000.0,International Security,Burnaby,Canada,290158.9276,1160.6357103999999,250,0.0,12,2,24,0.0,290158.9276,96.72
+318,First-Rate Outlet,Value Added Reseller,2004,100000.0,Primary International,Victoria,Canada,4537.6374,453.76374,10,0.0,4,1,22,0.0,4537.6374,4.54
+319,Cycles Sales and Repair,Specialty Bike Shop,2005,100000.0,United Security,Bobigny,France,66126.316,1437.5286086956523,46,1344.7881,4,2,21,2.03,64781.52790000001,64.78
+320,Amalgamated Parts Shop,Warehouse,2003,300000.0,Primary Bank & Reserve,Frankfurt am Main,Germany,197327.58539999998,1264.920419230769,156,6122.8463,4,1,23,3.1,191204.73909999998,63.73
+321,Second Bike Shop,Value Added Reseller,2004,80000.0,Guardian Bank,Matraville,Australia,3288.918,1096.306,3,0.0,3,1,22,0.0,3288.918,4.11
+322,Tachometers and Accessories,Specialty Bike Shop,1975,100000.0,Reserve Security,Milton Keynes,United Kingdom,22154.9497,568.0756333333334,39,0.0,8,2,51,0.0,22154.9497,22.15
+323,Metro Bike Works,Warehouse,2003,300000.0,International Bank,Detroit,United States,8886.4791,987.3865666666667,9,0.0,7,2,23,0.0,8886.4791,2.96
+324,A Bicycle Association,Value Added Reseller,1979,80000.0,International Security,De Witt,United States,0.0,0.0,1,0.0,0,0,47,,0.0,0.0
+325,All Cycle Shop,Specialty Bike Shop,2002,100000.0,Primary International,Bothell,United States,3003.2028,107.25724285714286,28,25.508499999999998,8,2,24,0.85,2977.6943,2.98
+326,Year-Round Sports,Warehouse,1983,300000.0,United Security,Kent,United States,148659.2722,3457.1923767441863,43,0.0,6,1,43,0.0,148659.2722,49.55
+327,World of Bikes,Value Added Reseller,2001,80000.0,Primary Bank & Reserve,Saint Louis,United States,278568.57,963.9050865051903,289,471.0207,8,2,25,0.17,278097.5493,347.62
+328,Totes & Baskets Company,Value Added Reseller,1974,30000.0,Guardian Bank,San Antonio,United States,816755.5763,1873.2926061926605,436,372.2266,12,2,52,0.05,816383.3496999999,2721.28
+329,"Unicycles, Bicycles, and Tricycles",Specialty Bike Shop,1976,80000.0,Reserve Security,Downey,United States,0.0,0.0,1,0.0,0,0,50,,0.0,0.0
+330,The New Bike Store,Warehouse,1978,150000.0,International Bank,Hanford,United States,5362.5698,766.0814,7,0.0,7,2,48,0.0,5362.5698,3.58
+331,Technical Parts Manufacturing,Value Added Reseller,1980,30000.0,International Security,Ontario,United States,187114.20130000002,1572.3882462184874,119,3791.9661,4,1,46,2.03,183322.23520000002,611.07
+332,Topnotch Bikes,Specialty Bike Shop,1982,80000.0,Primary International,Montgomery,United States,0.0,0.0,1,0.0,0,0,44,,0.0,0.0
+333,Resident Cycle Shop,Warehouse,1984,150000.0,United Security,Hixson,United States,0.0,0.0,1,0.0,0,0,42,,0.0,0.0
+334,Retreat Inn,Value Added Reseller,1986,30000.0,Primary Bank & Reserve,Waterloo,Canada,8917.5594,424.6456857142857,21,0.0,8,1,40,0.0,8917.5594,29.73
+335,Scratch-Resistant Finishes Company,Specialty Bike Shop,1988,80000.0,Guardian Bank,Mississauga,Canada,45769.5797,1271.377213888889,36,0.0,9,2,38,0.0,45769.5797,57.21
+336,Primary Bike Distributors,Warehouse,1990,150000.0,Reserve Security,Montreal,Canada,278198.2232,1636.4601364705882,170,826.8374,12,1,36,0.3,277371.3858,184.91
+337,Recreation Toy Store,Value Added Reseller,1992,80000.0,International Bank,Paris La Defense,France,11652.9911,388.4330366666666,30,0.0,8,1,34,0.0,11652.9911,14.57
+338,Rambling Tours,Specialty Bike Shop,1994,80000.0,International Security,Stuttgart,Germany,228.582,114.291,2,0.0,1,1,32,0.0,228.582,0.29
+339,Major Bicycle Store,Warehouse,1996,150000.0,Primary International,Matraville,Australia,200.052,200.052,1,0.0,1,1,30,0.0,200.052,0.13
+340,Nearby Cycle Shop,Value Added Reseller,1998,80000.0,United Security,West Sussex,United Kingdom,273185.8908,1379.7267212121212,198,844.1544,8,1,28,0.31,272341.7364,340.43
+341,Independent Outlet,Specialty Bike Shop,2000,100000.0,Primary Bank & Reserve,Clay,United States,0.0,0.0,1,0.0,0,0,26,,0.0,0.0
+342,Leather and Vinyl Manufacturing,Warehouse,2002,300000.0,Guardian Bank,Indianapolis,United States,55710.7042,752.8473540540541,74,0.0,4,1,24,0.0,55710.7042,18.57
+343,Mail-Order Outlet,Value Added Reseller,2004,80000.0,Reserve Security,Ellensburg,United States,477957.2715,1671.1792709790209,286,303.026,8,2,22,0.06,477654.24549999996,597.07
+344,Fifth Bike Store,Specialty Bike Shop,2005,100000.0,International Bank,Everett,United States,14237.046400000001,647.1384727272728,22,0.0,10,1,21,0.0,14237.046400000001,14.24
+345,Genial Bike Associates,Warehouse,2003,300000.0,International Security,Humble,United States,294389.8076,1177.5592304,250,135.5976,8,3,23,0.05,294254.21,98.08
+346,Great Bicycle Supply,Value Added Reseller,2004,100000.0,Primary International,Moline,United States,276526.4031,7277.0106078947365,38,5.4863,4,1,22,0.0,276520.9168,276.52
+347,Bike Universe,Specialty Bike Shop,1975,100000.0,United Security,Vacaville,United States,0.0,0.0,1,0.0,0,0,51,,0.0,0.0
+348,Bold Bike Accessories,Warehouse,2003,300000.0,Primary Bank & Reserve,Loveland,United States,144735.22269999998,1929.802969333333,75,90.3984,11,1,23,0.06,144644.82429999998,48.21
+349,Exercise Center,Value Added Reseller,1979,80000.0,Guardian Bank,San Jose,United States,1625.2755,270.87925,6,0.0,4,1,47,0.0,1625.2755,2.03
+350,Mountain Emporium,Specialty Bike Shop,2002,150000.0,Reserve Security,Nashville,United States,6214.259,6214.259,1,0.0,1,1,24,0.0,6214.259,4.14
+351,Acclaimed Bicycle Company,Warehouse,1983,300000.0,International Bank,Mcdonough,United States,7300.828799999999,663.711709090909,11,381.4512,4,2,43,5.22,6919.3776,2.31
+352,Twelfth Bike Store,Value Added Reseller,2001,80000.0,International Security,Edmonton,Canada,292234.8548,1106.9502075757575,264,580.0328,8,1,25,0.2,291654.822,364.57
+353,Two-Wheeled Transit Company,Specialty Bike Shop,1987,150000.0,Primary International,Winnipeg,Canada,66193.2168,1248.9286188679243,53,0.0,12,2,39,0.0,66193.2168,44.13
+354,Serious Cycles,Warehouse,2000,300000.0,United Security,Calgary,Canada,289489.2037,4320.734383582089,67,469.7986,8,1,26,0.16,289019.40510000003,96.34
+355,Spare Parts Co.,Value Added Reseller,1991,80000.0,Primary Bank & Reserve,Paris,France,253972.8579,855.1274676767677,297,210.1782,8,1,35,0.08,253762.6797,317.2
+356,Speedometer Sales,Specialty Bike Shop,1999,150000.0,Guardian Bank,Hamburg,Germany,0.0,0.0,1,0.0,0,0,27,,0.0,0.0
+357,Quality Bike Sales,Warehouse,1995,300000.0,Reserve Security,Findon,Australia,3303.8977999999997,660.77956,5,100.2173,4,1,31,3.03,3203.6805,1.07
+358,Mail Market,Value Added Reseller,1998,80000.0,International Bank,York,United Kingdom,465.90000000000003,77.65,6,0.0,3,1,28,0.0,465.90000000000003,0.58
+359,Mechanical Sports Center,Specialty Bike Shop,1999,150000.0,International Security,Cincinnati,United States,6016.3075,120.32615,50,4.2028,7,2,27,0.07,6012.1047,4.01
+360,Novelty Bikes,Warehouse,1997,300000.0,Primary International,Saginaw,United States,15973.3036,665.5543166666666,24,200.4346,4,1,29,1.25,15772.868999999999,5.26
+361,Fitness Supplies,Value Added Reseller,2003,80000.0,United Security,Sequim,United States,112900.248,688.4161463414634,164,1637.2974,4,1,23,1.45,111262.95060000001,139.08
+362,Grand Cycle Store,Specialty Bike Shop,1996,150000.0,Primary Bank & Reserve,Spokane,United States,0.0,0.0,1,0.0,0,0,30,,0.0,0.0
+363,Immense Manufacturing Company,Warehouse,2002,300000.0,Guardian Bank,Saint Ann,United States,181062.7128,2550.1790535211267,71,3090.4453,4,1,24,1.71,177972.26750000002,59.32
+364,District Mall,Value Added Reseller,1995,80000.0,Reserve Security,Ferguson,United States,87491.355,1267.990652173913,69,0.0,4,1,31,0.0,87491.355,109.36
+365,Distinctive Store,Specialty Bike Shop,2001,150000.0,International Bank,Barstow,United States,28783.5448,1199.3143666666667,24,0.0,4,1,25,0.0,28783.5448,19.19
+366,Extended Bike Sales,Warehouse,1994,300000.0,International Security,City Of Commerce,United States,261522.327,3352.850346153846,78,10659.6562,4,1,32,4.08,250862.6708,83.62
+367,Brown Bicycle Company,Value Added Reseller,2000,80000.0,Primary International,San Diego,United States,0.0,0.0,1,0.0,0,0,26,,0.0,0.0
+368,Elemental Sporting Goods,Specialty Bike Shop,1993,150000.0,United Security,Decatur,United States,120347.3237,1604.6309826666666,75,1776.2448,12,1,33,1.48,118571.0789,79.05
+369,Distinctive Cycles Sales & Service,Warehouse,1999,300000.0,Primary Bank & Reserve,Florence,United States,12343.8207,1371.5356333333334,9,0.0,5,1,27,0.0,12343.8207,4.11
+370,Acceptable Sales & Service,Value Added Reseller,1992,80000.0,Guardian Bank,Calgary,Canada,1258.3767,419.4589,3,0.0,2,1,34,0.0,1258.3767,1.57
+371,Custom Sales and Service,Specialty Bike Shop,1998,150000.0,Reserve Security,Surrey,Canada,0.0,0.0,1,0.0,0,0,28,,0.0,0.0
+372,Top Bike Market,Warehouse,1991,300000.0,International Bank,Kingston,Canada,5641.2108,512.8373454545455,11,381.4512,3,1,35,6.76,5259.759599999999,1.75
+373,Township Inn,Value Added Reseller,1997,80000.0,International Security,Les Ulis,France,0.0,0.0,1,0.0,0,0,29,,0.0,0.0
+374,Major Equipment Co,Specialty Bike Shop,1990,150000.0,Primary International,Salzgitter,Germany,0.0,0.0,1,0.0,0,0,36,,0.0,0.0
+375,Region Bike Company,Warehouse,1996,300000.0,United Security,East Brisbane,Australia,0.0,0.0,1,0.0,0,0,30,,0.0,0.0
+376,Commerce Bicycle Specialists,Value Added Reseller,1989,80000.0,Primary Bank & Reserve,Berkshire,United Kingdom,302043.7728,961.9228433121018,314,548.5156,8,1,37,0.18,301495.2572,376.87
+377,Grand Sport Boutique,Specialty Bike Shop,1995,150000.0,Guardian Bank,Saginaw,United States,82135.5767,955.0648453488373,86,221.5435,8,2,31,0.27,81914.0332,54.61
+378,Grown-up Bike Store,Warehouse,1988,300000.0,Reserve Security,Springdale,United States,17623.2972,587.4432400000001,30,180.7968,4,1,38,1.03,17442.5004,5.81
+379,Fad Outlet,Value Added Reseller,1994,30000.0,International Bank,Portland,United States,14378.8968,653.5862181818183,22,0.0,7,2,32,0.0,14378.8968,47.93
+380,First Department Stores,Specialty Bike Shop,1987,150000.0,International Security,Cheyenne,United States,40268.8978,682.5236915254237,59,18.5043,8,1,39,0.05,40250.3935,26.83
+381,Bicycle Lines Distributors,Warehouse,1993,300000.0,Primary International,Saint Louis,United States,274395.5537,1097.5822148,250,551.3211,8,2,33,0.2,273844.2326,91.28
+382,Beneficial Exercises and Activities,Value Added Reseller,1986,30000.0,United Security,San Antonio,United States,1714.6947,342.93894,5,0.0,5,2,40,0.0,1714.6947,5.72
+383,Vehicle Shop,Specialty Bike Shop,1992,150000.0,Primary Bank & Reserve,Redlands,United States,11934.6698,411.54033793103446,29,281.8764,8,1,34,2.36,11652.7934,7.77
+384,Sparkling Paint and Finishes,Warehouse,1985,300000.0,Guardian Bank,San Ysidro,United States,140874.514,4143.368058823529,34,0.0,4,1,41,0.0,140874.514,46.96
+385,Sturdy Toys,Value Added Reseller,1991,30000.0,Reserve Security,Gilroy,United States,427890.8367,2217.050967357513,193,236.36769999999999,12,1,35,0.06,427654.469,1425.51
+386,Touring Services,Specialty Bike Shop,1984,150000.0,International Bank,Myrtle Beach,United States,12790.0805,673.1621315789474,19,0.0,5,1,42,0.0,12790.0805,8.53
+387,Racing Association,Warehouse,1990,300000.0,International Security,Huntsville,United States,5090.4704,1018.0940800000001,5,0.0,5,1,36,0.0,5090.4704,1.7
+388,Road Way Sales and Rental,Value Added Reseller,1983,30000.0,Primary International,Vancouver,Canada,758.9395,379.46975,2,0.0,2,1,43,0.0,758.9395,2.53
+389,Sixth Bike Store,Specialty Bike Shop,1989,150000.0,United Security,Surrey,Canada,61809.1325,1626.5561184210526,38,0.0,8,3,37,0.0,61809.1325,41.21
+390,Plastic Parts Company,Warehouse,1982,300000.0,Primary Bank & Reserve,Waterloo,Canada,11138.7305,1392.3413125,8,0.0,8,1,44,0.0,11138.7305,3.71
+391,Pretty Bikes and Toys,Value Added Reseller,1988,30000.0,Guardian Bank,Paris,France,132838.368,1459.7622857142856,91,0.0,4,1,38,0.0,132838.368,442.79
+392,Primary Cycle Shop,Specialty Bike Shop,1981,150000.0,Reserve Security,Hamburg,Germany,7963.932,568.8522857142857,14,0.0,6,1,45,0.0,7963.932,5.31
+393,Gears and Parts Company,Warehouse,1987,300000.0,International Bank,Milsons Point,Australia,145407.7395,1580.5189076086956,92,3572.1137,4,1,39,2.46,141835.6258,47.28
+394,Little Sports Center,Value Added Reseller,1980,30000.0,International Security,York,United Kingdom,0.0,0.0,1,0.0,0,0,46,,0.0,0.0
+395,Online Bike Sellers,Specialty Bike Shop,1986,150000.0,Primary International,Midland,United States,17582.3954,3516.47908,5,0.0,3,2,40,0.0,17582.3954,11.72
+396,Executive Gift Store,Warehouse,1979,300000.0,United Security,New Castle,United States,146256.5741,1239.4624923728813,118,4.8475,8,2,47,0.0,146251.7266,48.75
+397,Capable Sales and Service,Value Added Reseller,1985,30000.0,Primary Bank & Reserve,Seattle,United States,148837.6949,4022.640402702703,37,2.6448,4,1,41,0.0,148835.0501,496.12
+398,Commendable Bikes,Specialty Bike Shop,1978,150000.0,Guardian Bank,Sandpoint,United States,6962.3778,535.5675230769231,13,0.0,6,1,48,0.0,6962.3778,4.64
+399,Big Cycle Mall,Warehouse,1984,300000.0,Reserve Security,Killeen,United States,12071.3124,1097.3920363636364,11,190.7256,4,1,42,1.58,11880.586800000001,3.96
+400,Local Sales and Rental,Value Added Reseller,1977,30000.0,International Bank,Joliet,United States,6407.892,533.991,12,0.0,4,1,49,0.0,6407.892,21.36
+401,Brightwork Company,Specialty Bike Shop,1983,150000.0,International Security,Las Vegas,United States,184846.23609999998,1621.4582114035086,114,0.0,12,1,43,0.0,184846.23609999998,123.23
+402,Pro Sporting Goods,Warehouse,1976,300000.0,Primary International,Camarillo,United States,0.0,0.0,1,0.0,0,0,50,,0.0,0.0
+403,Affordable Sports Equipment,Value Added Reseller,1982,30000.0,United Security,Lake Elsinore,United States,311446.431,1157.7934237918214,269,0.0,8,1,44,0.0,311446.431,1038.15
+404,Activity Center,Specialty Bike Shop,1975,150000.0,Primary Bank & Reserve,Crossville,United States,42650.3954,584.251991780822,73,153.8607,8,1,51,0.36,42496.534700000004,28.33
+405,Sporting Goods and Bicycle Shop,Warehouse,1981,300000.0,Guardian Bank,Kingsport,United States,0.0,0.0,1,0.0,0,0,45,,0.0,0.0
+406,The Commissary,Value Added Reseller,1974,30000.0,Reserve Security,Outremont,Canada,714.5072,357.2536,2,0.0,2,1,52,0.0,714.5072,2.38
+407,Workout Emporium,Specialty Bike Shop,1980,150000.0,International Bank,Montreal,Canada,18001.7208,1800.1720799999998,10,381.4512,4,1,46,2.12,17620.2696,11.75
+408,Odometers and Accessories Company,Warehouse,1991,300000.0,International Security,Richmond,Canada,197801.0562,1284.4224428571429,154,1883.2432999999999,4,1,35,0.95,195917.8129,65.31
+409,Outdoor Toy Store,Value Added Reseller,1979,30000.0,Primary International,Aujan Mournede,France,0.0,0.0,1,0.0,0,0,47,,0.0,0.0
+410,Pedaling Components,Specialty Bike Shop,1992,150000.0,United Security,Kiel,Germany,56130.0691,1517.0288945945947,37,1023.1545,4,1,34,1.82,55106.914600000004,36.74
+411,Kids and Adults Cycle Shop,Warehouse,1978,300000.0,Primary Bank & Reserve,North Sydney,Australia,2130.7619999999997,710.2539999999999,3,0.0,3,2,48,0.0,2130.7619999999997,0.71
+412,Leisure Clearing House,Value Added Reseller,1974,80000.0,Guardian Bank,Birmingham,United Kingdom,7047.5964,542.1228,13,0.0,5,1,52,0.0,7047.5964,8.81
+413,Margie's Travel,Specialty Bike Shop,1976,150000.0,Reserve Security,Central Valley,United States,0.0,0.0,1,0.0,0,0,50,,0.0,0.0
+414,Grand Discount Store,Warehouse,1978,300000.0,International Bank,Daleville,United States,292229.5405,942.6759370967742,310,348.2817,8,2,48,0.12,291881.2588,97.29
+415,Imaginary Toys,Value Added Reseller,1980,80000.0,International Security,Spokane,United States,0.0,0.0,1,0.0,0,0,46,,0.0,0.0
+416,Impromptu Trips,Specialty Bike Shop,1982,150000.0,Primary International,Union Gap,United States,0.0,0.0,1,0.0,0,0,44,,0.0,0.0
+417,Genuine Bike Shop,Warehouse,1984,300000.0,United Security,San Antonio,United States,43911.1524,744.2568203389831,59,0.0,7,2,42,0.0,43911.1524,14.64
+418,Good Bike Shop,Value Added Reseller,1986,80000.0,Primary Bank & Reserve,Racine,United States,392784.6026,1227.451883125,320,0.0,12,2,40,0.0,392784.6026,490.98
+419,Exertion Activities Club,Specialty Bike Shop,1988,150000.0,Guardian Bank,Norwalk,United States,0.0,0.0,1,0.0,0,0,38,,0.0,0.0
+420,Extreme Riding Supplies,Warehouse,1990,300000.0,Reserve Security,Sherman Oaks,United States,182025.0622,2275.3132775,80,4836.8488,4,1,36,2.66,177188.21339999998,59.06
+421,Fitness Cycling,Value Added Reseller,1992,80000.0,International Bank,Whittier,United States,1524.75,304.95,5,0.0,4,2,34,0.0,1524.75,1.91
+422,Consolidated Sales,Specialty Bike Shop,1994,150000.0,International Security,Gaffney,United States,193708.595,1549.66876,125,75.4148,12,1,32,0.04,193633.1802,129.09
+423,Bike Rims Company,Warehouse,1996,300000.0,Primary International,Biloxi,United States,76463.8734,955.7984174999999,80,0.0,6,1,30,0.0,76463.8734,25.49
+424,Bikes for Two,Value Added Reseller,1998,80000.0,United Security,Richmond Hill,Canada,7777.8731,288.06937407407406,27,90.3984,8,2,28,1.16,7687.4747,9.61
+425,Bikes for Kids and Adults,Specialty Bike Shop,2000,150000.0,Primary Bank & Reserve,Etobicoke,Canada,29651.1109,673.8888840909091,44,37.5244,8,1,26,0.13,29613.5865,19.74
+426,Custom Accessories Company,Warehouse,2002,300000.0,Guardian Bank,Brampton,Canada,269007.3018,1076.0292072,250,541.2130999999999,8,1,24,0.2,268466.0887,89.49
+427,Atypical Bike Company,Value Added Reseller,2004,100000.0,Reserve Security,Paris,France,381.192,190.596,2,0.0,2,1,22,0.0,381.192,0.38
+428,West Wind Distributors,Specialty Bike Shop,2005,100000.0,International Bank,Hannover,Germany,29218.3575,1328.107159090909,22,531.7769999999999,4,1,21,1.82,28686.5805,28.69
+429,Unusual Bicycle Company,Warehouse,2003,300000.0,International Security,Silverwater,Australia,8406.4692,840.6469199999999,10,572.1768,4,2,23,6.81,7834.292399999999,2.61
+430,Uttermost Bike Shop,Value Added Reseller,2004,80000.0,Primary International,Bracknell,United Kingdom,309675.8361,1094.2609049469966,283,140.9382,8,2,22,0.05,309534.89790000004,386.92
+431,Small Cycle Store,Specialty Bike Shop,1975,100000.0,United Security,Holland,United States,82846.2403,684.6796719008265,121,149.3492,12,2,51,0.18,82696.89110000001,82.7
+432,Super Sports Store,Warehouse,2003,300000.0,Primary Bank & Reserve,Indianapolis,United States,51803.1415,977.4177641509434,53,0.0,12,2,23,0.0,51803.1415,17.27
+433,Thorough Parts and Repair Services,Value Added Reseller,1979,80000.0,Guardian Bank,Lacey,United States,740985.8338,2069.7928318435756,358,377.3831,12,3,47,0.05,740608.4507,925.76
+434,Road-Way Mart,Specialty Bike Shop,2002,100000.0,Reserve Security,Missoula,United States,2485.7036,2485.7036,1,0.0,1,1,24,0.0,2485.7036,2.49
+435,Satin Finish Company,Warehouse,1983,300000.0,International Bank,Corpus Christi,United States,278412.801,1058.6038060836502,263,551.3211,8,2,43,0.2,277861.4799,92.62
+436,Sheet Metal Manufacturing,Value Added Reseller,2001,80000.0,International Security,College Station,United States,617340.4579,1663.990452560647,371,519.8287,8,3,25,0.08,616820.6292000001,771.03
+437,Professional Cycle Store,Value Added Reseller,1974,30000.0,Primary International,Phoenix,United States,247900.766,1297.909769633508,191,235.6322,8,2,52,0.1,247665.1338,825.55
+438,Remarkable Bike Store,Specialty Bike Shop,1976,80000.0,United Security,Las Vegas,United States,100495.4498,1210.788551807229,83,13.716999999999999,11,1,50,0.01,100481.7328,125.6
+439,Regional Manufacturing,Warehouse,1978,150000.0,Primary Bank & Reserve,Tucson,United States,1440.8086,720.4043,2,0.0,2,1,48,0.0,1440.8086,0.96
+440,Hobby Store,Value Added Reseller,1980,30000.0,Guardian Bank,Orlando,United States,3048.5910000000003,234.50700000000003,13,0.0,8,2,46,0.0,3048.5910000000003,10.16
+441,Leading Bike Distributors,Specialty Bike Shop,1982,80000.0,Reserve Security,Somerset,United States,21860.136000000002,590.8144864864865,37,0.0,4,1,44,0.0,21860.136000000002,27.33
+442,Original Bicycle Supply Company,Warehouse,1984,150000.0,International Bank,Toronto,Canada,416653.4823,1076.6239852713177,387,98.28219999999999,12,2,42,0.02,416555.20009999996,277.7
+443,Courteous Bicycle Specialists,Value Added Reseller,1986,30000.0,International Security,Richmond Hill,Canada,2612.256,373.17942857142856,7,0.0,4,1,40,0.0,2612.256,8.71
+444,Finer Cycle Shop,Specialty Bike Shop,1988,80000.0,Primary International,Calgary,Canada,59324.4988,697.93528,85,44.541799999999995,8,1,38,0.08,59279.957,74.1
+445,First Center,Warehouse,1990,150000.0,United Security,Pantin,France,1718.088,429.522,4,0.0,4,1,36,0.0,1718.088,1.15
+446,Fitness Toys,Value Added Reseller,1992,80000.0,Primary Bank & Reserve,Berlin,Germany,4689.126,586.14075,8,0.0,4,1,34,0.0,4689.126,5.86
+447,Cross-town Parts Shop,Specialty Bike Shop,1994,80000.0,Guardian Bank,Springwood,Australia,0.0,0.0,1,0.0,0,0,32,,0.0,0.0
+448,Action Bicycle Specialists,Warehouse,1996,150000.0,Reserve Security,Woolston,United Kingdom,321752.83520000003,1797.5018726256985,179,6750.3268,4,2,30,2.1,315002.50840000005,210.0
+449,Bike Products and Accessories,Value Added Reseller,1998,80000.0,International Bank,Virginia Beach,United States,4378.7209,199.0327681818182,22,0.0,8,2,28,0.0,4378.7209,5.47
+450,Bikes Anyone?,Specialty Bike Shop,2000,100000.0,International Security,Saugus,United States,0.0,0.0,1,0.0,0,0,26,,0.0,0.0
+451,Roadway Bike Emporium,Warehouse,2002,300000.0,Primary International,Medford,United States,148098.2923,2085.8914408450705,71,3350.6974,4,1,24,2.26,144747.5949,48.25
+452,A Cycle Shop,Value Added Reseller,2004,80000.0,United Security,Albany,United States,0.0,0.0,1,0.0,0,0,22,,0.0,0.0
+453,Unique Bikes,Specialty Bike Shop,2005,100000.0,Primary Bank & Reserve,Milwaukee,United States,81372.226,2624.910516129032,31,2069.3689,4,1,21,2.54,79302.8571,79.3
+454,Sleek Bikes,Warehouse,2003,300000.0,Guardian Bank,Denby,United States,185859.5957,2212.6142345238095,84,2877.7862999999998,4,1,23,1.55,182981.8094,60.99
+455,Timely Shipping Service,Value Added Reseller,2004,100000.0,Reserve Security,Alpine,United States,0.0,0.0,1,0.0,0,0,22,,0.0,0.0
+456,Riding Excursions,Specialty Bike Shop,1975,100000.0,International Bank,Irvine,United States,419.4589,419.4589,1,0.0,1,1,51,0.0,419.4589,0.42
+457,Retail Sporting Equipment,Warehouse,2003,300000.0,International Security,Mesa,United States,114294.4289,1255.982735164835,91,5.7289,4,1,23,0.01,114288.7,38.1
+458,Simple Bike Parts,Value Added Reseller,1979,80000.0,Primary International,Destin,United States,8288.7638,637.5972153846154,13,0.0,8,1,47,0.0,8288.7638,10.36
+459,Parts Shop,Specialty Bike Shop,2002,150000.0,United Security,La Grange,United States,24.294,24.294,1,0.0,1,1,24,0.0,24.294,0.02
+460,Price-Cutter Discount Bikes,Warehouse,1983,300000.0,Primary Bank & Reserve,Brossard,Canada,64700.4679,779.5237096385542,83,0.0,8,2,43,0.0,64700.4679,21.57
+461,Active Life Toys,Value Added Reseller,2001,80000.0,Guardian Bank,Mississauga,Canada,200013.366,1156.1466242774568,173,0.0,4,1,25,0.0,200013.366,250.02
+462,General Riding Supplies,Specialty Bike Shop,1987,150000.0,Reserve Security,Richmond,Canada,1399.788,699.894,2,0.0,2,1,39,0.0,1399.788,0.93
+463,Brand New Bikes,Warehouse,2000,300000.0,International Bank,Les Ulis,France,0.0,0.0,1,0.0,0,0,26,,0.0,0.0
+464,Educational Services,Value Added Reseller,1991,80000.0,International Security,Saarbrücken,Germany,117328.4563,702.5656065868263,167,1603.5884999999998,4,1,35,1.37,115724.8678,144.66
+465,Expert Cycle Store,Specialty Bike Shop,1999,150000.0,Primary International,St. Leonards,Australia,0.0,0.0,1,0.0,0,0,27,,0.0,0.0
+466,Central Bicycle Specialists,Warehouse,1995,300000.0,United Security,Maidenhead,United Kingdom,1424.4863999999998,356.12159999999994,4,190.7256,3,1,31,13.39,1233.7607999999998,0.41
+467,The Cycle Store,Value Added Reseller,1998,80000.0,Primary Bank & Reserve,Falls Church,United States,149.874,149.874,1,0.0,1,1,28,0.0,149.874,0.19
+468,Blue Bicycle Company,Specialty Bike Shop,1999,150000.0,Guardian Bank,Monroe,United States,3922.2795,784.4559,5,0.0,3,2,27,0.0,3922.2795,2.61
+469,Vast Bike Sales and Rental,Warehouse,1997,300000.0,Reserve Security,Chehalis,United States,138840.8436,2136.0129784615383,65,0.0,4,1,29,0.0,138840.8436,46.28
+470,Wingtip Toys,Value Added Reseller,2003,80000.0,International Bank,Kennewick,United States,1291.788,430.596,3,0.0,3,1,23,0.0,1291.788,1.61
+471,Social Activities Club,Specialty Bike Shop,1996,150000.0,International Security,San Antonio,United States,8997.816200000001,642.7011571428573,14,0.0,8,3,30,0.0,8997.816200000001,6.0
+472,Summer Sports Place,Warehouse,2002,300000.0,Primary International,Norridge,United States,2518.5038,629.62595,4,0.0,4,2,24,0.0,2518.5038,0.84
+473,Racing Toys,Value Added Reseller,1995,80000.0,United Security,Phoenix,United States,38782.4965,635.778631147541,61,0.0,12,1,31,0.0,38782.4965,48.48
+474,Retail Cycle Shop,Specialty Bike Shop,2001,150000.0,Primary Bank & Reserve,Eureka,United States,91.176,91.176,1,0.0,1,1,25,0.0,91.176,0.06
+475,Real Sporting Goods,Warehouse,1994,300000.0,Guardian Bank,Phoenix,United States,399011.9466,954.5740349282297,418,818.5195,8,1,32,0.21,398193.42710000003,132.73
+476,Noiseless Gear Company,Value Added Reseller,2000,80000.0,Reserve Security,Columbus,United States,293610.7156,1398.1462647619048,210,678.5653,8,1,26,0.23,292932.1503,366.17
+477,Quitting Business Distributors,Specialty Bike Shop,1993,150000.0,International Bank,Tampa,United States,29518.9673,737.9741825,40,631.9943,4,1,33,2.14,28886.973,19.26
+478,Major Cycling,Warehouse,1999,300000.0,International Security,Richmond,Canada,12056.2444,861.1603142857142,14,0.0,11,2,27,0.0,12056.2444,4.02
+479,General Supplies,Value Added Reseller,1992,80000.0,Primary International,Ville De'anjou,Canada,318177.59249999997,952.6275224550898,334,76.60249999999999,8,1,34,0.02,318100.99,397.63
+480,General Bike Corporation,Specialty Bike Shop,1998,150000.0,United Security,Mississauga,Canada,60430.2791,472.11155546875,128,280.7136,12,1,28,0.46,60149.5655,40.1
+481,Getaway Inn,Warehouse,1991,300000.0,Primary Bank & Reserve,Saint Ouen,France,320221.5495,1108.0330432525952,289,1277.4117,8,1,35,0.4,318944.1378,106.31
+482,"Fabrikam Inc., East",Value Added Reseller,1997,80000.0,Guardian Bank,Eilenburg,Germany,116553.24,1324.4686363636365,88,0.0,4,1,29,0.0,116553.24,145.69
+483,Fitness Bike Accessories,Specialty Bike Shop,1990,150000.0,Reserve Security,Rhodes,Australia,4631.0749,514.5638777777777,9,50.1086,3,1,36,1.08,4580.9663,3.05
+484,Downhill Bicycle Specialists,Warehouse,1996,300000.0,International Bank,Berks,United Kingdom,141834.2702,854.4233144578313,166,47.1819,4,2,30,0.03,141787.0883,47.26
+485,Clamps & Brackets Co.,Value Added Reseller,1989,80000.0,International Security,Leesburg,United States,87270.1486,3009.315468965517,29,1.2122,4,2,37,0.0,87268.9364,109.09
+486,Convenient Bike Shop,Specialty Bike Shop,1995,150000.0,Primary International,Braintree,United States,32646.3226,1053.1071806451612,31,0.0,4,1,31,0.0,32646.3226,21.76
+487,Bike Experts,Warehouse,1988,300000.0,United Security,Salem,United States,147784.2145,834.9390649717515,177,36.0101,4,2,38,0.02,147748.2044,49.25
+488,Bicycle Accessories and Kits,Value Added Reseller,1994,30000.0,Primary Bank & Reserve,Lewiston,United States,6587.3763,598.8523909090909,11,0.0,3,1,32,0.0,6587.3763,21.96
+489,Cash & Carry Bikes,Specialty Bike Shop,1987,150000.0,Guardian Bank,Cedar Park,United States,4008.8627,801.77254,5,0.0,4,3,39,0.0,4008.8627,2.67
+490,Extraordinary Bike Works,Warehouse,1993,300000.0,Reserve Security,Mesquite,United States,418436.5299,1499.7725086021505,279,560.8772,8,2,33,0.13,417875.65270000004,139.29
+491,Area Bike Accessories,Value Added Reseller,1986,30000.0,International Bank,Modesto,United States,380454.0325,1393.6045146520146,273,137.5543,12,1,40,0.04,380316.47819999995,1267.72
+492,Basic Sports Equipment,Specialty Bike Shop,1992,150000.0,International Security,Baldwin Park,United States,58236.0665,909.9385390625,64,0.0,12,1,34,0.0,58236.0665,38.82
+493,Valley Bicycle Distributors,Warehouse,1985,300000.0,Primary International,Citrus Heights,United States,28933.9561,672.8827,43,0.0,7,1,41,0.0,28933.9561,9.64
+494,Worthwhile Activity Store,Value Added Reseller,1991,30000.0,United Security,Miami,United States,130597.7762,1166.0515732142856,112,55.6351,7,1,35,0.04,130542.1411,435.14
+495,Tough and Reliable Parts,Specialty Bike Shop,1984,150000.0,Primary Bank & Reserve,Lakeland,United States,8537.444800000001,656.7265230769232,13,0.0,6,1,42,0.0,8537.444800000001,5.69
+496,Top Sports Supply,Warehouse,1990,300000.0,Guardian Bank,Edmonton,Canada,602559.8926,1366.3489628117914,441,756.8144,8,1,36,0.13,601803.0782,200.6
+497,Valley Toy Store,Value Added Reseller,1983,30000.0,Reserve Security,Richmond,Canada,234957.3217,999.818390212766,235,324.1325,8,1,43,0.14,234633.1892,782.11
+498,Quick Delivery Service,Specialty Bike Shop,1989,150000.0,International Bank,Mississauga,Canada,24236.316199999997,1615.754413333333,15,2071.5564,4,2,37,8.55,22164.759799999996,14.78
+499,Racing Sales and Service,Warehouse,1982,300000.0,International Security,Orleans,France,409287.8016,2177.062774468085,188,1846.9418,8,1,44,0.45,407440.85980000003,135.81
+500,Irregulars Outlet,Value Added Reseller,1988,30000.0,Primary International,Dresden,Germany,0.0,0.0,1,0.0,0,0,38,,0.0,0.0
+501,Jumbo Bikes,Specialty Bike Shop,1981,150000.0,United Security,Malabar,Australia,2860.884,1430.442,2,0.0,1,1,45,0.0,2860.884,1.91
+502,Metropolitan Bicycle Supply,Warehouse,1987,300000.0,Primary Bank & Reserve,London,United Kingdom,559620.9462,1846.9338158415842,303,2806.6888,8,2,39,0.5,556814.2574,185.6
+503,Metropolitan Sales and Rental,Value Added Reseller,1980,30000.0,Guardian Bank,Hooksett,United States,5178.6125,517.86125,10,0.0,8,2,46,0.0,5178.6125,17.26
+504,Historic Bicycle Sales,Specialty Bike Shop,1986,150000.0,Reserve Security,Redford,United States,26558.922,1562.2895294117645,17,0.0,4,1,40,0.0,26558.922,17.71
+505,Honest Repair Service,Warehouse,1979,300000.0,International Bank,Kelso,United States,163851.8866,2074.0745139240507,79,3761.8879,4,1,47,2.3,160089.9987,53.36
+506,Great Bikes,Value Added Reseller,1985,30000.0,International Security,Casper,United States,700803.7857,2416.564778275862,290,3513.458,12,2,41,0.5,697290.3277,2324.3
+507,Global Sporting Goods,Specialty Bike Shop,1978,150000.0,Primary International,Stafford,United States,0.0,0.0,1,0.0,0,0,48,,0.0,0.0
+508,Designer Department Stores,Warehouse,1984,300000.0,United Security,Hillsboro,United States,0.0,0.0,1,0.0,0,0,42,,0.0,0.0
+509,Fun Toys and Bikes,Value Added Reseller,1977,30000.0,Primary Bank & Reserve,Tucson,United States,95228.2244,942.8537069306931,101,1926.6739,4,1,49,2.02,93301.55050000001,311.01
+510,World Bike Discount Store,Specialty Bike Shop,1983,150000.0,Guardian Bank,Trabuco Canyon,United States,4918.5235,491.85235,10,0.0,8,1,43,0.0,4918.5235,3.28
+511,Wheel Gallery,Warehouse,1976,300000.0,Reserve Security,San Mateo,United States,19413.9889,882.454040909091,22,0.0,4,1,50,0.0,19413.9889,6.47
+512,Tiny Bike Boutique,Value Added Reseller,1982,30000.0,International Bank,Nashville,United States,194423.137,1472.902553030303,132,140.9382,4,1,44,0.07,194282.19879999998,647.61
+513,Village Tours,Specialty Bike Shop,1975,150000.0,International Security,Newport,United States,14603.1194,405.64220555555556,36,0.0,4,1,51,0.0,14603.1194,9.74
+514,Retail Mall,Warehouse,1981,300000.0,Primary International,Richmond,Canada,799277.8953,1772.2348011086474,451,4491.9557,12,2,45,0.56,794785.9395999999,264.93
+515,Rural Bicycle Supply,Value Added Reseller,1974,30000.0,United Security,North York,Canada,0.0,0.0,1,0.0,0,0,52,,0.0,0.0
+516,Seats and Saddles Company,Specialty Bike Shop,1980,150000.0,Primary Bank & Reserve,Kingston,Canada,1229.4589,1229.4589,1,0.0,1,1,46,0.0,1229.4589,0.82
+517,Racing Store,Warehouse,1991,300000.0,Guardian Bank,Les Ulis,France,0.0,0.0,1,0.0,0,0,35,,0.0,0.0
+518,Regional Cycle Shop,Value Added Reseller,1979,30000.0,Reserve Security,Berlin,Germany,1525.392,508.464,3,0.0,3,1,47,0.0,1525.392,5.08
+519,List Price Catalog Company,Specialty Bike Shop,1992,150000.0,International Bank,Melbourne,Australia,59063.885200000004,868.5865470588236,68,870.0781999999999,4,2,34,1.47,58193.807,38.8
+520,Metro Metals Co.,Warehouse,1978,300000.0,International Security,London,United Kingdom,299985.1981,2499.8766508333333,120,9851.9763,4,1,48,3.28,290133.2218,96.71
+521,Mobile Outlet,Value Added Reseller,1974,80000.0,Primary International,Woonsocket,United States,1.374,1.374,1,0.0,1,1,52,0.0,1.374,0.0
+522,Small Bike Accessories Shop,Specialty Bike Shop,1976,150000.0,United Security,Cheektowaga,United States,68431.0819,824.4708662650603,83,1113.6628,4,1,50,1.63,67317.4191,44.88
+523,Futuristic Sport Distributors,Warehouse,1978,300000.0,Primary Bank & Reserve,Longmont,United States,309077.4105,975.0076041009463,317,1411.1054,8,1,48,0.46,307666.3051,102.56
+524,Chain and Chain Tool Distributions,Value Added Reseller,1980,80000.0,Guardian Bank,Smithfield,United States,165.231,165.231,1,0.0,1,1,46,0.0,165.231,0.21
+525,Cycles and Scooters,Specialty Bike Shop,1982,150000.0,Reserve Security,Byron,United States,15007.2845,1154.4065,13,0.0,3,1,44,0.0,15007.2845,10.0
+526,Finer Sales and Service,Warehouse,1984,300000.0,International Bank,Ottawa,Canada,0.0,0.0,1,0.0,0,0,42,,0.0,0.0
+527,Fun Times Club,Value Added Reseller,1986,80000.0,International Security,Parker,United States,268166.0546,1230.1195165137613,218,70.4691,12,1,40,0.03,268095.5855,335.12
+528,Alpine Ski House,Specialty Bike Shop,1988,150000.0,Primary International,Elk Grove,United States,11346.8814,810.4915285714286,14,0.0,7,1,38,0.0,11346.8814,7.56
+529,Big-Time Bike Store,Warehouse,1990,300000.0,United Security,Camarillo,United States,83292.2089,1110.5627853333333,75,0.0,8,1,36,0.0,83292.2089,27.76
+530,Valuable Bike Parts Company,Value Added Reseller,1992,80000.0,Primary Bank & Reserve,Orlando,United States,249378.6837,791.6783609523809,315,362.61400000000003,8,2,34,0.15,249016.0697,311.27
+531,Sunny Place Bikes,Specialty Bike Shop,1994,150000.0,Guardian Bank,Vero Beach,United States,83359.9455,786.4145801886792,106,74.0147,11,1,32,0.09,83285.9308,55.52
+532,The Showroom,Warehouse,1996,300000.0,Reserve Security,Kanata,Canada,2041.0745000000002,408.21490000000006,5,0.0,4,2,30,0.0,2041.0745000000002,0.68
+533,Tenth Bike Store,Value Added Reseller,1998,80000.0,International Bank,Sillery,Canada,458373.1887,1625.4368393617021,282,281.8764,8,2,28,0.06,458091.3123,572.61
+534,Recommended Bicycles,Specialty Bike Shop,2000,150000.0,International Security,Mississauga,Canada,1294.2529,647.12645,2,0.0,2,1,26,0.0,1294.2529,0.86
+535,Spa and Exercise Outfitters,Warehouse,2002,300000.0,Primary International,Cergy,France,209695.1458,794.2997946969697,264,556.8593,8,2,24,0.27,209138.2865,69.71
+536,Next Door Cycles,Value Added Reseller,2004,100000.0,United Security,Berlin,Germany,220496.689,1645.4976791044778,134,4163.7085,4,2,22,1.89,216332.9805,216.33
+537,Preferable Bikes,Specialty Bike Shop,2005,100000.0,Primary Bank & Reserve,Rhodes,Australia,0.0,0.0,1,0.0,0,0,21,,0.0,0.0
+538,Prosperous Tours,Warehouse,2003,300000.0,Guardian Bank,London,United Kingdom,354607.3253,960.9954615176152,369,2200.5211,8,1,23,0.62,352406.8042,117.47
+539,Glossy Bikes,Value Added Reseller,2004,80000.0,Reserve Security,Lake George,United States,239853.1192,1175.7505843137253,204,2765.3785,4,1,22,1.15,237087.7407,296.36
+540,Guaranteed Sales and Service,Specialty Bike Shop,1975,100000.0,International Bank,Burbank,United States,124961.2283,1373.200310989011,91,214.0144,8,2,51,0.17,124747.2139,124.75
+541,Nonskid Tire Company,Warehouse,2003,300000.0,International Security,Great Falls,United States,15319.2215,589.2008269230769,26,271.1952,10,2,23,1.77,15048.0263,5.02
+542,Finer Parts Shop,Value Added Reseller,1979,80000.0,Primary International,Kirkland,United States,172227.73129999998,1314.7155061068702,131,176.9477,9,2,47,0.1,172050.7836,215.06
+543,Friendly Neighborhood Bikes,Specialty Bike Shop,2002,100000.0,United Security,Johnson Creek,United States,11142.599999999999,742.8399999999999,15,0.0,5,1,24,0.0,11142.599999999999,11.14
+544,Valley Bicycle Specialists,Warehouse,1983,300000.0,Primary Bank & Reserve,Kansas City,United States,140130.8409,934.2056060000001,150,271.1952,6,2,43,0.19,139859.64570000002,46.62
+545,Finish and Sealant Products,Value Added Reseller,2001,80000.0,Guardian Bank,San Bruno,United States,5925.7862000000005,493.8155166666667,12,0.0,3,1,25,0.0,5925.7862000000005,7.41
+546,Field Trip Store,Value Added Reseller,1974,30000.0,Reserve Security,Loveland,United States,671618.0296,1881.2829960784313,357,5117.3462,8,1,52,0.76,666500.6834,2221.67
+547,Curbside Sporting Goods,Specialty Bike Shop,1976,80000.0,International Bank,Walnut Creek,United States,0.0,0.0,1,0.0,0,0,50,,0.0,0.0
+548,New Bikes Company,Warehouse,1978,150000.0,International Security,Bluffton,United States,5670.2261,945.0376833333333,6,0.0,4,2,48,0.0,5670.2261,3.78
+549,Daring Rides,Value Added Reseller,1980,30000.0,Primary International,Clearwater,United States,81838.6037,1387.0949779661019,59,0.0,4,1,46,0.0,81838.6037,272.8
+550,Remote Bicycle Specialists,Specialty Bike Shop,1982,80000.0,United Security,Quebec,Canada,26778.0142,431.9034548387097,62,0.0,8,1,44,0.0,26778.0142,33.47
+551,Vinyl and Plastic Goods Corporation,Warehouse,1984,150000.0,Primary Bank & Reserve,Toronto,Canada,16225.015,1622.5014999999999,10,0.0,9,2,42,0.0,16225.015,10.82
+552,Consolidated Messenger,Value Added Reseller,1986,30000.0,Guardian Bank,Toronto,Canada,128376.1096,923.5691338129496,139,37.0375,4,1,40,0.03,128339.07209999999,427.8
+553,Accessories Network,Specialty Bike Shop,1988,80000.0,Reserve Security,Paris,France,2165.7889,541.447225,4,50.1086,3,1,38,2.31,2115.6803,2.64
+554,Top of the Line Bikes,Warehouse,1990,150000.0,International Bank,Paderborn,Germany,3372.3384,674.46768,5,190.7256,3,1,36,5.66,3181.6128,2.12
+555,Twin Cycles,Value Added Reseller,1992,80000.0,International Security,Darlinghurst,Australia,7337.598,564.4306153846154,13,0.0,4,2,34,0.0,7337.598,9.17
+556,Variety Cycling,Specialty Bike Shop,1994,80000.0,Primary International,London,United Kingdom,97173.4233,1704.7968999999998,57,1314.0973,4,2,32,1.35,95859.326,119.82
+557,Purchase Mart,Warehouse,1996,150000.0,United Security,Wrentham,United States,8799.1298,419.006180952381,21,100.2172,4,1,30,1.14,8698.912600000001,5.8
+558,Retail Sales and Service,Value Added Reseller,1998,80000.0,Primary Bank & Reserve,Tilton,United States,299530.4863,1073.5859724014338,279,70.4691,12,2,28,0.02,299460.0172,374.33
+559,Some Discount Store,Specialty Bike Shop,2000,100000.0,Guardian Bank,Cheyenne,United States,109074.7558,3518.5405096774193,31,0.0,7,2,26,0.0,109074.7558,109.07
+560,Major Sport Suppliers,Warehouse,2002,300000.0,Reserve Security,Rock Springs,United States,1146.246,229.24920000000003,5,0.0,4,1,24,0.0,1146.246,0.38
+561,Mountain Toy Store,Value Added Reseller,2004,80000.0,International Bank,Sugar Land,United States,9078.4705,698.3438846153846,13,0.0,10,2,22,0.0,9078.4705,11.35
+562,Practical Bike Supply Company,Specialty Bike Shop,2005,100000.0,International Security,Woodbury,United States,10717.8638,1339.732975,8,0.0,4,2,21,0.0,10717.8638,10.72
+563,Systematic Sales,Warehouse,2003,300000.0,Primary International,Gilbert,United States,28016.698,1218.1173043478261,23,391.1602,4,1,23,1.4,27625.537800000002,9.21
+564,Imported and Domestic Cycles,Value Added Reseller,2004,100000.0,United Security,North Las Vegas,United States,149.031,149.031,1,0.0,1,1,22,0.0,149.031,0.15
+565,Metallic Paint and Overcoat Co,Specialty Bike Shop,1975,100000.0,Primary Bank & Reserve,Vista,United States,0.0,0.0,1,0.0,0,0,51,,0.0,0.0
+566,eCommerce Bikes,Warehouse,2003,300000.0,Guardian Bank,Gulfport,United States,446013.535,1695.8689543726234,263,495.358,8,1,23,0.11,445518.17699999997,148.51
+567,Global Plaza,Value Added Reseller,1979,80000.0,Reserve Security,Pigeon Forge,United States,158899.1489,4413.865247222222,36,6250.9293,4,1,47,3.93,152648.2196,190.81
+568,Economy Center,Specialty Bike Shop,2002,150000.0,International Bank,Toronto,Canada,3464.1748,1154.7249333333332,3,0.0,3,2,24,0.0,3464.1748,2.31
+569,Designated Distributors,Warehouse,1983,300000.0,International Security,Nepean,Canada,125357.0395,1217.05863592233,103,23.8569,4,1,43,0.02,125333.1826,41.78
+570,Family's Favorite Bike Shop,Value Added Reseller,2001,80000.0,Primary International,Montreal,Canada,10237.7845,602.2226176470588,17,0.0,7,1,25,0.0,10237.7845,12.8
+571,Community Department Stores,Specialty Bike Shop,1987,150000.0,United Security,Boulogne-sur-Mer,France,54633.6577,700.431508974359,78,0.0,8,1,39,0.0,54633.6577,36.42
+572,Versatile Sporting Goods Company,Warehouse,2000,300000.0,Primary Bank & Reserve,Braunschweig,Germany,8140.752,904.528,9,0.0,6,2,26,0.0,8140.752,2.71
+573,Nationwide Supply,Value Added Reseller,1991,80000.0,Guardian Bank,Rhodes,Australia,221169.7847,1128.417268877551,196,3887.8086,4,2,35,1.76,217281.9761,271.6
+574,Area Sheet Metal Supply,Specialty Bike Shop,1999,150000.0,Reserve Security,London,United Kingdom,2446.3776,349.4825142857143,7,0.0,5,1,27,0.0,2446.3776,1.63
+575,Bicycle Outfitters,Warehouse,1995,300000.0,International Bank,Cincinnati,United States,182730.2472,1575.2607517241381,116,202.9522,8,2,31,0.11,182527.295,60.84
+576,The Bike Mechanics,Value Added Reseller,1998,80000.0,International Security,Mansfield,United States,67941.1934,1509.804297777778,45,3252.8028999999997,11,2,28,4.79,64688.3905,80.86
+577,Synthetic Materials Manufacturing,Specialty Bike Shop,1999,150000.0,Primary International,Tacoma,United States,2898.7419000000004,579.7483800000001,5,0.0,3,2,27,0.0,2898.7419000000004,1.93
+578,The Bike Shop,Warehouse,1997,300000.0,United Security,Puyallup,United States,18521.2815,1322.9486785714287,14,0.0,9,1,29,0.0,18521.2815,6.17
+579,Riders Company,Value Added Reseller,2003,80000.0,Primary Bank & Reserve,Branch,United States,519411.3564,1374.1041174603174,378,9.9243,12,2,23,0.0,519401.4321,649.25
+580,Rural Sales and Service,Specialty Bike Shop,1996,150000.0,Guardian Bank,San Antonio,United States,5146.3219,735.1888428571428,7,0.0,2,1,30,0.0,5146.3219,3.43
+581,Safe Toys,Warehouse,2002,300000.0,Reserve Security,Rio Rancho,United States,131600.9354,3463.1825105263156,38,5928.107599999999,4,1,24,4.5,125672.82779999998,41.89
+582,Professional Sales and Service,Value Added Reseller,1995,80000.0,International Bank,Van Nuys,United States,112888.6666,696.8436209876543,162,1362.5997,4,1,31,1.21,111526.06689999999,139.41
+583,Professional Containers and Packaging Co.,Specialty Bike Shop,2001,150000.0,International Security,Surprise,United States,11739.8794,345.2905705882353,34,0.0,4,1,25,0.0,11739.8794,7.83
+584,Qualified Sales and Repair Services,Warehouse,1994,300000.0,Primary International,Savannah,United States,137715.8538,1197.529163478261,115,0.0,4,1,32,0.0,137715.8538,45.91
+585,Next-Door Bike Store,Value Added Reseller,2000,80000.0,United Security,Memphis,United States,131102.9823,1024.24204921875,128,660.3055999999999,7,1,26,0.5,130442.6767,163.05
+586,One Bike Company,Specialty Bike Shop,1993,150000.0,Primary Bank & Reserve,Montreal,Canada,60761.5522,1292.7989829787234,47,30.7956,8,1,33,0.05,60730.7566,40.49
+587,Our Sporting Goods Store,Warehouse,1999,300000.0,Guardian Bank,Ottawa,Canada,18030.7282,948.9856947368422,19,0.0,5,1,27,0.0,18030.7282,6.01
+588,General Cycle Storehouse,Value Added Reseller,1992,80000.0,Reserve Security,Burnaby,Canada,261429.7734,1950.9684582089553,134,3301.8968999999997,8,1,34,1.26,258127.8765,322.66
+589,Hiatus Bike Tours,Specialty Bike Shop,1998,150000.0,International Bank,Paris,France,0.0,0.0,1,0.0,0,0,28,,0.0,0.0
+590,Lustrous Paints and Components,Warehouse,1991,300000.0,International Security,Poing,Germany,1344.588,1344.588,1,0.0,1,1,35,0.0,1344.588,0.45
+591,Fitness Discount Store,Value Added Reseller,1997,80000.0,Primary International,Melbourne,Australia,3405.0733,130.9643576923077,26,240.83419999999998,4,1,29,7.07,3164.2391000000002,3.96
+592,Cycling Goods,Specialty Bike Shop,1990,150000.0,United Security,London,United Kingdom,60927.8699,628.1223701030927,97,70.4691,8,2,36,0.12,60857.400799999996,40.57
+593,Expert Sports Store,Warehouse,1996,300000.0,Primary Bank & Reserve,Holland,United States,2917.9404000000004,486.32340000000005,6,135.5976,3,1,30,4.65,2782.3428000000004,0.93
+594,Casual Bicycle Store,Value Added Reseller,1989,80000.0,Guardian Bank,Nashua,United States,357052.9363,1357.6157273764259,263,898.4884000000001,8,2,37,0.25,356154.4479,445.19
+595,Cycle Clearance,Specialty Bike Shop,1995,150000.0,Reserve Security,Albany,United States,10355.134900000001,941.3759000000001,11,50.1086,4,1,31,0.48,10305.026300000001,6.87
+596,Coho Sports,Warehouse,1988,300000.0,International Bank,Everett,United States,8477.6171,605.5440785714285,14,45.1992,8,1,38,0.53,8432.4179,2.81
+597,All Seasons Sports Supply,Value Added Reseller,1994,30000.0,International Security,Houston,United States,7436.268,619.689,12,0.0,4,1,32,0.0,7436.268,24.79
+598,Black Bicycle Company,Specialty Bike Shop,1987,150000.0,Primary International,Branson,United States,2472.3107,1236.15535,2,0.0,2,1,39,0.0,2472.3107,1.65
+599,Westside Plaza,Warehouse,1993,300000.0,United Security,Sand City,United States,534956.2787,2635.2526044334977,203,18970.3009,4,1,33,3.55,515985.97780000005,172.0
+600,Strenuous Exercise Shop,Value Added Reseller,1986,30000.0,Primary Bank & Reserve,Norwalk,United States,0.0,0.0,1,0.0,0,0,40,,0.0,0.0
+601,Transport Bikes,Specialty Bike Shop,1992,150000.0,Guardian Bank,Sandy,United States,4481.4769,407.4069909090909,11,50.1086,4,1,34,1.12,4431.3683,2.95
+602,Ultimate Bike Shop,Warehouse,1985,300000.0,Reserve Security,Maryville,United States,122360.6647,2780.9241977272727,44,5630.6085,9,1,41,4.6,116730.05619999999,38.91
+603,Retail Toy Store,Value Added Reseller,1991,30000.0,International Bank,Miami,United States,5291.4436,755.9205142857143,7,0.0,7,2,35,0.0,5291.4436,17.64
+604,Sellers of Cycles,Specialty Bike Shop,1984,150000.0,International Security,Clackamas,United States,24684.15,949.3903846153846,26,0.0,4,1,42,0.0,24684.15,16.46
+605,Outstanding Cycles,Warehouse,1990,300000.0,Primary International,Spokane,United States,204203.3698,1237.5961806060604,165,3953.1699,4,1,36,1.94,200250.19989999998,66.75
+606,Little Bicycle Supply Shop,Value Added Reseller,1983,30000.0,United Security,Mosinee,United States,3560.9519999999998,593.492,6,0.0,3,1,43,0.0,3560.9519999999998,11.87
+607,Maintenance and Repair for Bicycles,Specialty Bike Shop,1989,150000.0,Primary Bank & Reserve,La Marque,United States,18772.6824,1564.3902,12,190.7256,4,1,37,1.02,18581.9568,12.39
+608,Golf and Cycle Store,Warehouse,1982,300000.0,Guardian Bank,La Mesa,United States,585516.433,2828.581801932367,207,17609.7676,8,1,44,3.01,567906.6653999999,189.3
+609,Good Toys,Value Added Reseller,1988,30000.0,Reserve Security,Auburn,United States,2803.9816,350.4977,8,0.0,6,1,38,0.0,2803.9816,9.35
+610,Fitness Department Stores,Specialty Bike Shop,1981,150000.0,International Bank,Scottsdale,United States,1220.4564,406.8188,3,190.7256,3,1,45,15.63,1029.7308,0.69
+611,Front Runner Bikes,Warehouse,1987,300000.0,International Security,Bradenton,United States,184837.3297,1087.2784100000001,170,3342.7624,4,1,39,1.81,181494.5673,60.5
+612,General Associates,Value Added Reseller,1980,30000.0,Primary International,Hollywood,United States,101000.42480000001,952.8341962264152,106,0.0,12,1,46,0.0,101000.42480000001,336.67
+613,Famous Bike Shop,Specialty Bike Shop,1986,150000.0,United Security,Vancouver,Canada,45502.9712,745.9503475409836,61,18.673299999999998,8,1,40,0.04,45484.2979,30.32
+614,Favorite Toy Distributor,Warehouse,1979,300000.0,Primary Bank & Reserve,Paris,France,283745.8829,2533.4453830357147,112,5030.161,4,1,47,1.77,278715.7219,92.91
+615,Fast Services,Value Added Reseller,1985,30000.0,Guardian Bank,Leipzig,Germany,6369.0,530.75,12,0.0,5,2,41,0.0,6369.0,21.23
+616,Eastward Bike Accessories,Specialty Bike Shop,1978,150000.0,Reserve Security,Matraville,Australia,2983.0189,426.1455571428572,7,50.1086,4,1,48,1.68,2932.9103,1.96
+617,Tubeless Tire Company,Warehouse,1984,300000.0,International Bank,Oxford,United Kingdom,200.052,200.052,1,0.0,1,1,42,0.0,200.052,0.07
+618,Seventh Bike Store,Value Added Reseller,1977,30000.0,International Security,Plaistow,United States,402108.472,1058.1801894736843,380,301.18039999999996,12,2,49,0.07,401807.2916,1339.36
+619,Strong Metal Manufacturing,Specialty Bike Shop,1983,150000.0,Primary International,Ithaca,United States,0.0,0.0,1,0.0,0,0,43,,0.0,0.0
+620,Tires and Tubes,Warehouse,1976,300000.0,United Security,Cheyenne,United States,0.0,0.0,1,0.0,0,0,50,,0.0,0.0
+621,Running and Cycling Gear,Value Added Reseller,1982,30000.0,Primary Bank & Reserve,Bellingham,United States,215977.9626,1553.798292086331,139,2337.2518999999998,4,1,44,1.08,213640.7107,712.14
+622,Gift and Toy Store,Specialty Bike Shop,1975,150000.0,Guardian Bank,Tuscola,United States,49617.7903,463.7176663551402,107,24.9438,8,2,51,0.05,49592.8465,33.06
+623,Hardware Components,Warehouse,1981,300000.0,Reserve Security,Minneapolis,United States,408483.4465,4805.687605882353,85,577.155,4,1,45,0.14,407906.2915,135.97
+624,First Cycle Store,Value Added Reseller,1974,30000.0,International Bank,Scottsdale,United States,138868.2962,1207.5504017391306,115,0.0,10,1,52,0.0,138868.2962,462.89
+625,Major Sporting Goods,Specialty Bike Shop,1980,150000.0,International Security,Chandler,United States,939.588,469.794,2,0.0,2,1,46,0.0,939.588,0.63
+626,Retail Sporting Goods,Warehouse,1991,300000.0,Primary International,Las Vegas,United States,183.9382,183.9382,1,0.0,1,1,35,0.0,183.9382,0.06
+627,Exchange Parts Inc.,Value Added Reseller,1979,30000.0,United Security,Raleigh,United States,112448.4311,969.383026724138,116,2367.9426,4,1,47,2.11,110080.4885,366.93
+628,Executive Discount Store,Specialty Bike Shop,1992,150000.0,Primary Bank & Reserve,Miami,United States,2418.8216,806.2738666666668,3,0.0,2,1,34,0.0,2418.8216,1.61
+629,Efficient Cycling,Warehouse,1978,300000.0,Guardian Bank,Calgary,Canada,12224.878999999999,873.2056428571428,14,341.0515,4,1,48,2.79,11883.8275,3.96
+630,Eastside Parts Shop,Value Added Reseller,1974,80000.0,Reserve Security,Toronto,Canada,1691.88,422.97,4,0.0,3,1,52,0.0,1691.88,2.11
+631,Tandem Sales and Service,Specialty Bike Shop,1976,150000.0,International Bank,Toronto,Canada,24970.540100000002,832.3513366666667,30,0.0,6,1,50,0.0,24970.540100000002,16.65
+632,Ultimate Bicycle Company,Warehouse,1978,300000.0,International Security,Morangis,France,147963.7934,1034.711841958042,143,300.06609999999995,4,1,48,0.2,147663.7273,49.22
+633,Rustic Bike Store,Value Added Reseller,1980,80000.0,Primary International,Augsburg,Germany,3192.3709,354.70787777777775,9,50.1086,4,1,46,1.57,3142.2623,3.93
+634,Sensible Sports,Specialty Bike Shop,1982,150000.0,United Security,Rhodes,Australia,26661.6301,1269.6014333333333,21,622.2854,4,1,44,2.33,26039.344699999998,17.36
+635,Sports Store,Warehouse,1984,300000.0,Primary Bank & Reserve,Cambridge,United Kingdom,6278.4211000000005,697.6023444444445,9,45.1992,4,1,42,0.72,6233.2219000000005,2.08
+636,Recreation Systems,Value Added Reseller,1986,80000.0,Guardian Bank,Logansport,United States,3554.9671,222.18544375,16,0.0,7,2,40,0.0,3554.9671,4.44
+637,Reliable Retail Center,Specialty Bike Shop,1988,150000.0,Reserve Security,Toronto,Canada,8476.683,565.1122,15,0.0,6,1,38,0.0,8476.683,5.65
+638,Metropolitan Equipment,Warehouse,1990,300000.0,International Bank,Paris,France,643745.896,1589.4960395061728,405,4366.2528,8,1,36,0.68,639379.6431999999,213.13
+639,Producer Goods Clearinghouse,Value Added Reseller,1992,80000.0,International Security,Frankfurt,Germany,12795.432,492.132,26,0.0,7,2,34,0.0,12795.432,15.99
+640,Liquidation Sales,Specialty Bike Shop,1994,150000.0,Primary International,Perth,Australia,61620.2622,780.0033189873417,79,682.103,4,2,32,1.11,60938.159199999995,40.63
+641,Extended Tours,Warehouse,1996,300000.0,United Security,London,United Kingdom,5615.5794000000005,623.9532666666668,9,0.0,4,2,30,0.0,5615.5794000000005,1.87
+642,Fitness Sport Boutique,Value Added Reseller,1998,80000.0,Primary Bank & Reserve,Kittery,United States,258976.6809,1976.921228244275,131,106.6266,4,2,28,0.04,258870.05430000002,323.59
+643,Friendly Bike Shop,Specialty Bike Shop,2000,150000.0,Guardian Bank,Port Huron,United States,30353.2139,843.1448305555555,36,211.4073,7,2,26,0.7,30141.8066,20.09
+644,Convenient Sales and Service,Warehouse,2002,300000.0,Reserve Security,Springfield,United States,173228.29439999998,1342.854995348837,129,142.9745,8,2,24,0.08,173085.31989999997,57.7
+645,Superior Hardware Distributors,Value Added Reseller,2004,100000.0,International Bank,Beaverton,United States,5229.212799999999,653.6515999999999,8,0.0,7,1,22,0.0,5229.212799999999,5.23
+646,Yellow Bicycle Company,Specialty Bike Shop,2005,100000.0,International Security,Saint Louis,United States,77468.5928,2766.7354571428573,28,0.0,5,2,21,0.0,77468.5928,77.47
+647,Solid Bike Parts,Warehouse,2003,300000.0,Primary International,Arlington,United States,101203.5836,887.7507333333333,114,0.0,8,2,23,0.0,101203.5836,33.73
+648,Small Bike Shop,Value Added Reseller,2004,80000.0,United Security,El Segundo,United States,424512.6951,1704.8702614457832,249,10081.046699999999,12,1,22,2.37,414431.6484,518.04
+649,Sports Products Store,Specialty Bike Shop,1975,100000.0,Primary Bank & Reserve,Santa Ana,United States,45287.6826,637.8546845070423,71,1.1471,8,1,51,0.0,45286.5355,45.29
+650,Permanent Finish Products,Warehouse,2003,300000.0,Guardian Bank,Reno,United States,577089.5722,1475.9324097186702,391,1407.8913,12,1,23,0.24,575681.6809,191.89
+651,Retread Tire Company,Value Added Reseller,1979,80000.0,Reserve Security,Augusta,United States,5751.6151,718.9518875,8,0.0,4,1,47,0.0,5751.6151,7.19
+652,Selected Distributors,Specialty Bike Shop,2002,100000.0,International Bank,Marietta,United States,17162.9517,780.1341681818183,22,0.0,4,1,24,0.0,17162.9517,17.16
+653,Mercantile Outlet,Warehouse,1983,300000.0,International Security,Toronto,Canada,144602.5816,1377.1674438095238,105,0.0,4,1,43,0.0,144602.5816,48.2
+654,Online Bike Warehouse,Value Added Reseller,2001,80000.0,Primary International,Aurora,Canada,667.8299999999999,333.91499999999996,2,0.0,2,2,25,0.0,667.8299999999999,0.83
+655,Operational Manufacturing,Value Added Reseller,1974,30000.0,United Security,Dorval,Canada,352.38599999999997,117.46199999999999,3,0.0,1,1,52,0.0,352.38599999999997,1.17
+656,Impervious Paint Company,Specialty Bike Shop,1976,80000.0,Primary Bank & Reserve,Paris,France,12728.322,748.7248235294118,17,0.0,4,2,50,0.0,12728.322,15.91
+657,Links Works,Warehouse,1978,150000.0,Guardian Bank,Ascheim,Germany,0.0,0.0,1,0.0,0,0,48,,0.0,0.0
+658,Mass Market Bikes,Value Added Reseller,1980,30000.0,Reserve Security,Alexandria,Australia,0.0,0.0,1,0.0,0,0,46,,0.0,0.0
+659,Shipping Specialists,Specialty Bike Shop,1982,80000.0,International Bank,London,United Kingdom,443.97,221.985,2,0.0,2,1,44,0.0,443.97,0.55
+660,Exhilarating Cycles,Warehouse,1984,150000.0,International Security,Howell,United States,336401.661,901.8811286863271,373,1458.5819,8,2,42,0.43,334943.07910000003,223.3
+661,General Department Stores,Value Added Reseller,1986,30000.0,Primary International,Calgary,Canada,34022.1735,641.9278018867924,53,316.3944,10,1,40,0.93,33705.7791,112.35
+662,Finer Sporting Goods,Specialty Bike Shop,1988,80000.0,United Security,Croix,France,34174.9217,569.5820283333334,60,822.7199,4,2,38,2.41,33352.201799999995,41.69
+663,Capital Riding Supplies,Warehouse,1990,150000.0,Primary Bank & Reserve,Augsburg,Germany,5404.2048,540.42048,10,45.1992,4,1,36,0.84,5359.0056,3.57
+664,Eastside Cycle Shop,Value Added Reseller,1992,80000.0,Guardian Bank,Melbourne,Australia,2669.1109,533.82218,5,50.1086,4,2,34,1.88,2619.0023,3.27
+665,Authentic Sales and Service,Specialty Bike Shop,1994,80000.0,Reserve Security,London,United Kingdom,1618.393,124.49176923076924,13,0.0,4,1,32,0.0,1618.393,2.02
+666,Bike Boutique,Warehouse,1996,150000.0,International Bank,Columbus,United States,284876.0711,1591.486430726257,179,0.0,8,2,30,0.0,284876.0711,189.92
+667,Traditional Department Stores,Value Added Reseller,1998,80000.0,International Security,Valley Stream,United States,158171.4804,1318.09567,120,245.7583,8,2,28,0.16,157925.7221,197.41
+668,Official Parts Shop,Specialty Bike Shop,2000,100000.0,Primary International,Kelso,United States,85647.4368,984.4532965517241,87,152.47019999999998,8,2,26,0.18,85494.9666,85.49
+669,Racing Bike Outlet,Warehouse,2002,300000.0,United Security,Federal Way,United States,7643.9962,509.59974666666665,15,0.0,7,2,24,0.0,7643.9962,2.55
+670,First Bike Store,Value Added Reseller,2004,80000.0,Primary Bank & Reserve,Odessa,United States,711864.7624,2281.6178282051283,312,431.0209,12,2,22,0.06,711433.7415,889.29
+671,"Contoso, Ltd.",Specialty Bike Shop,2005,100000.0,Guardian Bank,San Antonio,United States,0.0,0.0,1,0.0,0,0,21,,0.0,0.0
+672,Utilitarian Sporting Goods,Warehouse,2003,300000.0,Reserve Security,Ogden,United States,147887.682,1464.2344752475249,101,3278.9701999999997,4,1,23,2.22,144608.7118,48.2
+673,Countryside Company,Value Added Reseller,2004,100000.0,International Bank,Bountiful,United States,6947.535,496.2525,14,0.0,7,2,22,0.0,6947.535,6.95
+674,Discount Tours,Specialty Bike Shop,1975,100000.0,International Security,Daly City,United States,31751.7763,473.9071089552239,67,0.0,11,1,51,0.0,31751.7763,31.75
+675,Bike Goods,Warehouse,2003,300000.0,Primary International,North Miami Beach,United States,40221.1014,744.8352111111111,54,0.0,12,1,23,0.0,40221.1014,13.41
+676,Better Bike Shop,Value Added Reseller,1979,80000.0,United Security,Austell,United States,422706.6026,1177.4557175487464,359,196.8845,12,1,47,0.05,422509.7181,528.14
+677,Tire Exchange,Specialty Bike Shop,2002,150000.0,Primary Bank & Reserve,Ottawa,Canada,18779.825100000002,276.1738985294118,68,28.8709,8,1,24,0.15,18750.9542,12.5
+678,Vigorous Exercise Company,Warehouse,1983,300000.0,Guardian Bank,Toronto,Canada,841908.7707999999,1588.507114716981,530,18238.7407,12,3,43,2.17,823670.0301,274.56
+679,Superb Sales and Repair,Value Added Reseller,2001,80000.0,Reserve Security,Montreal,Canada,88724.6287,996.9059404494382,89,0.0,9,1,25,0.0,88724.6287,110.91
+680,Racing Tours,Specialty Bike Shop,1987,150000.0,International Bank,Sèvres,France,20417.2598,486.1252333333333,42,9.7426,4,1,39,0.05,20407.5172,13.61
+681,Showcase for Cycles,Warehouse,2000,300000.0,International Security,Sulzbach Taunus,Germany,1029.192,514.596,2,0.0,2,1,26,0.0,1029.192,0.34
+682,Popular Bike Lines,Value Added Reseller,1991,80000.0,Primary International,Newcastle,Australia,105590.1311,676.8598147435897,156,1414.3145,4,2,35,1.34,104175.8166,130.22
+683,Oils and Fluids Warehouse,Specialty Bike Shop,1999,150000.0,United Security,London,United Kingdom,62380.1211,1356.0895891304347,46,16.7156,8,2,27,0.03,62363.40549999999,41.58
+684,Lease-a-Bike Shop,Warehouse,1995,300000.0,Primary Bank & Reserve,Milford,United States,394260.688,1408.0738857142858,280,639.8608999999999,12,2,31,0.16,393620.8271,131.21
+685,Family Cycle Store,Value Added Reseller,1998,80000.0,Guardian Bank,Montreal,Canada,250219.2785,1382.426953038674,181,365.4412,8,1,28,0.15,249853.83729999998,312.32
+686,Finished Parts Shop,Specialty Bike Shop,1999,150000.0,Reserve Security,Suresnes,France,35704.7489,915.506382051282,39,0.0,8,2,27,0.0,35704.7489,23.8
+687,Functional Store South,Warehouse,1997,300000.0,International Bank,München,Germany,153764.3535,686.4480066964286,224,834.0772,4,1,29,0.54,152930.2763,50.98
+688,Bike Part Wholesalers,Value Added Reseller,2003,80000.0,International Security,Sydney,Australia,105520.8817,617.0811795321638,171,1994.5939999999998,4,2,23,1.89,103526.2877,129.41
+689,Consumer Equipment,Specialty Bike Shop,1996,150000.0,Primary International,London,United Kingdom,0.0,0.0,1,0.0,0,0,30,,0.0,0.0
+690,Active Cycling,Warehouse,2002,300000.0,United Security,Heath,United States,1805.4540000000002,902.7270000000001,2,0.0,2,2,24,0.0,1805.4540000000002,0.6
+691,Mountain Bike Store,Value Added Reseller,1995,80000.0,Primary Bank & Reserve,New Haven,United States,106971.4345,1048.7395539215686,102,1323.8062,4,1,31,1.24,105647.6283,132.06
+692,Successful Sales Company,Specialty Bike Shop,2001,150000.0,Guardian Bank,Tigard,United States,39171.4131,412.3306642105263,95,0.0,8,2,25,0.0,39171.4131,26.11
+693,Stock Parts and Supplies,Warehouse,1994,300000.0,Reserve Security,Hillsboro,United States,178066.6502,2000.7488786516853,89,5119.1417,4,1,32,2.87,172947.5085,57.65
+694,The Accessories Store,Value Added Reseller,2000,80000.0,International Bank,Medford,United States,3520.1692000000003,440.02115000000003,8,0.0,5,2,26,0.0,3520.1692000000003,4.4
+695,Responsible Bike Dealers,Specialty Bike Shop,1993,150000.0,International Security,Kansas City,United States,23811.2557,366.3270107692308,65,0.0,8,2,33,0.0,23811.2557,15.87
+696,Roadway Supplies,Warehouse,1999,300000.0,Primary International,Riverton,United States,1778.4284,889.2142,2,0.0,2,1,27,0.0,1778.4284,0.59
+697,Brakes and Gears,Value Added Reseller,1992,80000.0,United Security,Tooele,United States,877107.1923,2943.3127258389263,298,5169.3044,12,2,34,0.59,871937.8879,1089.92
+698,Western Bike Supplies,Specialty Bike Shop,1998,150000.0,Primary Bank & Reserve,Cedar City,United States,19957.4547,950.3549857142856,21,211.4073,4,1,28,1.06,19746.0474,13.16
+699,Sensational Discount Store,Warehouse,1991,300000.0,Guardian Bank,Kannapolis,United States,323.994,323.994,1,0.0,1,1,35,0.0,323.994,0.11
+700,Underglaze and Finish Company,Value Added Reseller,1997,80000.0,Reserve Security,Charlotte,United States,120639.5433,768.4047343949045,157,16.451700000000002,4,1,29,0.01,120623.0916,150.78
+701,Future Bikes,Warehouse,1996,300000.0,Guardian Bank,Calgary,Canada,11038.0303,919.8358583333334,12,0.0,6,1,30,0.0,11038.0303,3.68
