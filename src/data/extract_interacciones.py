@@ -1,105 +1,78 @@
+"""Optional step: refresh data/raw/dataset_interacciones.csv from AdventureWorksDW2022.
+
+The connection comes from environment variables (see .env.example). The rest of the
+pipeline runs from the CSV files in the repository and never needs this script.
+"""
+import os
 import sys
-import warnings
-from pathlib import Path
-
-# Suprimir advertencia de pandas sobre el uso de conexiones directas de DBAPI2 sin SQLAlchemy
-warnings.filterwarnings("ignore", category=UserWarning, message=".*pandas only supports SQLAlchemy connectable.*")
-
-# Definir la raíz del proyecto y agregarla a sys.path para importaciones absolutas
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
-if str(PROJECT_ROOT) not in sys.path:
-    sys.path.append(str(PROJECT_ROOT))
 
 import pandas as pd
-import pyodbc
 
-def extraer_interacciones():
-    """
-    Se conecta a la base de datos SQL Server, extrae la matriz de interacciones
-    usuario-producto unificando el historial B2C y B2B, y la guarda como CSV.
-    """
-    print("[Extracción] Iniciando la extracción de la matriz de interacciones...")
+from src.config import FULL_RAW_DIR
 
-    # Configuración de conexión
-    server = r".\MULTI"
-    database = "AdventureWorksDW2022"
+DRIVERS = ("ODBC Driver 18 for SQL Server", "ODBC Driver 17 for SQL Server", "SQL Server")
 
-    # Seleccionar controlador de SQL Server de forma dinámica
-    drivers = pyodbc.drivers()
-    driver = None
-    for d in ["ODBC Driver 18 for SQL Server", "ODBC Driver 17 for SQL Server", "SQL Server"]:
-        if d in drivers:
-            driver = d
-            break
+QUERY = """
+SELECT CustomerKey AS UserKey, 'B2C' AS UserType, ProductKey, OrderQuantity,
+       (SalesAmount - TotalProductCost) AS Margen_Neto
+FROM FactInternetSales
+UNION ALL
+SELECT ResellerKey AS UserKey, 'B2B' AS UserType, ProductKey, OrderQuantity,
+       (SalesAmount - TotalProductCost) AS Margen_Neto
+FROM FactResellerSales;
+"""
 
-    if not driver:
-        print("[Error] No se encontró un controlador ODBC compatible para SQL Server.")
-        print("Controladores disponibles:", drivers)
-        return False
 
-    # Construcción de la cadena de conexión
-    conn_str = f"DRIVER={{{driver}}};SERVER={server};DATABASE={database};Trusted_Connection=yes;"
-    if "ODBC Driver 18" in driver:
-        conn_str += "TrustServerCertificate=yes;"
+def _quote(value: str) -> str:
+    """Wrap an ODBC value in braces so characters such as ; cannot add attributes."""
+    return "{" + value.replace("}", "}}") + "}"
 
-    # Consulta SQL solicitada
-    query = """
-    SELECT 
-        CustomerKey AS UserKey,
-        'B2C' AS UserType,
-        ProductKey,
-        OrderQuantity,
-        (SalesAmount - TotalProductCost) AS Margen_Neto
-    FROM FactInternetSales
-    UNION ALL
-    SELECT 
-        ResellerKey AS UserKey,
-        'B2B' AS UserType,
-        ProductKey,
-        OrderQuantity,
-        (SalesAmount - TotalProductCost) AS Margen_Neto
-    FROM FactResellerSales;
-    """
 
-    # Conectar y extraer los datos
+def build_connection_string(driver: str, env=os.environ) -> str:
+    server = env.get("SQLSERVER_HOST")
+    if not server:
+        raise RuntimeError("SQLSERVER_HOST is not set. Copy .env.example to .env and fill it in.")
+    parts = [
+        f"DRIVER={{{driver}}}",
+        f"SERVER={_quote(server)}",
+        f"DATABASE={_quote(env.get('SQLSERVER_DATABASE') or 'AdventureWorksDW2022')}",
+    ]
+    user = env.get("SQLSERVER_USER")
+    if user:
+        parts += [f"UID={_quote(user)}", f"PWD={_quote(env.get('SQLSERVER_PASSWORD', ''))}"]
+    else:
+        parts.append("Trusted_Connection=yes")
+    if env.get("SQLSERVER_TRUST_CERTIFICATE", "no").lower() == "yes":
+        parts.append("TrustServerCertificate=yes")
+    return ";".join(parts) + ";"
+
+
+def main() -> None:
     try:
-        print(f"[Conexión] Conectando a SQL Server ({server}) usando '{driver}'...")
-        conn = pyodbc.connect(conn_str)
-        print("[Conexión] Conexión establecida exitosamente.")
-        
-        print("[Extracción] Ejecutando consulta de interacciones en AdventureWorksDW2022...")
-        df = pd.read_sql(query, conn)
-        conn.close()
-        print(f"[Extracción] Datos extraídos correctamente. Dimensiones: {df.shape}")
-        
-    except pyodbc.Error as e:
-        print("\n" + "!" * 60)
-        print("[ERROR DE CONEXIÓN / SQL] No se pudo establecer la conexión con la base de datos.")
-        print("Por favor, verifica lo siguiente:")
-        print(f" 1. Que el servicio de SQL Server para la instancia '{server}' esté iniciado.")
-        print(" 2. Que el nombre del servidor sea correcto.")
-        print(" 3. Que tengas permisos de Windows para acceder.")
-        print(f"Detalle técnico del error: {e}")
-        print("!" * 60 + "\n")
-        return False
-    except Exception as e:
-        print(f"[Error Inesperado] Ocurrió un fallo general: {e}")
-        return False
+        import pyodbc
+    except ImportError:
+        sys.exit("pyodbc is missing: pip install -r requirements-extract.txt")
 
-    # Guardar el DataFrame
+    driver = next((name for name in DRIVERS if name in pyodbc.drivers()), None)
+    if driver is None:
+        sys.exit("No SQL Server ODBC driver found.")
     try:
-        ruta_salida = PROJECT_ROOT / "data" / "raw" / "dataset_interacciones.csv"
-        # Asegurar que el directorio de destino exista
-        ruta_salida.parent.mkdir(parents=True, exist_ok=True)
-        
-        print(f"[Almacenamiento] Guardando archivo CSV en: {ruta_salida}")
-        df.to_csv(ruta_salida, index=False, encoding="utf-8")
-        print("[Almacenamiento] Matriz de interacciones guardada con éxito.")
-        return True
-    except Exception as e:
-        print(f"[Error] No se pudo guardar el archivo CSV: {e}")
-        return False
+        connection_string = build_connection_string(driver)
+    except RuntimeError as error:
+        sys.exit(str(error))
+
+    connection = pyodbc.connect(connection_string, timeout=10)
+    try:
+        cursor = connection.cursor().execute(QUERY)
+        columns = [column[0] for column in cursor.description]
+        frame = pd.DataFrame.from_records(cursor.fetchall(), columns=columns)
+    finally:
+        connection.close()
+
+    output = FULL_RAW_DIR / "dataset_interacciones.csv"
+    frame.to_csv(output, index=False, encoding="utf-8")
+    print(f"{len(frame)} interactions written to {output}")
+
 
 if __name__ == "__main__":
-    exito = extraer_interacciones()
-    sys.exit(0 if exito else 1)
+    main()

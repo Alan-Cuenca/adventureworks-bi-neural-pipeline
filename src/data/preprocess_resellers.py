@@ -10,6 +10,7 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 
+from src.config import FIGURES_DIR, RAW_DIR
 from src.data.utils import aplicar_z_score, aplicar_one_hot_encoding, guardar_dataset
 
 def preprocess_resellers():
@@ -21,8 +22,8 @@ def preprocess_resellers():
     print("[Resellers B2B] Iniciando preprocesamiento...")
     
     # Ruta del archivo fuente y directorio de gráficos utilizando pathlib
-    ruta_entrada = PROJECT_ROOT / "data" / "raw" / "dataset_resellers_analisis.csv"
-    ruta_graficos = PROJECT_ROOT / "outputs" / "figures"
+    ruta_entrada = RAW_DIR / "dataset_resellers_analisis.csv"
+    ruta_graficos = FIGURES_DIR
     
     # 1. Carga de Datos
     try:
@@ -74,7 +75,7 @@ def preprocess_resellers():
             g.fig.suptitle("Matriz de Dispersión (Pairplot) de Resellers por Tipo de Negocio", y=1.02, fontsize=14, fontweight="bold")
             
             ruta_pairplot = ruta_graficos / "resellers_pairplot_distribucion.png"
-            g.savefig(ruta_pairplot, dpi=300, bbox_inches="tight")
+            g.savefig(ruta_pairplot, dpi=150, bbox_inches="tight")
             plt.close()
             print(f"[Resellers B2B] Gráfica guardada en: {ruta_pairplot}")
         except Exception as e:

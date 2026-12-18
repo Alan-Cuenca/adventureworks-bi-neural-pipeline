@@ -10,6 +10,7 @@ import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
 
+from src.config import FIGURES_DIR, RAW_DIR
 from src.data.utils import aplicar_z_score, aplicar_one_hot_encoding, guardar_dataset
 
 def preprocess_clientes():
@@ -21,8 +22,8 @@ def preprocess_clientes():
     print("[Clientes B2C] Iniciando preprocesamiento...")
     
     # Ruta del archivo fuente y directorio de gráficos utilizando pathlib
-    ruta_entrada = PROJECT_ROOT / "data" / "raw" / "dataset_clientes_final.csv"
-    ruta_graficos = PROJECT_ROOT / "outputs" / "figures"
+    ruta_entrada = RAW_DIR / "dataset_clientes_final.csv"
+    ruta_graficos = FIGURES_DIR
     
     # 1. Carga de Datos
     try:
@@ -75,7 +76,7 @@ def preprocess_clientes():
             g.fig.suptitle("Matriz de Dispersión (Pairplot) de Clientes por Género", y=1.02, fontsize=14, fontweight="bold")
             
             ruta_pairplot = ruta_graficos / "clientes_pairplot_distribucion.png"
-            g.savefig(ruta_pairplot, dpi=300, bbox_inches="tight")
+            g.savefig(ruta_pairplot, dpi=150, bbox_inches="tight")
             plt.close()
             print(f"[Clientes B2C] Gráfica guardada en: {ruta_pairplot}")
         except Exception as e:

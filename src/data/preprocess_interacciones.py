@@ -9,6 +9,7 @@ if str(PROJECT_ROOT) not in sys.path:
 import pandas as pd
 import joblib
 from sklearn.preprocessing import MinMaxScaler
+from src.config import MODELS_DIR, RAW_DIR
 from src.data.utils import guardar_dataset
 
 def preprocess_interacciones():
@@ -19,8 +20,8 @@ def preprocess_interacciones():
     print("[Preprocesamiento Interacciones] Iniciando preprocesamiento...")
 
     # Rutas de entrada y salida
-    ruta_entrada = PROJECT_ROOT / "data" / "raw" / "dataset_interacciones.csv"
-    ruta_scaler = PROJECT_ROOT / "outputs" / "models" / "target_scaler.pkl"
+    ruta_entrada = RAW_DIR / "dataset_interacciones.csv"
+    ruta_scaler = MODELS_DIR / "target_scaler.pkl"
 
     # 1. Carga del conjunto de datos
     try:

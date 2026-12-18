@@ -10,7 +10,7 @@ venv/
 data/interim/
 data/processed/
 data/ml_data/
-outputs/kt_search/
+outputs/sample/
 
 # Local / editor
 .vscode/

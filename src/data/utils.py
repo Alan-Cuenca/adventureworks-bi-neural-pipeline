@@ -5,9 +5,7 @@ import matplotlib.pyplot as plt
 import seaborn as sns
 from sklearn.preprocessing import StandardScaler
 
-# Definir dinámicamente la raíz del proyecto calculándola desde la ubicación de este script
-# src/data/utils.py -> parent is src/data -> parent.parent is src -> parent.parent.parent is project root
-PROJECT_ROOT = Path(__file__).resolve().parent.parent.parent
+from src.config import FIGURES_DIR, PROCESSED_DIR
 
 def aplicar_z_score(df: pd.DataFrame, columnas_numericas: list) -> pd.DataFrame:
     """
@@ -80,7 +78,7 @@ def generar_graficos_distribucion(df: pd.DataFrame, columna: str, ruta_salida: P
         return
 
     if ruta_salida is None:
-        ruta_salida = PROJECT_ROOT / "outputs" / "figures"
+        ruta_salida = FIGURES_DIR
     else:
         ruta_salida = Path(ruta_salida)
 
@@ -107,7 +105,7 @@ def generar_graficos_distribucion(df: pd.DataFrame, columna: str, ruta_salida: P
         columna_sanitizada = columna.replace("%", "pct").replace(" ", "_").lower()
         ruta_archivo = ruta_salida / f"{columna_sanitizada}_distribucion.png"
         
-        plt.savefig(ruta_archivo, dpi=300, bbox_inches='tight')
+        plt.savefig(ruta_archivo, dpi=150, bbox_inches='tight')
         plt.close(fig)
         print(f"[Graficado] Imagen guardada en: {ruta_archivo}")
         
@@ -120,7 +118,7 @@ def guardar_dataset(df: pd.DataFrame, nombre_archivo: str, ruta_salida: Path = N
     Guarda el DataFrame procesado en formato CSV sin exportar el índice de Pandas.
     """
     if ruta_salida is None:
-        ruta_salida = PROJECT_ROOT / "data" / "processed"
+        ruta_salida = PROCESSED_DIR
     else:
         ruta_salida = Path(ruta_salida)
 

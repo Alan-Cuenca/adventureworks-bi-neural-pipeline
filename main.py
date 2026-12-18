@@ -1,66 +1,57 @@
-import sys
+"""Run the whole pipeline.
+
+python main.py                  full data in data/raw
+python main.py --sample         small sample, writes to outputs/sample
+python main.py --extract        refresh the interactions from SQL Server first
+"""
+import argparse
+import os
 import subprocess
+import sys
 from pathlib import Path
 
-# Definir la raíz del proyecto (donde se encuentra este script orquestador)
 PROJECT_ROOT = Path(__file__).resolve().parent
 
-def ejecutar_script(nombre_script: str, ruta_script: Path):
-    """
-    Ejecuta un script de Python como un proceso independiente utilizando subprocess.
-    Informa del progreso en la consola y maneja errores en caso de fallo.
-    """
-    print(f"\n>>> [EJECUTANDO] {nombre_script}...")
-    print(f"    Ruta: {ruta_script}")
-    print("-" * 50)
-    
-    try:
-        # Ejecutar el script usando el mismo intérprete de Python activo
-        resultado = subprocess.run(
-            [sys.executable, str(ruta_script)],
-            cwd=str(PROJECT_ROOT),
-            check=True,
-            text=True
-        )
-        print("-" * 50)
-        print(f">>> [ÉXITO] {nombre_script} finalizó correctamente.")
-    except subprocess.CalledProcessError as e:
-        print("-" * 50)
-        print(f"ERROR: Falló la ejecución de '{nombre_script}'. Código de retorno: {e.returncode}")
-        raise RuntimeError(f"El pipeline se detuvo debido a un fallo en: {nombre_script}") from e
 
-def main():
-    print("=" * 60)
-    print("INICIANDO ORQUESTACIÓN COMPLETA DEL PIPELINE DE DATOS B2B/B2C")
-    print("=" * 60)
-    
-    # Definición ordenada de los scripts a ejecutar en el pipeline
-    pipeline = [
-        ("Paso 1: Extracción de Interacciones desde SQL Server", PROJECT_ROOT / "src" / "data" / "extract_interacciones.py"),
-        ("Paso 2: Preprocesamiento de Interacciones", PROJECT_ROOT / "src" / "data" / "preprocess_interacciones.py"),
-        ("Paso 3: Preprocesamiento de Clientes B2C", PROJECT_ROOT / "src" / "data" / "preprocess_clientes.py"),
-        ("Paso 4: Preprocesamiento de Resellers B2B", PROJECT_ROOT / "src" / "data" / "preprocess_resellers.py"),
-        ("Paso 5: Preprocesamiento de Productos (Inventario)", PROJECT_ROOT / "src" / "data" / "preprocess_productos.py"),
-        ("Paso 6: Generación de Reducción de Dimensionalidad t-SNE", PROJECT_ROOT / "src" / "visualization" / "visualizador_tsne.py")
+def run(title: str, module: str, *arguments: str, env: dict) -> None:
+    print(f"\n=== {title}", flush=True)
+    subprocess.run([sys.executable, "-m", module, *arguments], cwd=PROJECT_ROOT, env=env, check=True)
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    source = parser.add_mutually_exclusive_group()
+    source.add_argument("--sample", action="store_true", help="use data/sample and a short training")
+    source.add_argument("--extract", action="store_true", help="read the interactions from SQL Server first")
+    args = parser.parse_args()
+
+    env = {
+        **os.environ,
+        "DATA_SOURCE": "sample" if args.sample else "full",
+        "PYTHONIOENCODING": "utf-8",
+        "MPLBACKEND": "Agg",
+        "TF_CPP_MIN_LOG_LEVEL": "3",
+    }
+    steps = [
+        ("Preprocess interactions", "src.data.preprocess_interacciones"),
+        ("Preprocess customers (B2C)", "src.data.preprocess_clientes"),
+        ("Preprocess resellers (B2B)", "src.data.preprocess_resellers"),
+        ("Preprocess products", "src.data.preprocess_productos"),
+        ("t-SNE projections", "src.visualization.visualizador_tsne"),
+        ("Train and evaluate the networks", "src.models.train_models",
+         *(("--folds", "3", "--epochs", "10") if args.sample else ())),
+        ("Evaluation figures", "src.visualization.model_report"),
     ]
-    
+    if args.extract:
+        steps.insert(0, ("Extract interactions from SQL Server", "src.data.extract_interacciones"))
+
     try:
-        for paso, ruta in pipeline:
-            if not ruta.exists():
-                raise FileNotFoundError(f"El script no existe en la ruta especificada: {ruta}")
-            ejecutar_script(paso, ruta)
-            
-        print("\n" + "=" * 60)
-        print("PIPELINE EJECUTADO Y COMPLETADO CON ÉXITO")
-        print("Todas las bases de datos y figuras han sido actualizadas.")
-        print("=" * 60)
-        
-    except Exception as error:
-        print("\n" + "!" * 60)
-        print(f"CRÍTICO: El pipeline de procesamiento falló.")
-        print(f"Detalle del error: {error}")
-        print("!" * 60)
-        sys.exit(1)
+        for title, module, *arguments in steps:
+            run(title, module, *arguments, env=env)
+    except subprocess.CalledProcessError as error:
+        sys.exit(f"\nPipeline stopped: {title} failed with exit code {error.returncode}")
+    print("\nPipeline finished.")
+
 
 if __name__ == "__main__":
     main()

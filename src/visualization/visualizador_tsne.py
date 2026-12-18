@@ -12,6 +12,8 @@ import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 from sklearn.manifold import TSNE
 
+from src.config import FIGURES_DIR, RAW_DIR
+
 def generar_grafica_tsne(ruta_csv: str, columnas_numericas: list, columna_clase: str, nombre_salida: str):
     """
     Lee un dataset crudo, estandariza las columnas numéricas indicadas,
@@ -25,7 +27,7 @@ def generar_grafica_tsne(ruta_csv: str, columnas_numericas: list, columna_clase:
     if path_csv.exists():
         ruta_completa = path_csv
     else:
-        ruta_completa = PROJECT_ROOT / "data" / "raw" / ruta_csv
+        ruta_completa = RAW_DIR / ruta_csv
         
     try:
         # 1. Leer el dataset crudo
@@ -87,16 +89,17 @@ def generar_grafica_tsne(ruta_csv: str, columnas_numericas: list, columna_clase:
         plt.legend(title=columna_clase, bbox_to_anchor=(1.05, 1), loc='upper left')
         
         # 7. Guardar y liberar memoria
-        ruta_salida_dir = PROJECT_ROOT / "outputs" / "figures"
+        ruta_salida_dir = FIGURES_DIR
         ruta_salida_dir.mkdir(parents=True, exist_ok=True)
         ruta_archivo_salida = ruta_salida_dir / nombre_salida
         
-        plt.savefig(ruta_archivo_salida, dpi=300, bbox_inches='tight')
+        plt.savefig(ruta_archivo_salida, dpi=150, bbox_inches='tight')
         plt.close()
         print(f"[t-SNE] Gráfica guardada exitosamente en: {ruta_archivo_salida}\n")
         
     except Exception as e:
         print(f"[Error] Falló la ejecución de t-SNE para {ruta_csv}: {e}")
+        raise
 
 if __name__ == "__main__":
     # --- Ejecución Principal ---
