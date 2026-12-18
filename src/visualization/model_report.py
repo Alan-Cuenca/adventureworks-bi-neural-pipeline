@@ -19,7 +19,7 @@ def _style(axis) -> None:
 
 def plot_auc(reports: dict) -> None:
     names = list(reports)[::-1]
-    figure, axis = plt.subplots(figsize=(9, 4))
+    figure, axis = plt.subplots(figsize=(9, 4.6))
     for offset, kind, color, label in ((0.14, "network", NETWORK, "Neural network"),
                                        (-0.14, "baseline", BASELINE, "Logistic regression")):
         scores = [reports[name]["cv_roc_auc"][kind] for name in names]
@@ -27,7 +27,7 @@ def plot_auc(reports: dict) -> None:
         axis.errorbar([s["mean"] for s in scores], rows, xerr=[s["std"] for s in scores],
                       fmt="o", markersize=9, linewidth=2, color=color, label=label)
         for score, row in zip(scores, rows):
-            axis.annotate(f"{score['mean']:.2f}", (score["mean"], row), xytext=(0, 8),
+            axis.annotate(f"{score['mean']:.2f}", (score["mean"], row), xytext=(0, 8 if offset > 0 else -17),
                           textcoords="offset points", ha="center", fontsize=9, color=INK)
     axis.axvline(0.5, color=AXIS, linewidth=1)
     axis.text(0.503, len(names) - 0.55, "chance", color=MUTED, fontsize=9)
@@ -54,7 +54,8 @@ def plot_roc(reports: dict) -> None:
         axis.grid(color=GRID, linewidth=0.8)
         _style(axis)
     axes[0][0].set_ylabel("True positive rate", color=MUTED)
-    figure.legend(*axes[0][0].get_legend_handles_labels(), loc="upper center", ncol=2, frameon=False)
+    handles, labels = axes[0][0].get_legend_handles_labels()
+    figure.legend(handles[::-1], labels[::-1], loc="upper center", ncol=2, frameon=False)
     figure.savefig(FIGURES_DIR / "model_roc.png", dpi=160, bbox_inches="tight")
     plt.close(figure)
 

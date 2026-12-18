@@ -86,7 +86,7 @@ def _fit_fold(task: Task, features, target, groups, train, test, epochs: int):
 
 def _describe_inputs(task: Task, features) -> dict:
     """Ranges and categories the app needs to draw its form without the dataset."""
-    return {
+    description = {
         "numeric": {
             column: {
                 "min": float(features[column].min()),
@@ -97,6 +97,10 @@ def _describe_inputs(task: Task, features) -> dict:
         },
         "categorical": {column: sorted(features[column].astype(str).unique()) for column in task.categorical},
     }
+    if "Subcategoria" in task.categorical:  # each subcategory belongs to one category
+        pairs = features[["Subcategoria", "CategoriaPrincipal"]].drop_duplicates().sort_values("Subcategoria")
+        description["category_of"] = dict(zip(pairs["Subcategoria"], pairs["CategoriaPrincipal"]))
+    return description
 
 
 def train_task(task: Task, folds: int = 5, epochs: int = 60) -> dict:

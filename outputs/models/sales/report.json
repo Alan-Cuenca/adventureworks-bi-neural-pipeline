@@ -609,6 +609,43 @@
     "Clothing",
     "Components"
    ]
+  },
+  "category_of": {
+   "Bib-Shorts": "Clothing",
+   "Bike Racks": "Accessories",
+   "Bike Stands": "Accessories",
+   "Bottles and Cages": "Accessories",
+   "Bottom Brackets": "Components",
+   "Brakes": "Components",
+   "Caps": "Clothing",
+   "Chains": "Components",
+   "Cleaners": "Accessories",
+   "Cranksets": "Components",
+   "Derailleurs": "Components",
+   "Fenders": "Accessories",
+   "Forks": "Components",
+   "Gloves": "Clothing",
+   "Handlebars": "Components",
+   "Headsets": "Components",
+   "Helmets": "Accessories",
+   "Hydration Packs": "Accessories",
+   "Jerseys": "Clothing",
+   "Locks": "Accessories",
+   "Mountain Bikes": "Bikes",
+   "Mountain Frames": "Components",
+   "Pedals": "Components",
+   "Pumps": "Accessories",
+   "Road Bikes": "Bikes",
+   "Road Frames": "Components",
+   "Saddles": "Components",
+   "Shorts": "Clothing",
+   "Socks": "Clothing",
+   "Tights": "Clothing",
+   "Tires and Tubes": "Accessories",
+   "Touring Bikes": "Bikes",
+   "Touring Frames": "Components",
+   "Vests": "Clothing",
+   "Wheels": "Components"
   }
  }
 }
