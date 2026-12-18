@@ -12,7 +12,7 @@ import joblib
 import keras
 import pandas as pd
 
-from src.config import MODELS_DIR
+from src.config import PUBLISHED_MODELS_DIR
 from src.models.tasks import TASKS, Task, prepare_features
 
 
@@ -34,7 +34,7 @@ class Predictor:
         return scored
 
 
-def load_predictor(name: str, models_dir: Path = MODELS_DIR) -> Predictor:
+def load_predictor(name: str, models_dir: Path = PUBLISHED_MODELS_DIR) -> Predictor:
     directory = models_dir / name
     return Predictor(
         task=TASKS[name],

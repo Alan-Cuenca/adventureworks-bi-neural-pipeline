@@ -5,7 +5,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from src.config import MODELS_DIR
+from src.config import PUBLISHED_MODELS_DIR
 from src.models.predict import Predictor, load_predictor
 from src.models.tasks import TASKS
 
@@ -33,7 +33,7 @@ def get_predictor(name: str) -> Predictor:
 
 @st.cache_data
 def get_reports() -> dict:
-    return {name: json.loads((MODELS_DIR / name / "report.json").read_text(encoding="utf-8")) for name in TASKS}
+    return {name: json.loads((PUBLISHED_MODELS_DIR / name / "report.json").read_text(encoding="utf-8")) for name in TASKS}
 
 
 def percentage(value: float) -> str:

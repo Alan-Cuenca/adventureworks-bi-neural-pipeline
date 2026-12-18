@@ -24,4 +24,5 @@ RAW_DIR = SAMPLE_DIR if _IS_SAMPLE else FULL_RAW_DIR
 PROCESSED_DIR = PROJECT_ROOT / "data" / "processed" / DATA_SOURCE
 OUTPUT_DIR = PROJECT_ROOT / "outputs" / "sample" if _IS_SAMPLE else PROJECT_ROOT / "outputs"
 MODELS_DIR = OUTPUT_DIR / "models"
+PUBLISHED_MODELS_DIR = PROJECT_ROOT / "outputs" / "models"  # what the app and the CLI serve
 FIGURES_DIR = OUTPUT_DIR / "figures"

@@ -2,16 +2,13 @@
 import pandas as pd
 import pytest
 
-from src.config import PROJECT_ROOT
 from src.models.predict import load_predictor
 from src.models.tasks import TASKS, load_training_frame
-
-PUBLISHED = PROJECT_ROOT / "outputs" / "models"
 
 
 @pytest.mark.parametrize("name", TASKS)
 def test_published_model_scores_the_sample(name):
-    predictor = load_predictor(name, PUBLISHED)
+    predictor = load_predictor(name)
     frame = load_training_frame(TASKS[name])
     scored = predictor.predict(frame)
     assert len(scored) == len(frame)
@@ -23,13 +20,13 @@ def test_published_model_scores_the_sample(name):
 
 @pytest.mark.parametrize("name", TASKS)
 def test_report_was_trained_on_the_full_data(name):
-    report = load_predictor(name, PUBLISHED).report
+    report = load_predictor(name).report
     assert report["data_source"] == "full"
     assert report["network"]["roc_auc"] > 0.55
 
 
 def test_unseen_category_and_empty_input():
-    predictor = load_predictor("customers", PUBLISHED)
+    predictor = load_predictor("customers")
     row = load_training_frame(TASKS["customers"]).head(1)
     assert len(predictor.predict(row.assign(País="Ecuador"))) == 1
     with pytest.raises(ValueError, match="no rows"):
