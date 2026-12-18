@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+*.egg-info/
+
+# Generated pipeline stages (regenerate with the pipeline)
+data/interim/
+data/processed/
+data/ml_data/
+outputs/kt_search/
+
+# Local / editor
+.vscode/
+.idea/
+.DS_Store
+*.zip
