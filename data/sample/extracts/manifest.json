@@ -1,13 +1,13 @@
 {
   "customers": {
     "file": "customers.csv.gz",
-    "rows": 584,
-    "sha256": "1dc07d47a8dba6594aad6fe02113f2d3f0c2281b25a4b6b86022db1276680a7e"
+    "rows": 1169,
+    "sha256": "9c2018038d3bcb0d1822bcb903756118432717510b98938740f4682f746ec5bc"
   },
   "internet_sales": {
     "file": "internet_sales.csv.gz",
-    "rows": 592,
-    "sha256": "3716beecc5ab121535d566e148ce6232c68a1d1c1373598c546adb72f8577aee"
+    "rows": 2498,
+    "sha256": "2aea94047721b966ff93ee1f3b81c4fef527d22e3dfe16caeb7a8bce64a349be"
   },
   "inventory_daily": {
     "file": "inventory_daily.csv.gz",
@@ -16,8 +16,8 @@
   },
   "products": {
     "file": "products.csv.gz",
-    "rows": 20,
-    "sha256": "8c5c1cd2f658a956057214ddfddbb1df28469c28efe753ce6342af4dfad397a7"
+    "rows": 162,
+    "sha256": "14c194d83ce06c826305ff7f328e8f71f135b92a719eb73d22d9fbd2dee7d16a"
   },
   "reseller_sales": {
     "file": "reseller_sales.csv.gz",

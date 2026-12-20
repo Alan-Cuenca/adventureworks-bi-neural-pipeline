@@ -1,9 +1,12 @@
 """Build data/sample/extracts from data/extracts: python -m scripts.make_extract_sample
 
-The sample is chosen by product: 5 sold products per category, at least 2 of which ran
-out of stock, with every sale and every inventory day of those products. Customers and
-resellers are the ones who bought them. Keeping whole products keeps the inventory
-checks valid; customer histories are partial, which is fine for smoke tests.
+Two slices, so that every task has something to run on:
+- by product: 5 sold products per category, at least 2 of which ran out of stock, with
+  every sale and every inventory day of those products;
+- by customer: the whole online history of 600 random customers, so repurchase has
+  both outcomes. Their other products join the product table without inventory.
+Customers and resellers are the ones in those sales. Inventory stays whole for the
+products it covers, so every check in src.data.validate still holds.
 """
 import numpy as np
 import pandas as pd
@@ -16,6 +19,7 @@ SEED = 42
 PER_CATEGORY = 5
 STOCKOUTS_PER_CATEGORY = 2
 MAX_LINES_PER_PRODUCT = 400  # keeps the sample small by skipping best-sellers
+CUSTOMERS = 600
 
 
 def choose_products(tables: dict) -> list[int]:
@@ -37,9 +41,12 @@ def choose_products(tables: dict) -> list[int]:
 def main() -> None:
     tables = {name: read_extract(dataset, FULL_EXTRACTS_DIR) for name, dataset in DATASETS.items()}
     products = choose_products(tables)
+    online = tables["internet_sales"]
+    customers = np.random.default_rng(SEED).choice(online["CustomerKey"].unique(), size=CUSTOMERS, replace=False)
+    online = online[online["ProductKey"].isin(products) | online["CustomerKey"].isin(customers)]
     sample = {
-        "products": tables["products"][tables["products"]["ProductKey"].isin(products)],
-        "internet_sales": tables["internet_sales"][tables["internet_sales"]["ProductKey"].isin(products)],
+        "products": tables["products"][tables["products"]["ProductKey"].isin(set(products) | set(online["ProductKey"]))],
+        "internet_sales": online,
         "reseller_sales": tables["reseller_sales"][tables["reseller_sales"]["ProductKey"].isin(products)],
         "inventory_daily": tables["inventory_daily"][tables["inventory_daily"]["ProductKey"].isin(products)],
         "sales_quota": tables["sales_quota"],
