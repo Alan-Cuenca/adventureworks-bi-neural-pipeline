@@ -35,3 +35,10 @@ jobs:
         run: |
           python -m src.pipelines.repurchase
           python -m src.visualization.repurchase_figures
+      - name: Stockout task on the sample
+        env:
+          DATA_SOURCE: sample
+          TF_CPP_MIN_LOG_LEVEL: "3"
+        run: |
+          python -m src.pipelines.stockout
+          python -m src.visualization.stockout_figures
