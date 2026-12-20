@@ -44,7 +44,14 @@ def write_extract(frame: pd.DataFrame, path: Path) -> str:
 
 
 def read_extract(dataset: Dataset, directory: Path) -> pd.DataFrame:
-    return pd.read_csv(directory / dataset.file_name, parse_dates=list(dataset.dates), low_memory=False)
+    # Only an empty cell is missing: "NA" is a real AdventureWorks value (color "not applicable").
+    return pd.read_csv(
+        directory / dataset.file_name,
+        parse_dates=list(dataset.dates),
+        keep_default_na=False,
+        na_values=[""],
+        low_memory=False,
+    )
 
 
 def run_query(connection, dataset: Dataset) -> pd.DataFrame:

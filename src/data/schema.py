@@ -75,8 +75,9 @@ DATASETS = {
         ),
         Dataset(
             "sales_quota",
-            key=("EmployeeKey", "CalendarYear", "CalendarQuarter"),
-            columns=("EmployeeKey", "SalesTerritoryKey", "CalendarYear", "CalendarQuarter", "SalesAmountQuota"),
+            key=("EmployeeKey", "QuotaDate"),
+            columns=("EmployeeKey", "QuotaDate", "SalesTerritoryKey", "CalendarYear", "CalendarQuarter", "SalesAmountQuota"),
+            dates=("QuotaDate",),
         ),
     )
 }
