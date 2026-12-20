@@ -107,7 +107,7 @@ def train_final(snapshots: pd.DataFrame) -> dict:
         "training_cutoffs": [cutoff.date().isoformat() for cutoff in CUTOFFS], "rows": len(train),
         "validation_rows": len(valid), **details,
     }
-    (MODEL_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8")
+    (MODEL_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8", newline="\n")
     return metadata
 
 
@@ -137,7 +137,7 @@ def main() -> None:
         **fits,
         "final_model": train_final(snapshots),
     }
-    (TASK_DIR / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    (TASK_DIR / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report["summary"], indent=1)[:2000])
 
 
