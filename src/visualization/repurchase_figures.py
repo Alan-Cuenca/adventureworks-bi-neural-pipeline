@@ -8,9 +8,17 @@ import pandas as pd  # noqa: E402
 
 from src.pipelines.repurchase import TASK_DIR  # noqa: E402
 
-LABELS = {"network_plain": "Neural network (served)", "network": "Same network, binned inputs",
-          "boosting": "Gradient boosting", "logistic": "Logistic regression", "recency": "Days since last order"}
-COLORS = {"network_plain": "#257de0", "boosting": "#f47230", "logistic": "#00b894"}
+LABELS = {"boosting": "Gradient boosting", "logistic": "Logistic regression", "recency": "Days since last order"}
+COLORS = {"boosting": "#f47230", "logistic": "#00b894"}
+NETWORK_COLOR = "#257de0"
+
+
+def name_networks(served: str) -> None:
+    """Label and color the network that validation chose; the other variant is a gray reference."""
+    other = "network" if served == "network_plain" else "network_plain"
+    LABELS[served] = "Neural network (served)"
+    LABELS[other] = "Same network, binned inputs" if other == "network" else "Same network, plain inputs"
+    COLORS[served] = NETWORK_COLOR
 REFERENCE = "#8c8c8c"
 TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 
@@ -23,8 +31,9 @@ def _style(axis):
     axis.set_axisbelow(True)
 
 
-def backtest_figure(results: pd.DataFrame, path):
-    order = ["recency", "logistic", "network", "boosting", "network_plain"]
+def backtest_figure(results: pd.DataFrame, path, served: str):
+    other = "network" if served == "network_plain" else "network_plain"
+    order = ["recency", "logistic", other, "boosting", served]
     by_origin = results.groupby(["model", "test_cutoff"])[["roc_auc", "pr_auc"]].mean().reset_index()
     figure, axes = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
     for axis, metric, title in zip(axes, ["roc_auc", "pr_auc"], ["ROC AUC", "PR AUC (average precision)"]):
@@ -64,7 +73,7 @@ def gains_figure(scores, path, network: str):
         order = np.argsort(-scores[name], kind="stable")
         captured = np.concatenate([[0], np.cumsum(labels[order])]) / labels.sum() * 100
         contacted = np.linspace(0, 100, len(captured))
-        axis.plot(contacted, captured, color=COLORS.get(name, "#257de0"), linewidth=2)
+        axis.plot(contacted, captured, color=COLORS[name], linewidth=2)
         at_20 = captured[int(len(order) * 0.2)]
         ends.append((name, at_20))
     handles = {name: line for name, line in zip(shown, axis.get_lines()[1:])}
@@ -85,16 +94,18 @@ def gains_figure(scores, path, network: str):
 
 
 def main() -> None:
-    figures = TASK_DIR / "figures"
-    figures.mkdir(parents=True, exist_ok=True)
-    backtest_figure(pd.read_csv(TASK_DIR / "backtest.csv"), figures / "backtest.png")
-    stored = np.load(TASK_DIR / "last_cutoff_scores.npz")
-    scores = {name: stored[name] for name in stored.files}
-    scores["cutoff"] = pd.read_csv(TASK_DIR / "backtest.csv")["test_cutoff"].max()
     import json
 
-    network = json.loads((TASK_DIR / "report.json").read_text(encoding="utf-8")).get("chosen_network", "network_plain")
-    gains_figure(scores, figures / "gains.png", network)
+    figures = TASK_DIR / "figures"
+    figures.mkdir(parents=True, exist_ok=True)
+    served = json.loads((TASK_DIR / "report.json").read_text(encoding="utf-8"))["chosen_network"]
+    name_networks(served)
+    results = pd.read_csv(TASK_DIR / "backtest.csv")
+    backtest_figure(results, figures / "backtest.png", served)
+    stored = np.load(TASK_DIR / "last_cutoff_scores.npz")
+    scores = {name: stored[name] for name in stored.files}
+    scores["cutoff"] = results["test_cutoff"].max()
+    gains_figure(scores, figures / "gains.png", served)
     print(f"Figures written to {figures}")
 
 
