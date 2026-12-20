@@ -8,14 +8,14 @@
 - network: a small Keras multilayer perceptron
 - network_plain: the same network without the binned inputs, kept as an ablation
 
-The logistic regression and the network also see every numeric feature cut into quantile bins
-(one-hot), next to its scaled value. On validation customers of the first backtest origin this
-lifted the network's ROC AUC from 0.80 to 0.88: repurchase here depends on sharp ranges of income,
-recency and tenure, which trees find on their own and a small MLP on smooth inputs does not.
-Boosting gets no bins: they did not help it on the same validation rows.
+The logistic regression and `network` also see every numeric feature cut into quantile bins
+(one-hot), next to its scaled value; `network_plain` and boosting do not.
 
-The encoder is fitted on training rows only. Validation rows, used for early stopping,
-are whole customers held out from the training cutoffs, never rows from the test cutoff.
+Every candidate is fitted in two stages (see `fit_and_score`):
+1. fit on the earlier cutoffs and measure on a later validation cutoff, which also sets the
+   number of epochs (network) or trees (boosting);
+2. refit on every training cutoff with that number, then score the test cutoff.
+Encoders are fitted on the rows each stage trains on, never on validation or test rows.
 """
 import warnings
 
@@ -99,26 +99,52 @@ def fit_network(x_train, y_train, x_valid, y_valid, seed: int, max_epochs: int =
     return model, {"epochs_run": epochs, "best_epoch": best, "hit_epoch_cap": epochs == max_epochs}
 
 
-def fit_and_score(name: str, train, valid, test, seed: int, max_epochs: int = 200):
-    """Fit one candidate on `train` (early stopping on `valid`) and return test probabilities and fit details."""
-    if name == "recency":
-        sign = 1.0 if roc_auc_score(train["label"], train["recency_days"]) >= 0.5 else -1.0
-        score = sign * test["recency_days"].to_numpy(dtype=float)
-        return (score - score.min()) / (np.ptp(score) or 1), {"older_is_likelier": sign > 0}
-
+def _encode(name: str, train, *others):
     encoder = make_encoder(bins=name not in {"boosting", "network_plain"}).fit(as_inputs(train))
-    x_train, x_valid, x_test = (encoder.transform(as_inputs(part)) for part in (train, valid, test))
-    y_train, y_valid = train["label"].to_numpy(), valid["label"].to_numpy()
+    return encoder, [encoder.transform(as_inputs(part)) for part in (train, *others)]
+
+
+def refit_network(x, y, epochs: int, seed: int):
+    """Train for a fixed number of epochs, the one early stopping chose on the validation cutoff."""
+    model = build_network(x.shape[1], seed)
+    model.fit(x, y, epochs=epochs, batch_size=512, verbose=0)
+    return model
+
+
+def fit_and_score(name: str, fit, valid, full, test, seed: int, max_epochs: int = 200):
+    """Stage 1 on `fit` measured on `valid`, stage 2 on `full` scored on `test`.
+
+    Returns the test probabilities and the fit details, including the validation ROC AUC.
+    """
+    y_fit, y_valid, y_full = fit["label"].to_numpy(), valid["label"].to_numpy(), full["label"].to_numpy()
+
+    if name == "recency":
+        sign = 1.0 if roc_auc_score(y_fit, fit["recency_days"]) >= 0.5 else -1.0
+        valid_auc = roc_auc_score(y_valid, sign * valid["recency_days"])
+        sign = 1.0 if roc_auc_score(y_full, full["recency_days"]) >= 0.5 else -1.0
+        score = sign * test["recency_days"].to_numpy(dtype=float)
+        return (score - score.min()) / (np.ptp(score) or 1), {"valid_auc": valid_auc, "older_is_likelier": sign > 0}
+
+    _, (x_fit, x_valid) = _encode(name, fit, valid)
+    encoder, (x_full, x_test) = _encode(name, full, test)
 
     if name == "logistic":
-        model = LogisticRegression(max_iter=2000).fit(x_train, y_train)
-        return model.predict_proba(x_test)[:, 1], {}
+        valid_auc = roc_auc_score(y_valid, LogisticRegression(max_iter=2000).fit(x_fit, y_fit).predict_proba(x_valid)[:, 1])
+        model = LogisticRegression(max_iter=2000).fit(x_full, y_full)
+        return model.predict_proba(x_test)[:, 1], {"valid_auc": valid_auc}
     if name == "boosting":
-        model = HistGradientBoostingClassifier(learning_rate=0.05, max_iter=1000, early_stopping=True,
-                                               n_iter_no_change=30, random_state=seed)
-        model.fit(x_train, y_train, X_val=x_valid, y_val=y_valid)
-        return model.predict_proba(x_test)[:, 1], {"iterations": int(model.n_iter_)}
+        patience = 30
+        first = HistGradientBoostingClassifier(learning_rate=0.05, max_iter=1000, early_stopping=True,
+                                               n_iter_no_change=patience, random_state=seed)
+        first.fit(x_fit, y_fit, X_val=x_valid, y_val=y_valid)
+        trees = first.n_iter_ if first.n_iter_ == 1000 else max(1, first.n_iter_ - patience)
+        model = HistGradientBoostingClassifier(learning_rate=0.05, max_iter=trees, early_stopping=False,
+                                               random_state=seed).fit(x_full, y_full)
+        details = {"valid_auc": roc_auc_score(y_valid, first.predict_proba(x_valid)[:, 1]), "trees": int(trees)}
+        return model.predict_proba(x_test)[:, 1], details
     if name in {"network", "network_plain"}:
-        model, details = fit_network(x_train, y_train, x_valid, y_valid, seed, max_epochs=max_epochs)
+        first, details = fit_network(x_fit, y_fit, x_valid, y_valid, seed, max_epochs=max_epochs)
+        details["valid_auc"] = roc_auc_score(y_valid, first.predict(x_valid, batch_size=4096, verbose=0).ravel())
+        model = refit_network(x_full, y_full, details["best_epoch"], seed)
         return model.predict(x_test, batch_size=4096, verbose=0).ravel(), details
     raise ValueError(f"Unknown model {name!r}")

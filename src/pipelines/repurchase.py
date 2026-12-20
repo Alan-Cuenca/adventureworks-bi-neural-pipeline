@@ -6,6 +6,10 @@ DATA_SOURCE=sample python -m src.pipelines.repurchase   quick run on the sample,
 Evaluation is a backtest. For each test cutoff T, the models learn from monthly snapshots
 whose 90-day outcome was already known at T (cutoff + 90 days <= T) and are scored on the
 customers as they stood at T. Nothing from on or after T reaches training.
+
+Validation follows the same rule one step earlier: the last training cutoff V is the validation
+set, and the first fit only uses cutoffs whose outcome was known at V. That fit sets the number
+of epochs or trees; the model is then refitted on every training cutoff and scored on T.
 """
 import json
 import time
@@ -13,14 +17,13 @@ import time
 import joblib
 import numpy as np
 import pandas as pd
-from sklearn.model_selection import GroupShuffleSplit
 
 from src.config import DATA_SOURCE, EXTRACTS_DIR, OUTPUT_DIR
 from src.data.extract import read_extract
 from src.data.schema import DATASETS
 from src.evaluation.metrics import classification_report, paired_auc_difference
 from src.features.repurchase import FEATURES, HORIZON_DAYS, build_snapshots, numeric_matrix_sanity, order_lines
-from src.models.repurchase_models import MODELS, as_inputs, fit_network, make_encoder
+from src.models.repurchase_models import MODELS, as_inputs, fit_network, make_encoder, refit_network
 
 IS_SAMPLE = DATA_SOURCE == "sample"
 # Repeat orders only become common once accessories and clothing launch online on 2012-12-28:
@@ -29,7 +32,6 @@ CUTOFFS = pd.date_range("2013-01-01", "2013-10-01", freq="MS")
 TEST_CUTOFFS = pd.to_datetime(["2013-08-01", "2013-09-01", "2013-10-01"])
 SEEDS = (0,) if IS_SAMPLE else (0, 1, 2)
 MAX_EPOCHS = 20 if IS_SAMPLE else 200
-VALID_SHARE = 0.2
 TASK_DIR = OUTPUT_DIR / "repurchase"
 MODEL_DIR = OUTPUT_DIR / "models" / "repurchase"
 
@@ -39,10 +41,16 @@ def training_cutoffs(test_cutoff) -> pd.DatetimeIndex:
     return CUTOFFS[CUTOFFS + pd.Timedelta(days=HORIZON_DAYS) <= test_cutoff]
 
 
-def split_by_customer(frame: pd.DataFrame, seed: int):
-    splitter = GroupShuffleSplit(n_splits=1, test_size=VALID_SHARE, random_state=seed)
-    train_rows, valid_rows = next(splitter.split(frame, groups=frame["CustomerKey"]))
-    return frame.iloc[train_rows], frame.iloc[valid_rows]
+def validation_split(cutoffs: pd.DatetimeIndex) -> tuple[pd.DatetimeIndex, pd.Timestamp]:
+    """The last cutoff validates; the first fit uses the cutoffs whose outcome was known by then."""
+    valid_cutoff = cutoffs.max()
+    return cutoffs[cutoffs + pd.Timedelta(days=HORIZON_DAYS) <= valid_cutoff], valid_cutoff
+
+
+def stages(snapshots: pd.DataFrame, cutoffs: pd.DatetimeIndex):
+    fit_cutoffs, valid_cutoff = validation_split(cutoffs)
+    return (snapshots[snapshots["cutoff"].isin(fit_cutoffs)], snapshots[snapshots["cutoff"] == valid_cutoff],
+            snapshots[snapshots["cutoff"].isin(cutoffs)])
 
 
 def backtest(snapshots: pd.DataFrame) -> tuple[pd.DataFrame, dict, dict]:
@@ -50,27 +58,27 @@ def backtest(snapshots: pd.DataFrame) -> tuple[pd.DataFrame, dict, dict]:
 
     rows, fits, predictions = [], [], {}
     for test_cutoff in TEST_CUTOFFS:
-        history = snapshots[snapshots["cutoff"].isin(training_cutoffs(test_cutoff))]
+        fit, valid, full = stages(snapshots, training_cutoffs(test_cutoff))
         test = snapshots[snapshots["cutoff"] == test_cutoff]
         for seed in SEEDS:
-            train, valid = split_by_customer(history, seed)
             for name in MODELS:
                 if name == "recency" and seed != SEEDS[0]:
                     continue
                 started = time.perf_counter()
-                probability, details = fit_and_score(name, train, valid, test, seed, max_epochs=MAX_EPOCHS)
+                probability, details = fit_and_score(name, fit, valid, full, test, seed, max_epochs=MAX_EPOCHS)
                 report = classification_report(test["label"], probability)
                 rows.append({"test_cutoff": test_cutoff.date().isoformat(), "model": name, "seed": seed,
-                             "train_rows": len(train), "seconds": round(time.perf_counter() - started, 1), **report})
+                             "fit_rows": len(fit), "valid_rows": len(valid), "train_rows": len(full),
+                             "valid_roc_auc": details["valid_auc"], "seconds": round(time.perf_counter() - started, 1), **report})
                 fits.append({"test_cutoff": test_cutoff.date().isoformat(), "model": name, "seed": seed, **details})
                 predictions[(test_cutoff, name, seed)] = probability
-                print(f"{test_cutoff:%Y-%m-%d} {name:9} seed {seed}  ROC AUC {report['roc_auc']:.3f}"
-                      f"  PR AUC {report['pr_auc']:.3f}", flush=True)
+                print(f"{test_cutoff:%Y-%m-%d} {name:13} seed {seed}  validation ROC AUC {details['valid_auc']:.3f}"
+                      f"  test ROC AUC {report['roc_auc']:.3f}  PR AUC {report['pr_auc']:.3f}", flush=True)
     return pd.DataFrame(rows), {"fits": fits}, predictions
 
 
 def summarise(results: pd.DataFrame) -> dict:
-    metrics = ["roc_auc", "pr_auc", "brier", "lift_top10"]
+    metrics = ["valid_roc_auc", "roc_auc", "pr_auc", "brier", "lift_top10"]
     by_origin = results.groupby(["model", "test_cutoff"])[metrics].mean()
     summary = {}
     for name in MODELS:
@@ -92,20 +100,26 @@ def comparisons(snapshots, predictions) -> dict:
             for name in MODELS if name != "network"}
 
 
-def train_final(snapshots: pd.DataFrame) -> dict:
-    """The model to serve: the network trained on every snapshot whose outcome is known."""
-    train, valid = split_by_customer(snapshots, SEEDS[0])
-    encoder = make_encoder().fit(as_inputs(train))
-    model, details = fit_network(encoder.transform(as_inputs(train)), train["label"].to_numpy(),
-                                 encoder.transform(as_inputs(valid)), valid["label"].to_numpy(),
+def train_final(snapshots: pd.DataFrame, results: pd.DataFrame) -> dict:
+    """The model to serve: the network variant with the better validation ROC AUC in the backtest,
+    trained with the same two stages on every snapshot whose outcome is known."""
+    variants = results[results["model"].isin(["network", "network_plain"])]
+    variant = variants.groupby("model")["valid_roc_auc"].mean().idxmax()
+    fit, valid, full = stages(snapshots, CUTOFFS)
+    bins = variant == "network"
+    first_encoder = make_encoder(bins=bins).fit(as_inputs(fit))
+    first, details = fit_network(first_encoder.transform(as_inputs(fit)), fit["label"].to_numpy(),
+                                 first_encoder.transform(as_inputs(valid)), valid["label"].to_numpy(),
                                  seed=SEEDS[0], max_epochs=MAX_EPOCHS)
+    encoder = make_encoder(bins=bins).fit(as_inputs(full))
+    model = refit_network(encoder.transform(as_inputs(full)), full["label"].to_numpy(), details["best_epoch"], SEEDS[0])
     MODEL_DIR.mkdir(parents=True, exist_ok=True)
     model.save(MODEL_DIR / "model.keras")
     joblib.dump(encoder, MODEL_DIR / "encoder.joblib")
     metadata = {
-        "task": "repurchase", "horizon_days": HORIZON_DAYS, "features": list(FEATURES),
-        "training_cutoffs": [cutoff.date().isoformat() for cutoff in CUTOFFS], "rows": len(train),
-        "validation_rows": len(valid), **details,
+        "task": "repurchase", "horizon_days": HORIZON_DAYS, "variant": variant, "binned_inputs": bins,
+        "features": list(FEATURES), "training_cutoffs": [cutoff.date().isoformat() for cutoff in CUTOFFS],
+        "validation_cutoff": valid["cutoff"].max().date().isoformat(), "rows": len(full), **details,
     }
     (MODEL_DIR / "metadata.json").write_text(json.dumps(metadata, indent=2) + "\n", encoding="utf-8", newline="\n")
     return metadata
@@ -135,7 +149,7 @@ def main() -> None:
         "summary": summarise(results),
         "network_vs_others_last_cutoff": comparisons(snapshots, predictions),
         **fits,
-        "final_model": train_final(snapshots),
+        "final_model": train_final(snapshots, results),
     }
     (TASK_DIR / "report.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(json.dumps(report["summary"], indent=1)[:2000])

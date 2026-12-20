@@ -5,7 +5,7 @@ import pytest
 from src.evaluation.metrics import classification_report, paired_auc_difference, top_share_precision
 from src.features.repurchase import HORIZON_DAYS
 from src.models.repurchase_models import fit_and_score
-from src.pipelines.repurchase import CUTOFFS, TEST_CUTOFFS, split_by_customer, training_cutoffs
+from src.pipelines.repurchase import CUTOFFS, TEST_CUTOFFS, training_cutoffs, validation_split
 
 
 def test_training_outcomes_are_known_before_each_test_cutoff():
@@ -16,11 +16,12 @@ def test_training_outcomes_are_known_before_each_test_cutoff():
     assert TEST_CUTOFFS[-1] == CUTOFFS[-1]
 
 
-def test_validation_customers_are_not_in_training():
-    frame = pd.DataFrame({"CustomerKey": np.repeat(np.arange(100), 3), "label": 0})
-    train, valid = split_by_customer(frame, seed=0)
-    assert set(train["CustomerKey"]).isdisjoint(valid["CustomerKey"])
-    assert len(valid) == pytest.approx(0.2 * len(frame), abs=3)
+def test_validation_is_later_than_the_first_fit_and_its_outcomes():
+    for test_cutoff in [*TEST_CUTOFFS, CUTOFFS[-1] + pd.Timedelta(days=HORIZON_DAYS)]:
+        cutoffs = training_cutoffs(test_cutoff)
+        fit_cutoffs, valid_cutoff = validation_split(cutoffs)
+        assert valid_cutoff == cutoffs.max() and len(fit_cutoffs) >= 1
+        assert (fit_cutoffs + pd.Timedelta(days=HORIZON_DAYS) <= valid_cutoff).all()
 
 
 def test_top_share_precision_counts_the_highest_scores():
@@ -45,7 +46,8 @@ def test_paired_difference_of_a_model_with_itself_is_zero():
 def test_recency_rule_reads_its_direction_from_training():
     train = pd.DataFrame({"recency_days": [10, 20, 400, 500], "label": [0, 0, 1, 1]})
     test = pd.DataFrame({"recency_days": [15.0, 450.0]})
-    score, details = fit_and_score("recency", train, None, test, seed=0)
-    assert details["older_is_likelier"] and score[1] > score[0]
-    score, details = fit_and_score("recency", train.assign(label=[1, 1, 0, 0]), None, test, seed=0)
+    score, details = fit_and_score("recency", train, train, train, test, seed=0)
+    assert details["older_is_likelier"] and score[1] > score[0] and details["valid_auc"] == 1.0
+    flipped = train.assign(label=[1, 1, 0, 0])
+    score, details = fit_and_score("recency", flipped, flipped, flipped, test, seed=0)
     assert not details["older_is_likelier"] and score[0] > score[1]
