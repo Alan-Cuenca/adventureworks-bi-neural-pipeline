@@ -3,7 +3,7 @@ import pandas as pd
 
 from src.evaluation.metrics import paired_auc_difference
 from src.features.stockout import HORIZON
-from src.pipelines.stockout import LAST_DAY, TEST_STARTS, periods, test_period
+from src.pipelines.stockout import LAST_DAY, TEST_STARTS, periods, quarter_days
 
 
 def test_training_and_validation_outcomes_end_before_what_follows():
@@ -12,13 +12,13 @@ def test_training_and_validation_outcomes_end_before_what_follows():
         assert train_end + pd.Timedelta(days=HORIZON) < test_start      # labels of training days end before T
         assert valid_end == train_end
         assert fit_end + pd.Timedelta(days=HORIZON) < valid_start       # labels of the first fit end before validation
-        start, end = test_period(position)
+        start, end = quarter_days(position)
         assert start == test_start and end < (TEST_STARTS[position + 1] if position + 1 < len(TEST_STARTS) else LAST_DAY
                                               + pd.Timedelta(days=1))
 
 
 def test_test_quarters_do_not_overlap():
-    spans = [test_period(position) for position in range(len(TEST_STARTS))]
+    spans = [quarter_days(position) for position in range(len(TEST_STARTS))]
     for (_, end), (start, _) in zip(spans, spans[1:]):
         assert end < start
 

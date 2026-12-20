@@ -42,7 +42,7 @@ def periods(test_start):
     return (FIRST_DAY, fit_end), (valid_start, train_end), (FIRST_DAY, train_end)
 
 
-def test_period(position: int):
+def quarter_days(position: int):
     start = TEST_STARTS[position]
     end = TEST_STARTS[position + 1] - pd.Timedelta(days=1) if position + 1 < len(TEST_STARTS) else LAST_DAY
     return start, end
@@ -57,7 +57,7 @@ def backtest(table, sequences):
     rows, fits, predictions = [], [], {}
     for position, test_start in enumerate(TEST_STARTS):
         fit_days, valid_days, full_days = periods(test_start)
-        parts = [select(table, sequences, days) for days in (fit_days, valid_days, full_days, test_period(position))]
+        parts = [select(table, sequences, days) for days in (fit_days, valid_days, full_days, quarter_days(position))]
         test_table = parts[3][0]
         label = test_start.date().isoformat()
         for seed in SEEDS:
@@ -119,7 +119,7 @@ def main() -> None:
     results, fits, predictions = backtest(table, sequences)
     TASK_DIR.mkdir(parents=True, exist_ok=True)
     results.round(5).to_csv(TASK_DIR / "backtest.csv", index=False, lineterminator="\n")
-    last = select(table, sequences, test_period(len(TEST_STARTS) - 1))[0]
+    last = select(table, sequences, quarter_days(len(TEST_STARTS) - 1))[0]
     scores = {name: predictions[(TEST_STARTS[-1], name, SEEDS[0])] for name in MODELS}
     np.savez_compressed(TASK_DIR / "last_cutoff_scores.npz", label=last["label"].to_numpy(),
                         product=last["ProductKey"].to_numpy(), **scores)
