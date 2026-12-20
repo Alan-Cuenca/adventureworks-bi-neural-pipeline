@@ -76,7 +76,7 @@ names in them are fictional, not real people.
 
 Column names are in Spanish, as in the original project.
 
-## Regenerating
+### Regenerating the version 1 files
 
 - **Sample**: `python -m scripts.make_sample` (fixed seed).
 - **Processed tables**: `python main.py`.
