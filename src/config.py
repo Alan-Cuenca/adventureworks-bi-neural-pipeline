@@ -26,3 +26,9 @@ OUTPUT_DIR = PROJECT_ROOT / "outputs" / "sample" if _IS_SAMPLE else PROJECT_ROOT
 MODELS_DIR = OUTPUT_DIR / "models"
 PUBLISHED_MODELS_DIR = PROJECT_ROOT / "outputs" / "models"  # what the app and the CLI serve
 FIGURES_DIR = OUTPUT_DIR / "figures"
+
+# v2 data layer: one extract per SQL file in sql/, see data/README.md
+SQL_DIR = PROJECT_ROOT / "sql"
+FULL_EXTRACTS_DIR = PROJECT_ROOT / "data" / "extracts"
+SAMPLE_EXTRACTS_DIR = SAMPLE_DIR / "extracts"
+EXTRACTS_DIR = SAMPLE_EXTRACTS_DIR if _IS_SAMPLE else FULL_EXTRACTS_DIR
