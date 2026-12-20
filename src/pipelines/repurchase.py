@@ -21,6 +21,7 @@ import pandas as pd
 from src.config import DATA_SOURCE, EXTRACTS_DIR, OUTPUT_DIR
 from src.data.extract import read_extract
 from src.data.schema import DATASETS
+from src.evaluation.backtest import summarise
 from src.evaluation.metrics import classification_report, paired_auc_difference
 from src.features.repurchase import FEATURES, HORIZON_DAYS, build_snapshots, numeric_matrix_sanity, order_lines
 from src.models.repurchase_models import MODELS, as_inputs, fit_network, make_encoder, refit_network
@@ -75,19 +76,6 @@ def backtest(snapshots: pd.DataFrame) -> tuple[pd.DataFrame, dict, dict]:
                 print(f"{test_cutoff:%Y-%m-%d} {name:13} seed {seed}  validation ROC AUC {details['valid_auc']:.3f}"
                       f"  test ROC AUC {report['roc_auc']:.3f}  PR AUC {report['pr_auc']:.3f}", flush=True)
     return pd.DataFrame(rows), {"fits": fits}, predictions
-
-
-def summarise(results: pd.DataFrame) -> dict:
-    metrics = ["valid_roc_auc", "roc_auc", "pr_auc", "brier", "lift_top10"]
-    by_origin = results.groupby(["model", "test_cutoff"])[metrics].mean()
-    summary = {}
-    for name in MODELS:
-        frame = by_origin.loc[name]
-        summary[name] = {metric: {"mean": float(frame[metric].mean()), "min": float(frame[metric].min()),
-                                  "max": float(frame[metric].max())} for metric in metrics}
-        seeds = results[results["model"] == name].groupby("seed")["roc_auc"].mean()
-        summary[name]["roc_auc_seed_sd"] = float(seeds.std(ddof=0)) if len(seeds) > 1 else 0.0
-    return summary
 
 
 def chosen_variant(results: pd.DataFrame) -> str:
@@ -148,7 +136,7 @@ def main() -> None:
                       for cutoff, row in rates.iterrows()},
         "test_cutoffs": [cutoff.date().isoformat() for cutoff in TEST_CUTOFFS],
         "seeds": list(SEEDS),
-        "summary": summarise(results),
+        "summary": summarise(results, MODELS),
         "chosen_network": variant,
         "chosen_network_vs_others_last_cutoff": comparisons(labels, scores, variant),
         **fits,

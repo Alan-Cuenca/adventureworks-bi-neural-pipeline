@@ -26,13 +26,23 @@ def classification_report(y_true, probability) -> dict:
     }
 
 
-def paired_auc_difference(y_true, score_a, score_b, resamples: int = 1000, seed: int = 0) -> dict:
-    """ROC AUC of A minus B, with a 95% interval from resampling customers (the same rows for both)."""
+def paired_auc_difference(y_true, score_a, score_b, resamples: int = 1000, seed: int = 0, groups=None) -> dict:
+    """ROC AUC of A minus B, with a 95% interval from resampling rows, the same rows for both.
+
+    With `groups`, whole groups are resampled (a cluster bootstrap), for rows that are not independent,
+    such as many days of the same product.
+    """
     y_true, score_a, score_b = (np.asarray(values) for values in (y_true, score_a, score_b))
     rng = np.random.default_rng(seed)
+    if groups is not None:
+        _, codes = np.unique(np.asarray(groups), return_inverse=True)
+        members = [np.flatnonzero(codes == code) for code in range(codes.max() + 1)]
     differences = []
     for _ in range(resamples):
-        rows = rng.integers(0, len(y_true), len(y_true))
+        if groups is None:
+            rows = rng.integers(0, len(y_true), len(y_true))
+        else:
+            rows = np.concatenate([members[group] for group in rng.integers(0, len(members), len(members))])
         if y_true[rows].min() == y_true[rows].max():
             continue
         differences.append(roc_auc_score(y_true[rows], score_a[rows]) - roc_auc_score(y_true[rows], score_b[rows]))
