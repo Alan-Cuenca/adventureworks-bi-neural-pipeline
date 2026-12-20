@@ -1,0 +1,515 @@
+{
+  "task": "Online customer places another order within 90 days of the cutoff",
+  "data_source": "full",
+  "snapshots": {
+    "2013-01-01": {
+      "customers": 5455,
+      "repurchase_rate": 0.17360219981668196
+    },
+    "2013-02-01": {
+      "customers": 5780,
+      "repurchase_rate": 0.18114186851211073
+    },
+    "2013-03-01": {
+      "customers": 6867,
+      "repurchase_rate": 0.18479685452162517
+    },
+    "2013-04-01": {
+      "customers": 8031,
+      "repurchase_rate": 0.20258996388992653
+    },
+    "2013-05-01": {
+      "customers": 9119,
+      "repurchase_rate": 0.20561465072924662
+    },
+    "2013-06-01": {
+      "customers": 10260,
+      "repurchase_rate": 0.20516569200779727
+    },
+    "2013-07-01": {
+      "customers": 11414,
+      "repurchase_rate": 0.1852111442088663
+    },
+    "2013-08-01": {
+      "customers": 12466,
+      "repurchase_rate": 0.18402053585753247
+    },
+    "2013-09-01": {
+      "customers": 13540,
+      "repurchase_rate": 0.17644017725258493
+    },
+    "2013-10-01": {
+      "customers": 14569,
+      "repurchase_rate": 0.17791200494200013
+    }
+  },
+  "test_cutoffs": [
+    "2013-08-01",
+    "2013-09-01",
+    "2013-10-01"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary": {
+    "recency": {
+      "roc_auc": {
+        "mean": 0.7199364907205434,
+        "min": 0.715054806242824,
+        "max": 0.7244509227361424
+      },
+      "pr_auc": {
+        "mean": 0.41231856836995223,
+        "min": 0.3585965879499626,
+        "max": 0.4802515301152285
+      },
+      "brier": {
+        "mean": 0.1326466248648713,
+        "min": 0.12130048511393143,
+        "max": 0.14530228151537158
+      },
+      "lift_top10": {
+        "mean": 3.201842377972321,
+        "min": 2.483945776751737,
+        "max": 3.9696349360685326
+      },
+      "roc_auc_seed_sd": 0.0
+    },
+    "logistic": {
+      "roc_auc": {
+        "mean": 0.7672459140820879,
+        "min": 0.7224480007515032,
+        "max": 0.808263431264519
+      },
+      "pr_auc": {
+        "mean": 0.38385348110965695,
+        "min": 0.3292344282551771,
+        "max": 0.4464412180248567
+      },
+      "brier": {
+        "mean": 0.1317536406814534,
+        "min": 0.12173704920494473,
+        "max": 0.14444478764829136
+      },
+      "lift_top10": {
+        "mean": 2.4026085111300866,
+        "min": 1.8418966344568437,
+        "max": 2.924182003440183
+      },
+      "roc_auc_seed_sd": 0.0031943778034394642
+    },
+    "boosting": {
+      "roc_auc": {
+        "mean": 0.8243631112678855,
+        "min": 0.775764943809259,
+        "max": 0.8570495659805437
+      },
+      "pr_auc": {
+        "mean": 0.5338365063900454,
+        "min": 0.4612960319123773,
+        "max": 0.6079892212793722
+      },
+      "brier": {
+        "mean": 0.12360313033351256,
+        "min": 0.11781276096448684,
+        "max": 0.13243016463822285
+      },
+      "lift_top10": {
+        "mean": 3.376051011646376,
+        "min": 2.9458725352353934,
+        "max": 3.797321660579973
+      },
+      "roc_auc_seed_sd": 0.0018274171225733814
+    },
+    "network_plain": {
+      "roc_auc": {
+        "mean": 0.7983104046139973,
+        "min": 0.753892008342873,
+        "max": 0.832647514174115
+      },
+      "pr_auc": {
+        "mean": 0.4287640944833202,
+        "min": 0.3826870896078258,
+        "max": 0.47379817630321847
+      },
+      "brier": {
+        "mean": 0.1317152744609761,
+        "min": 0.1253422656149182,
+        "max": 0.14178618423129272
+      },
+      "lift_top10": {
+        "mean": 2.7044426104857044,
+        "min": 2.354664388371091,
+        "max": 2.9820484019251463
+      },
+      "roc_auc_seed_sd": 0.004557979959092479
+    },
+    "network": {
+      "roc_auc": {
+        "mean": 0.7953784096470535,
+        "min": 0.7437624443415166,
+        "max": 0.8377437177257782
+      },
+      "pr_auc": {
+        "mean": 0.4487530518260174,
+        "min": 0.38880993380889256,
+        "max": 0.5028805123649119
+      },
+      "brier": {
+        "mean": 0.14328199218452078,
+        "min": 0.13560131103857306,
+        "max": 0.15679611556983938
+      },
+      "lift_top10": {
+        "mean": 2.832891432646185,
+        "min": 2.4418203805378185,
+        "max": 3.1672208770770314
+      },
+      "roc_auc_seed_sd": 0.004015058047455784
+    }
+  },
+  "network_vs_others_last_cutoff": {
+    "recency": {
+      "difference": 0.10425623198063794,
+      "ci95": [
+        0.08917677548655648,
+        0.11826214583384792
+      ]
+    },
+    "logistic": {
+      "difference": 0.01659058527300772,
+      "ci95": [
+        0.00878653417875461,
+        0.024629332526632807
+      ]
+    },
+    "boosting": {
+      "difference": -0.03621590623283111,
+      "ci95": [
+        -0.043335316567125894,
+        -0.028854251308125772
+      ]
+    },
+    "network_plain": {
+      "difference": -0.011927036464952856,
+      "ci95": [
+        -0.019893277654984665,
+        -0.0040411656179129285
+      ]
+    }
+  },
+  "fits": [
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "recency",
+      "seed": 0,
+      "older_is_likelier": true
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "logistic",
+      "seed": 0
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "boosting",
+      "seed": 0,
+      "iterations": 652
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "network_plain",
+      "seed": 0,
+      "epochs_run": 160,
+      "best_epoch": 150,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "network",
+      "seed": 0,
+      "epochs_run": 45,
+      "best_epoch": 35,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "logistic",
+      "seed": 1
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "boosting",
+      "seed": 1,
+      "iterations": 415
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "network_plain",
+      "seed": 1,
+      "epochs_run": 78,
+      "best_epoch": 68,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "network",
+      "seed": 1,
+      "epochs_run": 47,
+      "best_epoch": 37,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "logistic",
+      "seed": 2
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "boosting",
+      "seed": 2,
+      "iterations": 697
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "network_plain",
+      "seed": 2,
+      "epochs_run": 124,
+      "best_epoch": 114,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-08-01",
+      "model": "network",
+      "seed": 2,
+      "epochs_run": 49,
+      "best_epoch": 39,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "recency",
+      "seed": 0,
+      "older_is_likelier": true
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "logistic",
+      "seed": 0
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "boosting",
+      "seed": 0,
+      "iterations": 935
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "network_plain",
+      "seed": 0,
+      "epochs_run": 58,
+      "best_epoch": 48,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "network",
+      "seed": 0,
+      "epochs_run": 42,
+      "best_epoch": 32,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "logistic",
+      "seed": 1
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "boosting",
+      "seed": 1,
+      "iterations": 660
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "network_plain",
+      "seed": 1,
+      "epochs_run": 99,
+      "best_epoch": 89,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "network",
+      "seed": 1,
+      "epochs_run": 57,
+      "best_epoch": 47,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "logistic",
+      "seed": 2
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "boosting",
+      "seed": 2,
+      "iterations": 1000
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "network_plain",
+      "seed": 2,
+      "epochs_run": 119,
+      "best_epoch": 109,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-09-01",
+      "model": "network",
+      "seed": 2,
+      "epochs_run": 44,
+      "best_epoch": 34,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "recency",
+      "seed": 0,
+      "older_is_likelier": true
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "logistic",
+      "seed": 0
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "boosting",
+      "seed": 0,
+      "iterations": 1000
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network_plain",
+      "seed": 0,
+      "epochs_run": 89,
+      "best_epoch": 79,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network",
+      "seed": 0,
+      "epochs_run": 37,
+      "best_epoch": 27,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "logistic",
+      "seed": 1
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "boosting",
+      "seed": 1,
+      "iterations": 729
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network_plain",
+      "seed": 1,
+      "epochs_run": 97,
+      "best_epoch": 87,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network",
+      "seed": 1,
+      "epochs_run": 40,
+      "best_epoch": 30,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "logistic",
+      "seed": 2
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "boosting",
+      "seed": 2,
+      "iterations": 963
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network_plain",
+      "seed": 2,
+      "epochs_run": 106,
+      "best_epoch": 96,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network",
+      "seed": 2,
+      "epochs_run": 45,
+      "best_epoch": 35,
+      "hit_epoch_cap": false
+    }
+  ],
+  "final_model": {
+    "task": "repurchase",
+    "horizon_days": 90,
+    "features": [
+      "recency_days",
+      "tenure_days",
+      "orders",
+      "orders_90d",
+      "orders_180d",
+      "spend",
+      "spend_90d",
+      "mean_order_value",
+      "last_order_value",
+      "distinct_products",
+      "mean_gap_days",
+      "share_bikes",
+      "share_accessories",
+      "share_clothing",
+      "age_years",
+      "yearly_income",
+      "total_children",
+      "children_at_home",
+      "cars_owned",
+      "gender",
+      "marital_status",
+      "education",
+      "occupation",
+      "house_owner",
+      "commute_distance",
+      "country"
+    ],
+    "training_cutoffs": [
+      "2013-01-01",
+      "2013-02-01",
+      "2013-03-01",
+      "2013-04-01",
+      "2013-05-01",
+      "2013-06-01",
+      "2013-07-01",
+      "2013-08-01",
+      "2013-09-01",
+      "2013-10-01"
+    ],
+    "rows": 77927,
+    "validation_rows": 19574,
+    "epochs_run": 27,
+    "best_epoch": 17,
+    "hit_epoch_cap": false
+  }
+}

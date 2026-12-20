@@ -10,6 +10,17 @@ checked against a logistic regression. A **Streamlit** app serves the saved mode
 | :---: | :---: |
 | <img src="docs/screenshots/one-case.jpg" alt="The app predicting whether a customer will spend more than the median" width="440"><br>**One case**: fill in a form, get a probability | <img src="docs/screenshots/performance.jpg" alt="The performance tab comparing the networks with logistic regression" width="440"><br>**Performance**: every model against its baseline |
 
+## Version 2, in progress
+
+Version 1 below is being rebuilt on data extracted straight from the warehouse, with tasks that have a real
+business question and a time-based evaluation. Done so far:
+
+- **Data layer**: versioned SQL queries, a reproducible extractor and validation checks. See
+  [`data/README.md`](data/README.md).
+- **Repurchase**: will an online customer order again within 90 days? A Keras network against four baselines
+  in a three-cutoff backtest. It beats logistic regression (ROC AUC 0.795 against 0.767) and loses to gradient
+  boosting (0.824). See [`docs/repurchase.md`](docs/repurchase.md).
+
 ## Run it
 
 Python 3.12. No database needed: the data and the trained models are in the repository.

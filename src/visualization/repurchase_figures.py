@@ -57,7 +57,7 @@ def gains_figure(scores, path):
     _style(axis)
     axis.grid(axis="y", color=GRID, linewidth=0.8)
     axis.plot([0, 100], [0, 100], color=REFERENCE, linewidth=1, linestyle=(0, (3, 3)))
-    axis.annotate("random order", (80, 72), color=MUTED, fontsize=8.5, ha="center")
+    axis.annotate("random order", (74, 62), color=MUTED, fontsize=8.5)
     ends = []
     for name in ["logistic", "boosting", "network"]:
         order = np.argsort(-scores[name], kind="stable")
@@ -66,11 +66,11 @@ def gains_figure(scores, path):
         axis.plot(contacted, captured, color=COLORS[name], linewidth=2)
         at_20 = captured[int(len(order) * 0.2)]
         ends.append((name, at_20))
-    # Labels stacked in the empty lower right, highest first, each tied to its curve at 20%.
-    for position, (name, at_20) in enumerate(sorted(ends, key=lambda item: -item[1])):
-        axis.annotate(f"{LABELS[name]}: {at_20:.0f}% of buyers", (20, at_20), xytext=(42, 30 - position * 9),
-                      textcoords="data", fontsize=8.5, color=TEXT, va="center",
-                      arrowprops={"arrowstyle": "-", "color": COLORS[name], "linewidth": 1, "shrinkA": 2})
+    handles = {name: line for name, line in zip(["logistic", "boosting", "network"], axis.get_lines()[1:])}
+    ranked = sorted(ends, key=lambda item: -item[1])
+    axis.legend([handles[name] for name, _ in ranked],
+                [f"{LABELS[name]}: {at_20:.0f}% of buyers in the top 20%" for name, at_20 in ranked],
+                loc="lower right", frameon=False, fontsize=8.5, labelcolor=TEXT)
     axis.axvline(20, color=GRID, linewidth=1)
     axis.set_xlim(0, 100)
     axis.set_ylim(0, 102)
