@@ -18,8 +18,9 @@ business question and a time-based evaluation. Done so far:
 - **Data layer**: versioned SQL queries, a reproducible extractor and validation checks. See
   [`data/README.md`](data/README.md).
 - **Repurchase**: will an online customer order again within 90 days? A Keras network against four baselines
-  in a three-cutoff backtest. It beats logistic regression (ROC AUC 0.795 against 0.767) and loses to gradient
-  boosting (0.824). See [`docs/repurchase.md`](docs/repurchase.md).
+  in a three-cutoff backtest with time-based validation. It has the best mean ROC AUC (0.795, against 0.774 for
+  gradient boosting and 0.768 for logistic regression), but boosting wins the last cutoff and PR AUC. See
+  [`docs/repurchase.md`](docs/repurchase.md).
 
 ## Run it
 

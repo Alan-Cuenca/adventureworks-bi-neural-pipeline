@@ -8,9 +8,9 @@ import pandas as pd  # noqa: E402
 
 from src.pipelines.repurchase import TASK_DIR  # noqa: E402
 
-LABELS = {"network": "Neural network", "network_plain": "Same network, no bins", "boosting": "Gradient boosting",
-          "logistic": "Logistic regression", "recency": "Days since last order"}
-COLORS = {"network": "#257de0", "boosting": "#f47230", "logistic": "#00b894"}
+LABELS = {"network_plain": "Neural network (served)", "network": "Same network, binned inputs",
+          "boosting": "Gradient boosting", "logistic": "Logistic regression", "recency": "Days since last order"}
+COLORS = {"network_plain": "#257de0", "boosting": "#f47230", "logistic": "#00b894"}
 REFERENCE = "#8c8c8c"
 TEXT, MUTED, GRID = "#191919", "#666666", "#e6e6e6"
 
@@ -24,7 +24,7 @@ def _style(axis):
 
 
 def backtest_figure(results: pd.DataFrame, path):
-    order = ["recency", "logistic", "network_plain", "boosting", "network"]
+    order = ["recency", "logistic", "network", "boosting", "network_plain"]
     by_origin = results.groupby(["model", "test_cutoff"])[["roc_auc", "pr_auc"]].mean().reset_index()
     figure, axes = plt.subplots(1, 2, figsize=(9, 3.6), sharey=True)
     for axis, metric, title in zip(axes, ["roc_auc", "pr_auc"], ["ROC AUC", "PR AUC (average precision)"]):
@@ -51,7 +51,7 @@ def backtest_figure(results: pd.DataFrame, path):
     plt.close(figure)
 
 
-def gains_figure(scores, path):
+def gains_figure(scores, path, network: str):
     labels = scores["label"]
     figure, axis = plt.subplots(figsize=(6.2, 4.2))
     _style(axis)
@@ -59,14 +59,15 @@ def gains_figure(scores, path):
     axis.plot([0, 100], [0, 100], color=REFERENCE, linewidth=1, linestyle=(0, (3, 3)))
     axis.annotate("random order", (74, 62), color=MUTED, fontsize=8.5)
     ends = []
-    for name in ["logistic", "boosting", "network"]:
+    shown = ["logistic", "boosting", network]
+    for name in shown:
         order = np.argsort(-scores[name], kind="stable")
         captured = np.concatenate([[0], np.cumsum(labels[order])]) / labels.sum() * 100
         contacted = np.linspace(0, 100, len(captured))
-        axis.plot(contacted, captured, color=COLORS[name], linewidth=2)
+        axis.plot(contacted, captured, color=COLORS.get(name, "#257de0"), linewidth=2)
         at_20 = captured[int(len(order) * 0.2)]
         ends.append((name, at_20))
-    handles = {name: line for name, line in zip(["logistic", "boosting", "network"], axis.get_lines()[1:])}
+    handles = {name: line for name, line in zip(shown, axis.get_lines()[1:])}
     ranked = sorted(ends, key=lambda item: -item[1])
     axis.legend([handles[name] for name, _ in ranked],
                 [f"{LABELS[name]}: {at_20:.0f}% of buyers in the top 20%" for name, at_20 in ranked],
@@ -90,7 +91,10 @@ def main() -> None:
     stored = np.load(TASK_DIR / "last_cutoff_scores.npz")
     scores = {name: stored[name] for name in stored.files}
     scores["cutoff"] = pd.read_csv(TASK_DIR / "backtest.csv")["test_cutoff"].max()
-    gains_figure(scores, figures / "gains.png")
+    import json
+
+    network = json.loads((TASK_DIR / "report.json").read_text(encoding="utf-8")).get("chosen_network", "network_plain")
+    gains_figure(scores, figures / "gains.png", network)
     print(f"Figures written to {figures}")
 
 

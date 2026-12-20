@@ -90,21 +90,22 @@ def summarise(results: pd.DataFrame) -> dict:
     return summary
 
 
-def comparisons(snapshots, predictions) -> dict:
-    """Paired bootstrap of the network against each other model on the last test cutoff, seed 0."""
-    cutoff = TEST_CUTOFFS[-1]
-    labels = snapshots.loc[snapshots["cutoff"] == cutoff, "label"].to_numpy()
-    network = predictions[(cutoff, "network", SEEDS[0])]
-    return {name: paired_auc_difference(labels, network, predictions[(cutoff, name, SEEDS[0])],
-                                        resamples=200 if IS_SAMPLE else 1000)
-            for name in MODELS if name != "network"}
+def chosen_variant(results: pd.DataFrame) -> str:
+    """The network variant with the better mean validation ROC AUC: the test cutoffs play no part."""
+    variants = results[results["model"].isin(["network", "network_plain"])]
+    return variants.groupby("model")["valid_roc_auc"].mean().idxmax()
+
+
+def comparisons(labels, scores: dict, variant: str) -> dict:
+    """Paired bootstrap of the chosen network against each other model on the last test cutoff, seed 0."""
+    return {name: paired_auc_difference(labels, scores[variant], scores[name], resamples=200 if IS_SAMPLE else 1000)
+            for name in MODELS if name != variant}
 
 
 def train_final(snapshots: pd.DataFrame, results: pd.DataFrame) -> dict:
     """The model to serve: the network variant with the better validation ROC AUC in the backtest,
     trained with the same two stages on every snapshot whose outcome is known."""
-    variants = results[results["model"].isin(["network", "network_plain"])]
-    variant = variants.groupby("model")["valid_roc_auc"].mean().idxmax()
+    variant = chosen_variant(results)
     fit, valid, full = stages(snapshots, CUTOFFS)
     bins = variant == "network"
     first_encoder = make_encoder(bins=bins).fit(as_inputs(fit))
@@ -136,9 +137,10 @@ def main() -> None:
     results, fits, predictions = backtest(snapshots)
     TASK_DIR.mkdir(parents=True, exist_ok=True)
     results.round(5).to_csv(TASK_DIR / "backtest.csv", index=False, lineterminator="\n")
-    np.savez_compressed(TASK_DIR / "last_cutoff_scores.npz", label=snapshots.loc[
-        snapshots["cutoff"] == TEST_CUTOFFS[-1], "label"].to_numpy(),
-        **{name: predictions[(TEST_CUTOFFS[-1], name, SEEDS[0])] for name in MODELS})
+    labels = snapshots.loc[snapshots["cutoff"] == TEST_CUTOFFS[-1], "label"].to_numpy()
+    scores = {name: predictions[(TEST_CUTOFFS[-1], name, SEEDS[0])] for name in MODELS}
+    np.savez_compressed(TASK_DIR / "last_cutoff_scores.npz", label=labels, **scores)
+    variant = chosen_variant(results)
     report = {
         "task": "Online customer places another order within 90 days of the cutoff",
         "data_source": DATA_SOURCE,
@@ -147,7 +149,8 @@ def main() -> None:
         "test_cutoffs": [cutoff.date().isoformat() for cutoff in TEST_CUTOFFS],
         "seeds": list(SEEDS),
         "summary": summarise(results),
-        "network_vs_others_last_cutoff": comparisons(snapshots, predictions),
+        "chosen_network": variant,
+        "chosen_network_vs_others_last_cutoff": comparisons(labels, scores, variant),
         **fits,
         "final_model": train_final(snapshots, results),
     }
