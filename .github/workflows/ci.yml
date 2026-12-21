@@ -26,26 +26,5 @@ jobs:
           python -m src.data.validate --sample
       - name: Tests
         run: pytest -q
-      - name: Whole pipeline on the sample
+      - name: The three tasks on the sample
         run: python main.py --sample
-      - name: Repurchase task on the sample
-        env:
-          DATA_SOURCE: sample
-          TF_CPP_MIN_LOG_LEVEL: "3"
-        run: |
-          python -m src.pipelines.repurchase
-          python -m src.visualization.repurchase_figures
-      - name: Stockout task on the sample
-        env:
-          DATA_SOURCE: sample
-          TF_CPP_MIN_LOG_LEVEL: "3"
-        run: |
-          python -m src.pipelines.stockout
-          python -m src.visualization.stockout_figures
-      - name: Cart task on the sample
-        env:
-          DATA_SOURCE: sample
-          TF_CPP_MIN_LOG_LEVEL: "3"
-        run: |
-          python -m src.pipelines.cart --jobs 3
-          python -m src.visualization.cart_figures
