@@ -4,7 +4,7 @@ Everything here comes from **AdventureWorksDW2022**, the sample data warehouse M
 [sql-server-samples](https://github.com/microsoft/sql-server-samples) under the MIT license. The company, its
 customers and its resellers are fictional.
 
-## Extracts (version 2)
+## Extracts
 
 `data/extracts/` holds one gzipped CSV per query in [`sql/`](../sql), at the table's original grain.
 `manifest.json` records the row count and SHA-256 of each file, and the extractor writes identical bytes for
@@ -55,32 +55,3 @@ month. CI runs it on every push.
 products per category, at least 2 of which ran out of stock, with every sale and inventory day of those products; and
 the whole online history of 600 random customers, whose other products come without inventory. It passes the same
 checks. It is meant for tests, not for results.
-
-## Version 1 files
-
-The first version of the project reads the files below. They will be removed once version 2 replaces it. The
-names in them are fictional, not real people.
-
-| Folder | In git | Contents |
-| --- | :---: | --- |
-| `raw/` | yes | The four CSV extracts version 1 reads |
-| `sample/*.csv` | yes | A small version of the same files, for quick runs and CI |
-| `processed/` | no | Scaled and one-hot encoded tables, written by `python main.py` |
-
-| File | Rows | One row per |
-| --- | ---: | --- |
-| `dataset_interacciones.csv` | 121,253 | order line (B2C and B2B) |
-| `dataset_clientes_final.csv` | 18,484 | B2C customer |
-| `dataset_resellers_analisis.csv` | 701 | B2B reseller |
-| `dataset_productos_inventario.csv` | 397 | product |
-
-Column names are in Spanish, as in the original project.
-
-### Regenerating the version 1 files
-
-- **Sample**: `python -m scripts.make_sample` (fixed seed).
-- **Processed tables**: `python main.py`.
-- **Interactions**: restore AdventureWorksDW2022 on SQL Server, `pip install -r requirements-extract.txt`, copy
-  `.env.example` to `.env`, fill it in and run `python main.py --extract`.
-- **Customers, resellers and products**: these were exported by hand with SQL queries that were not kept, so the
-  repository has no script to rebuild them.

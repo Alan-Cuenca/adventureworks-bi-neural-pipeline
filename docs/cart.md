@@ -1,6 +1,6 @@
 # Cart: which add-on goes with this order?
 
-The third task of version 2. Code: [`src/features/cart.py`](../src/features/cart.py),
+Code: [`src/features/cart.py`](../src/features/cart.py),
 [`src/models/cart_models.py`](../src/models/cart_models.py), [`src/pipelines/cart.py`](../src/pipelines/cart.py).
 Results: [`outputs/cart/report.json`](../outputs/cart/report.json).
 

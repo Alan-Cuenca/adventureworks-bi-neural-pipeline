@@ -1,32 +1,37 @@
 # AdventureWorks BI neural pipeline
 
-A business-intelligence pipeline over Microsoft's fictional **AdventureWorks** warehouse. It prepares B2C and B2B
-sales, customer, reseller and product data, explores it with t-SNE, and trains four small **Keras** networks, each
-checked against a logistic regression. A **Streamlit** app serves the saved models.
+Three questions a shop asks, answered with **Keras** networks on Microsoft's fictional **AdventureWorks** warehouse:
+who will order again, what will run out of stock, and what goes with this cart. Each network is tested on later dates than
+the ones it learned from, and compared with simpler models that sometimes win. A **Streamlit** app serves the results.
 
 [![CI](https://github.com/Alan-Cuenca/adventureworks-bi-neural-pipeline/actions/workflows/ci.yml/badge.svg)](https://github.com/Alan-Cuenca/adventureworks-bi-neural-pipeline/actions)
 
 | | |
 | :---: | :---: |
-| <img src="docs/screenshots/one-case.jpg" alt="The app predicting whether a customer will spend more than the median" width="440"><br>**One case**: fill in a form, get a probability | <img src="docs/screenshots/performance.jpg" alt="The performance tab comparing the networks with logistic regression" width="440"><br>**Performance**: every model against its baseline |
+| <img src="docs/screenshots/customers.jpg" alt="The app listing the customers most likely to order again" width="440"><br>**Predictions**: whom to contact, what to restock, what to suggest | <img src="docs/screenshots/evidence.jpg" alt="The app comparing the cart network with five other models" width="440"><br>**How good is it?**: every model on the same tests |
 
-## Version 2, in progress
+## Results
 
-Version 1 below is being rebuilt on data extracted straight from the warehouse, with tasks that have a real
-business question and a time-based evaluation. Done so far:
+Mean over three test periods. The rule is what a shop could do without machine learning.
 
-- **Data layer**: versioned SQL queries, a reproducible extractor and validation checks. See
-  [`data/README.md`](data/README.md).
-- **Repurchase**: will an online customer order again within 90 days? A Keras network against four baselines
-  in a three-cutoff backtest with time-based validation. It has the best mean ROC AUC (0.795, against 0.774 for
-  gradient boosting and 0.768 for logistic regression), but boosting wins the last cutoff and PR AUC. See
-  [`docs/repurchase.md`](docs/repurchase.md).
-- **Stockout**: will a product in stock run out within 7 days? An LSTM over 28 days of inventory movements,
-  backtested on three quarters. It reaches 0.964 ROC AUC against 0.931 for the days-of-cover rule, and ties
-  gradient boosting (0.967) and a dense network on window summaries (0.962). See [`docs/stockout.md`](docs/stockout.md).
-- **Cart**: which accessory or garment goes with this order? A network with item embeddings names a hidden add-on with
-  three suggestions 81% of the time, against 69% for "also bought together". Gradient boosting reaches 82%. See
-  [`docs/cart.md`](docs/cart.md).
+| Question | Network | Measure | Network | Rule | Gradient boosting |
+| --- | --- | --- | ---: | ---: | ---: |
+| [Who will order again within 90 days?](docs/repurchase.md) | Dense layers | ROC AUC | **0.795** | 0.720 (days since last order) | 0.774 |
+| [What will run out within 7 days?](docs/stockout.md) | LSTM over 28 days | ROC AUC | 0.964 | 0.931 (days of cover) | **0.967** |
+| [What goes with this cart?](docs/cart.md) | Item embeddings | Hit rate, 3 suggestions | 0.809 | 0.693 (also bought together) | **0.819** |
+
+How to read it:
+
+- **Every network beats its rule on average.** The largest gain is in the cart: 12 points of hit rate.
+- **No network is clearly the best tool.** Gradient boosting ties the LSTM at a fraction of the training time and is slightly
+  ahead in the cart. In repurchase the network has the best mean, but boosting wins the last test date.
+- **The mean is not the whole story.** For a short list of customers to contact, the top 10%, days since last order does
+  better than the network: 3.2 times the average share of buyers, against 2.7.
+
+These are small tables with a few dozen columns, where trees usually do well. The networks are here because the project is about
+building and judging them properly.
+
+<p align="center"><img src="outputs/cart/figures/hits.png" alt="Hit rate of four models as more suggestions are shown" width="640"></p>
 
 ## Run it
 
@@ -40,90 +45,67 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 
 streamlit run app.py               # the app
-python main.py --sample            # the whole pipeline on a small sample, about a minute
-python main.py                     # the whole pipeline on all the data, a few minutes
+python main.py --sample            # every task on a small sample, a few minutes
+python main.py                     # every task on all the data, about an hour on a laptop CPU
 ```
 
-Score a file from the command line with `python -m src.models.predict customers my_customers.csv -o scored.csv`.
+Predictions from the command line:
+
+```bash
+python -m src.models.serve repurchase -o customers.csv
+python -m src.models.serve stockout -o products.csv
+python -m src.models.serve cart "Road-750" "Water Bottle"
+```
+
 Run the tests with `pip install -r requirements-dev.txt` and `pytest`.
 
-## What it predicts
-
-Each network answers a yes/no question: is this value **above the median**?
-
-| Task | Target | Features | Network AUC | Logistic AUC |
-| --- | --- | --- | ---: | ---: |
-| High-margin sale | net margin of an order line | quantity, cost, price, channel, category | **0.976** ± 0.013 | 0.937 ± 0.049 |
-| High-value customer | total customer spend | age, income, education, country and other demographics | **0.716** ± 0.003 | 0.631 ± 0.007 |
-| Fast-moving product | stock turnover | weight, cost, price, color, category | 0.981 ± 0.017 | **0.986** ± 0.012 |
-| High-yield reseller | sales relative to the reseller's revenue | year opened, business type, bank, country | 0.616 ± 0.019 | 0.594 ± 0.023 |
-
-ROC AUC, mean and standard deviation over 5 folds; 0.5 is chance.
-
-<p align="center"><img src="outputs/figures/model_auc.png" alt="ROC AUC of each network and its logistic regression baseline" width="760"></p>
-
-How to read it:
-
-- **Customers** is the one task where the network clearly earns its place.
-- **Sales** scores high because margin is mostly price minus cost. It is close to arithmetic, not foresight.
-- **Products** needs no network: the product category alone reaches about 0.98.
-- **Resellers** is weak. These columns say little about the target, and the gap to the baseline is within the noise.
-
-<p align="center"><img src="outputs/figures/model_roc.png" alt="ROC curves for the four tasks" width="900"></p>
-
-## Pipeline
+## How it works
 
 ```mermaid
 flowchart LR
-    DB[(SQL Server)] -. optional .-> RAW[data/raw]
-    RAW --> PRE[Preprocessing<br/>scaling, one-hot, pair plots]
-    RAW --> TSNE[t-SNE maps]
-    RAW --> TRAIN[Training<br/>5-fold cross-validation]
-    TRAIN --> MODELS[outputs/models]
-    MODELS --> FIG[Evaluation figures]
-    MODELS --> APP[Streamlit app and CLI]
+    DB[(SQL Server)] -. optional .-> SQL[sql/ queries] -.-> EX[data/extracts<br/>checksums]
+    EX --> VAL[Validation]
+    VAL --> FEAT[Features known<br/>on each date]
+    FEAT --> BT[Backtest on<br/>three later periods]
+    BT --> REP[Reports and figures]
+    FEAT --> FINAL[Final network]
+    FINAL --> APP[Streamlit app and CLI]
+    REP --> APP
 ```
 
 | Path | What it does |
 | --- | --- |
-| `main.py` | Runs every step in order |
-| `src/data/` | Optional SQL Server extraction and the exploratory preprocessing |
-| `src/models/tasks.py` | The four tasks: target, features, and the columns left out and why |
-| `src/models/train_models.py` | Cross-validation, training and reports |
-| `src/models/predict.py` | Scoring, shared by the app and the command line |
-| `src/visualization/` | t-SNE and evaluation figures |
+| `sql/`, `src/data/` | Versioned queries, reproducible extraction and data checks ([details](data/README.md)) |
+| `src/features/` | What was known about a customer, a product or a cart on a given date |
+| `src/models/` | The networks and the models they are compared with. `serve.py` makes the predictions |
+| `src/pipelines/` | One backtest per task, and the final model |
+| `src/evaluation/` | Metrics, bootstrap intervals and the personal-data check |
+| `tests/` | Among others, that nothing from the future reaches the inputs |
 
-The networks have two hidden layers (64 and 32 units) with dropout and early stopping. The median, the scaling and
-the encoding are fitted on the training rows only. Versions of the same product never appear in both training and
-test data, so the scores reflect products the model has not seen.
+The rules every task follows:
 
-<p align="center"><img src="outputs/figures/productos_tsne.png" alt="t-SNE map of the products, colored by category" width="560"></p>
+- **The past predicts the future.** Training, validation and test are consecutive periods, and a row is used only once its
+  outcome was known.
+- **Validation decides.** It sets the number of epochs and picks the network to serve. Test results never do.
+- **Networks run with three seeds,** and differences come with bootstrap intervals that resample whole customers or products.
 
-The t-SNE map above groups products by cost, price, margin and turnover. The rest are in
-[`outputs/figures`](outputs/figures).
-
-## What changed from the first version
-
-This began as a university project. Preparing it for publication turned up a serious bug: when the expected target
-column was missing, training silently used **the last column** of the table instead. Three of the four networks had
-learned something unrelated to their label, such as the product category or the reseller's bank, and the fourth
-always answered "yes". Tuning for recall alone had hidden it, since every model scored a perfect 1.0.
-
-The targets are now declared explicitly, columns that give the answer away are excluded, and each model is compared
-with a simple baseline. The scores in this README come from the retrained models. The original code is still in the
-first commits.
+The [model card](docs/model_card.md) covers intended use, personal data and results by group.
 
 ## Limitations
 
 - AdventureWorks is fictional sample data. Nothing here says anything about a real business.
-- "Above the median" is a simple target chosen for learning, not a business threshold.
-- The margin, spend and turnover come from the same period as the features, so this classifies existing records. It
-  does not forecast the future.
-- The customer model uses gender, marital status and age. That would need a fairness and legal review before any
-  real use.
-- Products (397) and resellers (701) are small datasets for a neural network.
-- Three of the four source files cannot be regenerated from code (see [`data/README.md`](data/README.md)).
-- Code comments and column names from the original project are in Spanish.
+- The data ends in January 2014. The served networks are trained on nearly all of it, so there is nothing later to test them on.
+- In the repurchase and cart tasks, the training procedure was corrected after the first test results had been seen. Each
+  write-up says what changed.
+- The repurchase network uses gender, marital status and age, and a check shows it does not need them. See the
+  [model card](docs/model_card.md) before reusing it.
+
+## The first version
+
+This began as a university project with four "above the median?" classifiers. An audit found that they mostly described existing
+records instead of predicting anything, and that three of the four source files could not be rebuilt. This version starts again
+from the warehouse. The old one is still under the [`v1`](https://github.com/Alan-Cuenca/adventureworks-bi-neural-pipeline/tree/v1)
+tag.
 
 ## License
 

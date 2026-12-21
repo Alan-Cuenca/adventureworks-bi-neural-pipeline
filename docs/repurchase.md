@@ -1,6 +1,6 @@
 # Repurchase: will an online customer order again within 90 days?
 
-The first task of version 2, built on the extracts in [`data/extracts`](../data). Code:
+Built on the extracts in [`data/extracts`](../data). Code:
 [`src/features/repurchase.py`](../src/features/repurchase.py), [`src/models/repurchase_models.py`](../src/models/repurchase_models.py),
 [`src/pipelines/repurchase.py`](../src/pipelines/repurchase.py). Results: [`outputs/repurchase/report.json`](../outputs/repurchase/report.json).
 
@@ -93,8 +93,8 @@ On the last cutoff (14,569 customers), paired bootstrap of the served network's 
 - **The network beats the simple baselines.** It is ahead of the one-feature rule on every cutoff. Against
   logistic regression it leads on all three, but on the last cutoff the margin (+0.008) is at the edge of the
   bootstrap interval.
-- **The pattern drifts, and validation now sees it.** Validation ROC AUC (0.66 to 0.71) is close to the test
-  results. With random held-out customers instead (the first round, below) it read 0.88 to 0.91 and pointed the
+- **The pattern drifts, and validation now sees it.** Validation ROC AUC (0.66 to 0.71) is lower than
+  the test results (0.72 to 0.80), but no longer flatters the models. With random held-out customers instead (the first round, below) it read 0.88 to 0.91 and pointed the
   wrong way. Under drift, early stopping keeps models small: the networks stop after 1 to 55 epochs and boosting
   after 4 to 52 trees, because what fits the earlier months fits the later ones less well.
 - **Binned inputs do not help.** With honest validation they tie the plain network on validation and lose to it
@@ -113,6 +113,20 @@ boosting 0.824, ahead on every cutoff with longer training. The validation desig
 results were seen, so the three test cutoffs are no longer untouched. The change applies the same time rule to
 every model, and the variant choice is made by validation alone. A fully clean check needs data after January
 2014, which the warehouse does not have.
+
+## Personal data
+
+`python -m src.evaluation.groups` repeats the served network's backtest with inputs hidden
+([`groups.json`](../outputs/repurchase/groups.json)). Mean test ROC AUC:
+
+| Inputs | Test ROC AUC |
+| --- | --- |
+| Every input (served) | 0.795 |
+| Without gender, marital status and age | 0.799 |
+| Orders only, no profile | 0.741 |
+
+The network does not need gender, marital status or age. The rest of the profile does help. The
+[model card](model_card.md) compares who is reached by group.
 
 ## Limitations
 

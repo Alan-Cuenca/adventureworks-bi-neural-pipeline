@@ -1,6 +1,6 @@
 # Stockout: will a product in stock run out within 7 days?
 
-The second task of version 2. Code: [`src/features/stockout.py`](../src/features/stockout.py),
+Code: [`src/features/stockout.py`](../src/features/stockout.py),
 [`src/models/stockout_models.py`](../src/models/stockout_models.py), [`src/pipelines/stockout.py`](../src/pipelines/stockout.py).
 Results: [`outputs/stockout/report.json`](../outputs/stockout/report.json).
 
