@@ -51,10 +51,10 @@ month. CI runs it on every push.
 
 ### Sample
 
-`data/sample/extracts/` (200 KB) is built with `python -m scripts.make_extract_sample`: 5 sold products per
-category, at least 2 of which ran out of stock, with every sale and inventory day of those products, and the
-customers and resellers who bought them. It passes the same checks. Customer histories in it are partial, so it
-is meant for tests, not for results.
+`data/sample/extracts/` (about 220 KB) is built with `python -m scripts.make_extract_sample` from two slices: 5 sold
+products per category, at least 2 of which ran out of stock, with every sale and inventory day of those products; and
+the whole online history of 600 random customers, whose other products come without inventory. It passes the same
+checks. It is meant for tests, not for results.
 
 ## Version 1 files
 
