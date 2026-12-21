@@ -21,6 +21,9 @@ business question and a time-based evaluation. Done so far:
   in a three-cutoff backtest with time-based validation. It has the best mean ROC AUC (0.795, against 0.774 for
   gradient boosting and 0.768 for logistic regression), but boosting wins the last cutoff and PR AUC. See
   [`docs/repurchase.md`](docs/repurchase.md).
+- **Stockout**: will a product in stock run out within 7 days? An LSTM over 28 days of inventory movements,
+  backtested on three quarters. It reaches 0.964 ROC AUC against 0.931 for the days-of-cover rule, and ties
+  gradient boosting (0.967) and a dense network on window summaries (0.962). See [`docs/stockout.md`](docs/stockout.md).
 
 ## Run it
 
