@@ -11,12 +11,16 @@ Validation follows the same rule one step earlier: the last training cutoff V is
 set, and the first fit only uses cutoffs whose outcome was known at V. That fit sets the number
 of epochs or trees; the model is then refitted on every training cutoff and scored on T.
 """
+import argparse
 import json
+import os
 import time
 
 import joblib
 import numpy as np
 import pandas as pd
+
+os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "4")  # small layers: more threads only get in each other's way
 
 from src.config import DATA_SOURCE, EXTRACTS_DIR, OUTPUT_DIR
 from src.data.extract import read_extract
@@ -24,7 +28,7 @@ from src.data.schema import DATASETS
 from src.evaluation.backtest import summarise
 from src.evaluation.metrics import classification_report, paired_auc_difference
 from src.features.repurchase import FEATURES, HORIZON_DAYS, build_snapshots, numeric_matrix_sanity, order_lines
-from src.models.repurchase_models import MODELS, as_inputs, fit_network, make_encoder, refit_network
+from src.models.repurchase_models import MODELS, as_inputs, fit_and_score, fit_network, make_encoder, refit_network
 
 IS_SAMPLE = DATA_SOURCE == "sample"
 # Repeat orders only become common once accessories and clothing launch online on 2012-12-28:
@@ -54,28 +58,34 @@ def stages(snapshots: pd.DataFrame, cutoffs: pd.DatetimeIndex):
             snapshots[snapshots["cutoff"].isin(cutoffs)])
 
 
-def backtest(snapshots: pd.DataFrame) -> tuple[pd.DataFrame, dict, dict]:
-    from src.models.repurchase_models import fit_and_score
-
+def score_cutoff(snapshots: pd.DataFrame, test_cutoff) -> tuple[list, list, dict]:
+    """Every model and seed on one test cutoff."""
     rows, fits, predictions = [], [], {}
-    for test_cutoff in TEST_CUTOFFS:
-        fit, valid, full = stages(snapshots, training_cutoffs(test_cutoff))
-        test = snapshots[snapshots["cutoff"] == test_cutoff]
-        for seed in SEEDS:
-            for name in MODELS:
-                if name == "recency" and seed != SEEDS[0]:
-                    continue
-                started = time.perf_counter()
-                probability, details = fit_and_score(name, fit, valid, full, test, seed, max_epochs=MAX_EPOCHS)
-                report = classification_report(test["label"], probability)
-                rows.append({"test_cutoff": test_cutoff.date().isoformat(), "model": name, "seed": seed,
-                             "fit_rows": len(fit), "valid_rows": len(valid), "train_rows": len(full),
-                             "valid_roc_auc": details["valid_auc"], "seconds": round(time.perf_counter() - started, 1), **report})
-                fits.append({"test_cutoff": test_cutoff.date().isoformat(), "model": name, "seed": seed, **details})
-                predictions[(test_cutoff, name, seed)] = probability
-                print(f"{test_cutoff:%Y-%m-%d} {name:13} seed {seed}  validation ROC AUC {details['valid_auc']:.3f}"
-                      f"  test ROC AUC {report['roc_auc']:.3f}  PR AUC {report['pr_auc']:.3f}", flush=True)
-    return pd.DataFrame(rows), {"fits": fits}, predictions
+    fit, valid, full = stages(snapshots, training_cutoffs(test_cutoff))
+    test = snapshots[snapshots["cutoff"] == test_cutoff]
+    label = test_cutoff.date().isoformat()
+    for seed in SEEDS:
+        for name in MODELS:
+            if name == "recency" and seed != SEEDS[0]:
+                continue
+            started = time.perf_counter()
+            probability, details = fit_and_score(name, fit, valid, full, test, seed, max_epochs=MAX_EPOCHS)
+            report = classification_report(test["label"], probability)
+            rows.append({"test_cutoff": label, "model": name, "seed": seed, "fit_rows": len(fit), "valid_rows": len(valid),
+                         "train_rows": len(full), "valid_roc_auc": details["valid_auc"],
+                         "seconds": round(time.perf_counter() - started, 1), **report})
+            fits.append({"test_cutoff": label, "model": name, "seed": seed, **details})
+            predictions[(test_cutoff, name, seed)] = probability
+            print(f"{label} {name:13} seed {seed}  validation ROC AUC {details['valid_auc']:.3f}"
+                  f"  test ROC AUC {report['roc_auc']:.3f}  PR AUC {report['pr_auc']:.3f}", flush=True)
+    return rows, fits, predictions
+
+
+def backtest(snapshots: pd.DataFrame, jobs: int = 1) -> tuple[pd.DataFrame, dict, dict]:
+    parts = joblib.Parallel(n_jobs=jobs)(joblib.delayed(score_cutoff)(snapshots, cutoff) for cutoff in TEST_CUTOFFS)
+    rows = [row for part in parts for row in part[0]]
+    fits = [fit for part in parts for fit in part[1]]
+    return pd.DataFrame(rows), {"fits": fits}, {key: value for part in parts for key, value in part[2].items()}
 
 
 def chosen_variant(results: pd.DataFrame) -> str:
@@ -115,6 +125,10 @@ def train_final(snapshots: pd.DataFrame, results: pd.DataFrame) -> dict:
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--jobs", type=int, default=1, help="test cutoffs to run at the same time (1 to 3)")
+    args = parser.parse_args()
+
     tables = {name: read_extract(DATASETS[name], EXTRACTS_DIR) for name in ("internet_sales", "products", "customers")}
     lines = order_lines(tables["internet_sales"], tables["products"])
     snapshots = build_snapshots(lines, tables["customers"], CUTOFFS)
@@ -122,7 +136,7 @@ def main() -> None:
     rates = snapshots.groupby("cutoff")["label"].agg(["size", "mean"])
     print(f"{len(snapshots):,} customer snapshots, repurchase rate {rates['mean'].min():.1%}-{rates['mean'].max():.1%}")
 
-    results, fits, predictions = backtest(snapshots)
+    results, fits, predictions = backtest(snapshots, args.jobs)
     TASK_DIR.mkdir(parents=True, exist_ok=True)
     results.round(5).to_csv(TASK_DIR / "backtest.csv", index=False, lineterminator="\n")
     labels = snapshots.loc[snapshots["cutoff"] == TEST_CUTOFFS[-1], "label"].to_numpy()

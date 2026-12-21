@@ -15,12 +15,13 @@ NUMERIC = (
     "recency_days", "tenure_days", "orders", "orders_90d", "orders_180d", "spend", "spend_90d",
     "mean_order_value", "last_order_value", "distinct_products", "mean_gap_days",
     "share_bikes", "share_accessories", "share_clothing",
-    "age_years", "yearly_income", "total_children", "children_at_home", "cars_owned",
+    "yearly_income", "total_children", "children_at_home", "cars_owned",
 )
-CATEGORICAL = (
-    "gender", "marital_status", "education", "occupation", "house_owner", "commute_distance", "country",
-)
+CATEGORICAL = ("education", "occupation", "house_owner", "commute_distance", "country")
 FEATURES = (*NUMERIC, *CATEGORICAL)
+# In every snapshot so src.evaluation.groups can compare groups, but never an input: the backtest
+# is no better with them.
+SENSITIVE = ("gender", "marital_status", "age_years")
 
 
 def order_lines(sales: pd.DataFrame, products: pd.DataFrame) -> pd.DataFrame:
@@ -88,7 +89,7 @@ def build_snapshot(lines: pd.DataFrame, customers: pd.DataFrame, cutoff, horizon
     end = cutoff + pd.Timedelta(days=horizon_days)
     past = lines[lines["OrderDate"] < cutoff]
     if past.empty:
-        return pd.DataFrame(columns=["CustomerKey", "cutoff", *FEATURES, "label"])
+        return pd.DataFrame(columns=["CustomerKey", "cutoff", *FEATURES, *SENSITIVE, "label"])
     future = lines.loc[(lines["OrderDate"] >= cutoff) & (lines["OrderDate"] < end), "CustomerKey"]
 
     snapshot = _history(past, cutoff).join(_profile(customers, cutoff), how="left")
@@ -96,7 +97,7 @@ def build_snapshot(lines: pd.DataFrame, customers: pd.DataFrame, cutoff, horizon
         raise ValueError("Some customers with orders are missing from the customer table")
     snapshot["label"] = snapshot.index.isin(set(future)).astype(int)
     snapshot.insert(0, "cutoff", cutoff)
-    return snapshot.reset_index()[["CustomerKey", "cutoff", *FEATURES, "label"]]
+    return snapshot.reset_index()[["CustomerKey", "cutoff", *FEATURES, *SENSITIVE, "label"]]
 
 
 def build_snapshots(lines, customers, cutoffs, horizon_days: int = HORIZON_DAYS) -> pd.DataFrame:

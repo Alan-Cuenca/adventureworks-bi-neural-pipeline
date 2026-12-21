@@ -1,6 +1,7 @@
 """Two checks for the model card of the repurchase network: python -m src.evaluation.groups
 
-1. Does it need personal data? The backtest is repeated with columns hidden from the network.
+1. Does it need personal data? The backtest is repeated with gender, marital status and age added to the
+   inputs, and with the whole profile hidden.
 2. Does it treat groups alike? On the last test cutoff, contact the 20% of customers with the
    highest score and compare who is reached.
 
@@ -19,13 +20,14 @@ from sklearn.metrics import roc_auc_score
 from src.config import EXTRACTS_DIR
 from src.data.extract import read_extract
 from src.data.schema import DATASETS
-from src.features.repurchase import CATEGORICAL, build_snapshots, order_lines
+from src.features.repurchase import CATEGORICAL, SENSITIVE, build_snapshots, order_lines
 from src.models.repurchase_models import fit_and_score
 from src.pipelines.repurchase import CUTOFFS, MAX_EPOCHS, SEEDS, TASK_DIR, TEST_CUTOFFS, stages, training_cutoffs
 
-SENSITIVE = ("gender", "marital_status", "age_years")
-PROFILE = ("age_years", "yearly_income", "total_children", "children_at_home", "cars_owned", *CATEGORICAL)
-HIDDEN = {"every input": (), "without gender, marital status and age": SENSITIVE, "orders only, no profile": PROFILE}
+PROFILE = ("yearly_income", "total_children", "children_at_home", "cars_owned", *CATEGORICAL)
+# Name: (columns added, columns hidden)
+INPUTS = {"served": ((), ()), "with gender, marital status and age": (SENSITIVE, ()),
+          "orders only, no profile": ((), PROFILE)}
 CONTACTED = 0.20
 
 
@@ -34,11 +36,12 @@ def hide(snapshots: pd.DataFrame, columns) -> pd.DataFrame:
     return snapshots.assign(**{column: "hidden" if column in CATEGORICAL else 0.0 for column in columns})
 
 
-def score(snapshots: pd.DataFrame, columns, cutoff) -> np.ndarray:
-    hidden = hide(snapshots, columns)
+def score(snapshots: pd.DataFrame, added, removed, cutoff) -> np.ndarray:
+    hidden = hide(snapshots, removed)
     test = hidden[hidden["cutoff"] == cutoff]
     parts = stages(hidden, training_cutoffs(cutoff))
-    return np.stack([fit_and_score("network_plain", *parts, test, seed, max_epochs=MAX_EPOCHS)[0] for seed in SEEDS])
+    return np.stack([fit_and_score("network_plain", *parts, test, seed, max_epochs=MAX_EPOCHS, extra=added)[0]
+                     for seed in SEEDS])
 
 
 def group_table(test: pd.DataFrame, probability: np.ndarray, share: float = CONTACTED) -> dict:
@@ -60,18 +63,18 @@ def group_table(test: pd.DataFrame, probability: np.ndarray, share: float = CONT
 def main() -> None:
     tables = {name: read_extract(DATASETS[name], EXTRACTS_DIR) for name in ("internet_sales", "products", "customers")}
     snapshots = build_snapshots(order_lines(tables["internet_sales"], tables["products"]), tables["customers"], CUTOFFS)
-    runs = [(name, cutoff) for name in HIDDEN for cutoff in TEST_CUTOFFS]
-    scores = dict(zip(runs, Parallel(n_jobs=3)(delayed(score)(snapshots, HIDDEN[name], cutoff) for name, cutoff in runs)))
+    runs = [(name, cutoff) for name in INPUTS for cutoff in TEST_CUTOFFS]
+    scores = dict(zip(runs, Parallel(n_jobs=3)(delayed(score)(snapshots, *INPUTS[name], cutoff) for name, cutoff in runs)))
     report = {"inputs": {}, "contacted_share": CONTACTED, "cutoff": TEST_CUTOFFS[-1].date().isoformat()}
-    for name in HIDDEN:
+    for name in INPUTS:
         report["inputs"][name] = {
             cutoff.date().isoformat(): float(np.mean([roc_auc_score(snapshots.loc[snapshots["cutoff"] == cutoff, "label"], p)
                                                       for p in scores[name, cutoff]])) for cutoff in TEST_CUTOFFS}
     last = snapshots[snapshots["cutoff"] == TEST_CUTOFFS[-1]]
-    report["groups"] = {name: group_table(last, scores[name, TEST_CUTOFFS[-1]][0]) for name in HIDDEN}
+    report["groups"] = {name: group_table(last, scores[name, TEST_CUTOFFS[-1]][0]) for name in INPUTS}
     (TASK_DIR / "groups.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
     print(pd.DataFrame(report["inputs"]).T.assign(mean=lambda t: t.mean(axis=1)).round(3).to_string())
-    for name in HIDDEN:
+    for name in INPUTS:
         print("\n" + name)
         for groups in report["groups"][name].values():
             print(pd.DataFrame(groups).T.round(3).to_string())

@@ -1,7 +1,8 @@
 import numpy as np
 import pandas as pd
 
-from src.evaluation.groups import PROFILE, SENSITIVE, group_table, hide
+from src.evaluation.groups import PROFILE, group_table, hide
+from src.features.repurchase import FEATURES, SENSITIVE
 
 
 def test_hidden_columns_are_the_same_for_everybody_and_the_rest_are_untouched():
@@ -10,7 +11,7 @@ def test_hidden_columns_are_the_same_for_everybody_and_the_rest_are_untouched():
     hidden = hide(table, SENSITIVE)
     assert (hidden[list(SENSITIVE)].nunique() == 1).all()
     assert hidden["orders"].equals(table["orders"]) and table["gender"].nunique() == 2
-    assert set(SENSITIVE) <= set(PROFILE)
+    assert not set(SENSITIVE) & set(PROFILE) and set(PROFILE) <= set(FEATURES)
 
 
 def test_group_table_counts_contacts_and_buyers_reached():

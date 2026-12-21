@@ -1,5 +1,6 @@
 """The published networks must load, score every row and agree with what they were trained for."""
 import numpy as np
+import pandas as pd
 import pytest
 
 from src.config import SAMPLE_EXTRACTS_DIR
@@ -16,6 +17,14 @@ def test_every_customer_gets_a_chance():
     assert ranking["CustomerKey"].is_unique and len(ranking) == tables["internet_sales"]["CustomerKey"].nunique()
     assert ranking["probability"].between(0, 1).all() and ranking["probability"].nunique() > 100
     assert ranking["probability"].is_monotonic_decreasing
+
+
+def test_gender_marital_status_and_age_do_not_reach_the_repurchase_network():
+    tables = _tables("internet_sales", "products", "customers")
+    before = serve.rank_customers(tables)
+    changed = tables["customers"].assign(Gender="M", MaritalStatus="S", BirthDate=pd.Timestamp("1950-01-01"))
+    assert before.equals(serve.rank_customers({**tables, "customers": changed}))
+    assert not {"gender", "marital_status", "age_years"} & set(serve.load("repurchase").metadata["features"])
 
 
 def test_products_at_risk_have_stock_and_a_28_day_history():

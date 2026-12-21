@@ -16,13 +16,13 @@ Mean over three test periods. The rule is what a shop could do without machine l
 
 | Question | Network | Measure | Network | Rule | Gradient boosting |
 | --- | --- | --- | ---: | ---: | ---: |
-| [Who will order again within 90 days?](docs/repurchase.md) | Dense layers | ROC AUC | **0.795** | 0.720 (days since last order) | 0.774 |
+| [Who will order again within 90 days?](docs/repurchase.md) | Dense layers | ROC AUC | **0.809** | 0.720 (days since last order) | 0.782 |
 | [What will run out within 7 days?](docs/stockout.md) | LSTM over 28 days | ROC AUC | 0.964 | 0.931 (days of cover) | **0.967** |
 | [What goes with this cart?](docs/cart.md) | Item embeddings | Hit rate, 3 suggestions | 0.809 | 0.693 (also bought together) | **0.819** |
 
 How to read it:
 
-- **Every network beats its rule on average.** The largest gain is in the cart: 12 points of hit rate.
+- **Every network beats its rule on average.** In the cart the gain is 12 points of hit rate.
 - **No network is clearly the best tool.** Gradient boosting ties the LSTM at a fraction of the training time and is slightly
   ahead in the cart. In repurchase the network has the best mean, but boosting wins the last test date.
 - **The mean is not the whole story.** For a short list of customers to contact, the top 10%, days since last order does
@@ -97,8 +97,8 @@ The [model card](docs/model_card.md) covers intended use, personal data and resu
 - The data ends in January 2014. The served networks are trained on nearly all of it, so there is nothing later to test them on.
 - In the repurchase and cart tasks, the training procedure was corrected after the first test results had been seen. Each
   write-up says what changed.
-- The repurchase network uses gender, marital status and age, and a check shows it does not need them. See the
-  [model card](docs/model_card.md) before reusing it.
+- The repurchase network uses customer data such as income and country, though not gender, marital status or age. It reaches
+  buyers less often in some countries: see the [model card](docs/model_card.md).
 
 ## The first version
 

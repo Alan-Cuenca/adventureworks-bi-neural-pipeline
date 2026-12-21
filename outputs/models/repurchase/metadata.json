@@ -18,13 +18,10 @@
     "share_bikes",
     "share_accessories",
     "share_clothing",
-    "age_years",
     "yearly_income",
     "total_children",
     "children_at_home",
     "cars_owned",
-    "gender",
-    "marital_status",
     "education",
     "occupation",
     "house_owner",
@@ -45,7 +42,7 @@
   ],
   "validation_cutoff": "2013-10-01",
   "rows": 97501,
-  "epochs_run": 22,
-  "best_epoch": 12,
+  "epochs_run": 37,
+  "best_epoch": 27,
   "hit_epoch_cap": false
 }

@@ -43,13 +43,18 @@ MODELS = ("recency", "logistic", "boosting", "network_plain", "network")
 warnings.filterwarnings("ignore", message="Bins whose width are too small", category=UserWarning)
 
 
-def make_encoder(bins: bool = True) -> ColumnTransformer:
-    plain = [name for name in NUMERIC if name not in SKEWED]
+def _categorical(extra) -> list:
+    return [*CATEGORICAL, *(name for name in extra if name != "age_years")]
+
+
+def make_encoder(bins: bool = True, extra=()) -> ColumnTransformer:
+    """`extra` adds columns of SENSITIVE as inputs. Only the comparison in src.evaluation.groups uses it."""
+    plain = [name for name in (*NUMERIC, *extra) if name not in SKEWED and name not in _categorical(extra)]
     parts = [
         ("skewed", make_pipeline(FunctionTransformer(np.log1p, feature_names_out="one-to-one"),
                                  SimpleImputer(strategy="median", add_indicator=True), StandardScaler()), list(SKEWED)),
         ("plain", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), plain),
-        ("categorical", OneHotEncoder(handle_unknown="ignore", sparse_output=False), list(CATEGORICAL)),
+        ("categorical", OneHotEncoder(handle_unknown="ignore", sparse_output=False), _categorical(extra)),
     ]
     if bins:
         parts.append(("bins", make_pipeline(
@@ -60,10 +65,10 @@ def make_encoder(bins: bool = True) -> ColumnTransformer:
     return ColumnTransformer(parts)
 
 
-def as_inputs(frame):
+def as_inputs(frame, extra=()):
     """Categorical columns as plain objects: pandas 3 strings would confuse the encoder."""
-    frame = frame[[*NUMERIC, *CATEGORICAL]].copy()
-    frame[list(CATEGORICAL)] = frame[list(CATEGORICAL)].astype(object)
+    frame = frame[[*NUMERIC, *CATEGORICAL, *extra]].copy()
+    frame[_categorical(extra)] = frame[_categorical(extra)].astype(object)
     return frame
 
 
@@ -99,9 +104,9 @@ def fit_network(x_train, y_train, x_valid, y_valid, seed: int, max_epochs: int =
     return model, {"epochs_run": epochs, "best_epoch": best, "hit_epoch_cap": epochs == max_epochs}
 
 
-def _encode(name: str, train, *others):
-    encoder = make_encoder(bins=name not in {"boosting", "network_plain"}).fit(as_inputs(train))
-    return encoder, [encoder.transform(as_inputs(part)) for part in (train, *others)]
+def _encode(name: str, extra, train, *others):
+    encoder = make_encoder(bins=name not in {"boosting", "network_plain"}, extra=extra).fit(as_inputs(train, extra))
+    return encoder, [encoder.transform(as_inputs(part, extra)) for part in (train, *others)]
 
 
 def refit_network(x, y, epochs: int, seed: int):
@@ -111,7 +116,7 @@ def refit_network(x, y, epochs: int, seed: int):
     return model
 
 
-def fit_and_score(name: str, fit, valid, full, test, seed: int, max_epochs: int = 200):
+def fit_and_score(name: str, fit, valid, full, test, seed: int, max_epochs: int = 200, extra=()):
     """Stage 1 on `fit` measured on `valid`, stage 2 on `full` scored on `test`.
 
     Returns the test probabilities and the fit details, including the validation ROC AUC.
@@ -125,8 +130,8 @@ def fit_and_score(name: str, fit, valid, full, test, seed: int, max_epochs: int 
         score = sign * test["recency_days"].to_numpy(dtype=float)
         return (score - score.min()) / (np.ptp(score) or 1), {"valid_auc": valid_auc, "older_is_likelier": sign > 0}
 
-    _, (x_fit, x_valid) = _encode(name, fit, valid)
-    encoder, (x_full, x_test) = _encode(name, full, test)
+    _, (x_fit, x_valid) = _encode(name, extra, fit, valid)
+    encoder, (x_full, x_test) = _encode(name, extra, full, test)
 
     if name == "logistic":
         valid_auc = roc_auc_score(y_valid, LogisticRegression(max_iter=2000).fit(x_fit, y_fit).predict_proba(x_valid)[:, 1])

@@ -18,8 +18,8 @@ BACKTESTS = {
                   "boosting": "Gradient boosting", "logistic": "Logistic regression", "recency": "Days since last order"},
         "tests": "three dates, looking 90 days ahead",
         "reading": "The network has the best mean, but not the best top of the list: in the 10% with the highest score, "
-                   "gradient boosting and days since last order find 3.2 times the average share of buyers, and the "
-                   "network 2.7. Gradient boosting also wins the last date.",
+                   "gradient boosting and days since last order find more than 3 times the average share of buyers, and "
+                   "the network 2.7. Gradient boosting also wins the last date.",
     },
     "stockout": {
         "metric": "roc_auc", "title": "ROC AUC (0.5 is chance)", "domain": [0.5, 1],
@@ -99,7 +99,7 @@ def repurchase_view() -> None:
     st.download_button("Download the list", chosen.to_csv(index=False).encode("utf-8-sig"), "customers_to_contact.csv",
                        "text/csv", type="primary")
     st.caption("Chances are for the 90 days after 2014-01-28, the last sale in the data. Use them to rank customers: in the "
-               "last backtest, the top tenth had an estimated 44% and 51% of them ordered.")
+               "last backtest, the top tenth had an estimated 40%, and between 50% and 64% of them ordered.")
 
 
 def stockout_view() -> None:
