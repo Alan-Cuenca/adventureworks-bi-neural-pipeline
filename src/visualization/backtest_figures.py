@@ -18,11 +18,14 @@ def _style(axis):
     axis.set_axisbelow(True)
 
 
-def backtest_figure(results, path, order, labels, colors, title):
-    """ROC AUC and PR AUC per model: one dot per test cutoff (seeds averaged) and a bar at the mean."""
-    by_origin = results.groupby(["model", "test_cutoff"])[["roc_auc", "pr_auc"]].mean().reset_index()
+AUC_PANELS = (("roc_auc", "ROC AUC"), ("pr_auc", "PR AUC (average precision)"))
+
+
+def backtest_figure(results, path, order, labels, colors, title, panels=AUC_PANELS):
+    """Two metrics per model: one dot per test cutoff (seeds averaged) and a bar at the mean."""
+    by_origin = results.groupby(["model", "test_cutoff"])[[metric for metric, _ in panels]].mean().reset_index()
     figure, axes = plt.subplots(1, 2, figsize=(9, 0.55 * len(order) + 0.9), sharey=True)
-    for axis, metric, heading in zip(axes, ["roc_auc", "pr_auc"], ["ROC AUC", "PR AUC (average precision)"]):
+    for axis, (metric, heading) in zip(axes, panels):
         _style(axis)
         for row, name in enumerate(order):
             values = by_origin.loc[by_origin["model"] == name, metric]
@@ -35,10 +38,11 @@ def backtest_figure(results, path, order, labels, colors, title):
         axis.set_title(heading, loc="left", fontsize=10, color=TEXT)
         axis.set_ylim(-0.7, len(order) - 0.4)
     axes[0].set_yticks(range(len(order)), [labels[name] for name in order], color=TEXT, fontsize=9)
-    base = results["base_rate"].mean()
-    axes[1].axvline(base, color=MUTED, linewidth=1, linestyle=(0, (3, 3)))
-    axes[1].annotate(f"base rate {base:.0%}", (base, -0.6), xytext=(4, 0), textcoords="offset points", fontsize=8,
-                     color=MUTED)
+    if "base_rate" in results:
+        base = results["base_rate"].mean()
+        axes[1].axvline(base, color=MUTED, linewidth=1, linestyle=(0, (3, 3)))
+        axes[1].annotate(f"base rate {base:.0%}", (base, -0.6), xytext=(4, 0), textcoords="offset points", fontsize=8,
+                         color=MUTED)
     figure.suptitle(title, x=0.01, ha="left", fontsize=11, color=TEXT)
     figure.tight_layout()
     figure.savefig(path, dpi=150)
@@ -68,6 +72,32 @@ def gains_figure(label, scores, path, shown, labels, colors, title, x_label, y_l
     axis.set_ylim(0, 102)
     axis.set_xlabel(x_label, color=MUTED, fontsize=9)
     axis.set_ylabel(y_label, color=MUTED, fontsize=9)
+    axis.set_title(title, loc="left", fontsize=10, color=TEXT)
+    figure.tight_layout()
+    figure.savefig(path, dpi=150)
+    plt.close(figure)
+
+
+def hits_figure(ranks, path, shown, labels, colors, title, longest: int = 8, marked: int = 3):
+    """Share of right answers found in the first k suggestions, for k from 1 to `longest`."""
+    lengths = np.arange(1, longest + 1)
+    figure, axis = plt.subplots(figsize=(6.2, 4.2))
+    _style(axis)
+    axis.grid(axis="y", color=GRID, linewidth=0.8)
+    lines = []
+    for name in shown:
+        hits = np.array([(np.asarray(ranks[name]) <= length).mean() * 100 for length in lengths])
+        (line,) = axis.plot(lengths, hits, color=colors.get(name, REFERENCE), linewidth=2, marker="o", markersize=5,
+                            markeredgecolor="white")
+        lines.append((hits[marked - 1], name, line))
+    lines.sort(key=lambda item: -item[0])
+    axis.legend([line for _, _, line in lines],
+                [f"{labels[name]}: {hit:.0f}% with {marked} suggestions" for hit, name, _ in lines],
+                loc="lower right", frameon=False, fontsize=8.5, labelcolor=TEXT)
+    axis.set_xticks(lengths)
+    axis.set_ylim(0, 102)
+    axis.set_xlabel("Suggestions shown", color=MUTED, fontsize=9)
+    axis.set_ylabel("Hidden add-on among them (%)", color=MUTED, fontsize=9)
     axis.set_title(title, loc="left", fontsize=10, color=TEXT)
     figure.tight_layout()
     figure.savefig(path, dpi=150)

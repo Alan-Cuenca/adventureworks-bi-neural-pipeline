@@ -42,3 +42,10 @@ jobs:
         run: |
           python -m src.pipelines.stockout
           python -m src.visualization.stockout_figures
+      - name: Cart task on the sample
+        env:
+          DATA_SOURCE: sample
+          TF_CPP_MIN_LOG_LEVEL: "3"
+        run: |
+          python -m src.pipelines.cart --jobs 3
+          python -m src.visualization.cart_figures
