@@ -24,6 +24,9 @@ business question and a time-based evaluation. Done so far:
 - **Stockout**: will a product in stock run out within 7 days? An LSTM over 28 days of inventory movements,
   backtested on three quarters. It reaches 0.964 ROC AUC against 0.931 for the days-of-cover rule, and ties
   gradient boosting (0.967) and a dense network on window summaries (0.962). See [`docs/stockout.md`](docs/stockout.md).
+- **Cart**: which accessory or garment goes with this order? A network with item embeddings names a hidden add-on with
+  three suggestions 81% of the time, against 69% for "also bought together". Gradient boosting reaches 82%. See
+  [`docs/cart.md`](docs/cart.md).
 
 ## Run it
 

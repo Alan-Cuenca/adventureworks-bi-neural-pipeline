@@ -1,0 +1,593 @@
+{
+  "task": "Name the accessory or garment that was hidden from an online order",
+  "data_source": "full",
+  "examples": 40415,
+  "orders": 17338,
+  "items": 40,
+  "add_ons": 27,
+  "test_cutoffs": [
+    "2013-04-01",
+    "2013-07-01",
+    "2013-10-01"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "summary": {
+    "popularity": {
+      "valid_mrr": {
+        "mean": 0.32886379566709784,
+        "min": 0.3214633882118243,
+        "max": 0.33283990578115225
+      },
+      "valid_hit_3": {
+        "mean": 0.37113456019965363,
+        "min": 0.3644474948524365,
+        "max": 0.3748084584737971
+      },
+      "hit_1": {
+        "mean": 0.17644579755150905,
+        "min": 0.17156362962276392,
+        "max": 0.18185590969455512
+      },
+      "hit_3": {
+        "mean": 0.35408413918800924,
+        "min": 0.3327521069456553,
+        "max": 0.3657038512616202
+      },
+      "mrr": {
+        "mean": 0.32645383048560783,
+        "min": 0.32196513527954485,
+        "max": 0.3293845908179046
+      },
+      "mrr_seed_sd": 0.0
+    },
+    "also_bought": {
+      "valid_mrr": {
+        "mean": 0.5981395672145359,
+        "min": 0.5794663685564609,
+        "max": 0.6111972228512939
+      },
+      "valid_hit_3": {
+        "mean": 0.6919765219845612,
+        "min": 0.667124227865477,
+        "max": 0.7045454545454546
+      },
+      "hit_1": {
+        "mean": 0.43394189133043715,
+        "min": 0.4297896005190472,
+        "max": 0.43708499335989376
+      },
+      "hit_3": {
+        "mean": 0.6926302822960869,
+        "min": 0.6847815557492977,
+        "max": 0.6967281490406896
+      },
+      "mrr": {
+        "mean": 0.597632401821814,
+        "min": 0.5956086968756525,
+        "max": 0.6012661572305581
+      },
+      "mrr_seed_sd": 0.0
+    },
+    "logistic": {
+      "valid_mrr": {
+        "mean": 0.6784818600006258,
+        "min": 0.6359894735288824,
+        "max": 0.7032506371985084
+      },
+      "valid_hit_3": {
+        "mean": 0.7880249289919976,
+        "min": 0.7560054907343857,
+        "max": 0.8109102053325161
+      },
+      "hit_1": {
+        "mean": 0.541915895580726,
+        "min": 0.5158384190642256,
+        "max": 0.5680610889774237
+      },
+      "hit_3": {
+        "mean": 0.7968006684714427,
+        "min": 0.7789402305531338,
+        "max": 0.8180610889774237
+      },
+      "mrr": {
+        "mean": 0.6893954749165166,
+        "min": 0.6686091990224552,
+        "max": 0.7112786900687252
+      },
+      "mrr_seed_sd": 0.0
+    },
+    "boosting": {
+      "valid_mrr": {
+        "mean": 0.6946523186424959,
+        "min": 0.649331570244766,
+        "max": 0.7228145514814627
+      },
+      "valid_hit_3": {
+        "mean": 0.8024253295910149,
+        "min": 0.7522306108442004,
+        "max": 0.8317499233833895
+      },
+      "hit_1": {
+        "mean": 0.5638959108013467,
+        "min": 0.5282379153346896,
+        "max": 0.5985225763612217
+      },
+      "hit_3": {
+        "mean": 0.8192967404715077,
+        "min": 0.7956020536665698,
+        "max": 0.8463645418326693
+      },
+      "mrr": {
+        "mean": 0.7087170048972546,
+        "min": 0.6807155309230425,
+        "max": 0.7370593001946747
+      },
+      "mrr_seed_sd": 0.0
+    },
+    "network_cart": {
+      "valid_mrr": {
+        "mean": 0.6882882296582347,
+        "min": 0.6569080034794021,
+        "max": 0.7061840319297706
+      },
+      "valid_hit_3": {
+        "mean": 0.7998439125058079,
+        "min": 0.7663006177076185,
+        "max": 0.8214015151515152
+      },
+      "hit_1": {
+        "mean": 0.5410984718183914,
+        "min": 0.5310038001668366,
+        "max": 0.5524291722000885
+      },
+      "hit_3": {
+        "mean": 0.8091891736880945,
+        "min": 0.8034108814533321,
+        "max": 0.8203851261620185
+      },
+      "mrr": {
+        "mean": 0.6938881602140156,
+        "min": 0.6864006581818476,
+        "max": 0.7042548719762047
+      },
+      "mrr_seed_sd": 0.0003910850595773405
+    },
+    "network": {
+      "valid_mrr": {
+        "mean": 0.6860295102293515,
+        "min": 0.6366250423255614,
+        "max": 0.7159973408086954
+      },
+      "valid_hit_3": {
+        "mean": 0.7982103351035567,
+        "min": 0.7518874399450927,
+        "max": 0.8240882623352744
+      },
+      "hit_1": {
+        "mean": 0.5476207023645059,
+        "min": 0.5209080047789726,
+        "max": 0.5818669765382913
+      },
+      "hit_3": {
+        "mean": 0.8143893119630111,
+        "min": 0.7932125674061158,
+        "max": 0.8419101372288624
+      },
+      "mrr": {
+        "mean": 0.6988332360684216,
+        "min": 0.6769735063532294,
+        "max": 0.7262369414446317
+      },
+      "mrr_seed_sd": 0.0014092651120290961
+    }
+  },
+  "chosen_network": "network_cart",
+  "chosen_network_hit3_vs_others_last_quarter": {
+    "popularity": {
+      "difference": 0.45634130146082336,
+      "ci95": [
+        0.44780755305549824,
+        0.4649363832957596
+      ]
+    },
+    "also_bought": {
+      "difference": 0.12566401062417,
+      "ci95": [
+        0.11761141360205087,
+        0.13385082205406604
+      ]
+    },
+    "logistic": {
+      "difference": 0.00398406374501992,
+      "ci95": [
+        -0.001985855067279606,
+        0.009656776145553325
+      ]
+    },
+    "boosting": {
+      "difference": -0.024319389110225763,
+      "ci95": [
+        -0.029699678044331424,
+        -0.0188879980744037
+      ]
+    },
+    "network": {
+      "difference": -0.021912350597609563,
+      "ci95": [
+        -0.02690083250793774,
+        -0.016546619331733698
+      ]
+    }
+  },
+  "fits": [
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "popularity",
+      "seed": 0,
+      "valid_mrr": 0.3214633882118243,
+      "valid_hit_3": 0.3644474948524365
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "also_bought",
+      "seed": 0,
+      "valid_mrr": 0.5794663685564609,
+      "valid_hit_3": 0.667124227865477
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "logistic",
+      "seed": 0,
+      "valid_mrr": 0.6359894735288824,
+      "valid_hit_3": 0.7560054907343857
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "boosting",
+      "seed": 0,
+      "valid_mrr": 0.649331570244766,
+      "valid_hit_3": 0.7522306108442004,
+      "trees": 86
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "network_cart",
+      "seed": 0,
+      "valid_mrr": 0.6554803069639101,
+      "valid_hit_3": 0.7659574468085106,
+      "epochs_run": 116,
+      "best_epoch": 108,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "network",
+      "seed": 0,
+      "valid_mrr": 0.635625123178928,
+      "valid_hit_3": 0.7542896362388469,
+      "epochs_run": 46,
+      "best_epoch": 38,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "network_cart",
+      "seed": 1,
+      "valid_mrr": 0.658064337698048,
+      "valid_hit_3": 0.7649279341111874,
+      "epochs_run": 127,
+      "best_epoch": 119,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "network",
+      "seed": 1,
+      "valid_mrr": 0.6345770339714619,
+      "valid_hit_3": 0.7518874399450927,
+      "epochs_run": 40,
+      "best_epoch": 32,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "network_cart",
+      "seed": 2,
+      "valid_mrr": 0.6571793657762484,
+      "valid_hit_3": 0.7680164722031572,
+      "epochs_run": 123,
+      "best_epoch": 115,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-04-01",
+      "model": "network",
+      "seed": 2,
+      "valid_mrr": 0.6396729698262943,
+      "valid_hit_3": 0.7494852436513384,
+      "epochs_run": 49,
+      "best_epoch": 41,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "popularity",
+      "seed": 0,
+      "valid_mrr": 0.33283990578115225,
+      "valid_hit_3": 0.37414772727272727
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "also_bought",
+      "seed": 0,
+      "valid_mrr": 0.6111972228512939,
+      "valid_hit_3": 0.7045454545454546
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "logistic",
+      "seed": 0,
+      "valid_mrr": 0.6962054692744867,
+      "valid_hit_3": 0.7971590909090909
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "boosting",
+      "seed": 0,
+      "valid_mrr": 0.711810834201259,
+      "valid_hit_3": 0.8232954545454545,
+      "trees": 136
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "network_cart",
+      "seed": 0,
+      "valid_mrr": 0.7048537451342849,
+      "valid_hit_3": 0.8196022727272727,
+      "epochs_run": 93,
+      "best_epoch": 85,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "network",
+      "seed": 0,
+      "valid_mrr": 0.7029128900613275,
+      "valid_hit_3": 0.8204545454545454,
+      "epochs_run": 52,
+      "best_epoch": 44,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "network_cart",
+      "seed": 1,
+      "valid_mrr": 0.7061305566277158,
+      "valid_hit_3": 0.8210227272727273,
+      "epochs_run": 91,
+      "best_epoch": 83,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "network",
+      "seed": 1,
+      "valid_mrr": 0.7045576054311848,
+      "valid_hit_3": 0.8125,
+      "epochs_run": 50,
+      "best_epoch": 42,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "network_cart",
+      "seed": 2,
+      "valid_mrr": 0.7075677940273111,
+      "valid_hit_3": 0.8235795454545455,
+      "epochs_run": 124,
+      "best_epoch": 116,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-07-01",
+      "model": "network",
+      "seed": 2,
+      "valid_mrr": 0.7089279471688813,
+      "valid_hit_3": 0.8230113636363636,
+      "epochs_run": 45,
+      "best_epoch": 37,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "popularity",
+      "seed": 0,
+      "valid_mrr": 0.332288093008317,
+      "valid_hit_3": 0.3748084584737971
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "also_bought",
+      "seed": 0,
+      "valid_mrr": 0.6037551102358529,
+      "valid_hit_3": 0.704259883542752
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "logistic",
+      "seed": 0,
+      "valid_mrr": 0.7032506371985084,
+      "valid_hit_3": 0.8109102053325161
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "boosting",
+      "seed": 0,
+      "valid_mrr": 0.7228145514814627,
+      "valid_hit_3": 0.8317499233833895,
+      "trees": 196
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network_cart",
+      "seed": 0,
+      "valid_mrr": 0.7034848834381473,
+      "valid_hit_3": 0.8152007355194606,
+      "epochs_run": 102,
+      "best_epoch": 94,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network",
+      "seed": 0,
+      "valid_mrr": 0.7150676866176073,
+      "valid_hit_3": 0.8286852589641435,
+      "epochs_run": 56,
+      "best_epoch": 48,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network_cart",
+      "seed": 1,
+      "valid_mrr": 0.7014722696405468,
+      "valid_hit_3": 0.8081520073551947,
+      "epochs_run": 87,
+      "best_epoch": 79,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network",
+      "seed": 1,
+      "valid_mrr": 0.7176477923497204,
+      "valid_hit_3": 0.8247011952191236,
+      "epochs_run": 53,
+      "best_epoch": 45,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network_cart",
+      "seed": 2,
+      "valid_mrr": 0.7003608076178995,
+      "valid_hit_3": 0.8121360711002146,
+      "epochs_run": 109,
+      "best_epoch": 101,
+      "hit_epoch_cap": false
+    },
+    {
+      "test_cutoff": "2013-10-01",
+      "model": "network",
+      "seed": 2,
+      "valid_mrr": 0.7152765434587585,
+      "valid_hit_3": 0.818878332822556,
+      "epochs_run": 44,
+      "best_epoch": 36,
+      "hit_epoch_cap": false
+    }
+  ],
+  "final_model": {
+    "task": "cart",
+    "model": "network_cart",
+    "items": [
+      "All-Purpose Bike Stand",
+      "Bike Wash",
+      "Classic Vest",
+      "Cycling Cap",
+      "Fender Set - Mountain",
+      "HL Mountain Tire",
+      "HL Road Tire",
+      "Half-Finger Gloves",
+      "Hitch Rack - 4-Bike",
+      "Hydration Pack",
+      "LL Mountain Tire",
+      "LL Road Tire",
+      "Long-Sleeve Logo Jersey",
+      "ML Mountain Tire",
+      "ML Road Tire",
+      "Mountain Bottle Cage",
+      "Mountain Tire Tube",
+      "Mountain-100",
+      "Mountain-200",
+      "Mountain-400-W",
+      "Mountain-500",
+      "Patch kit",
+      "Racing Socks",
+      "Road Bottle Cage",
+      "Road Tire Tube",
+      "Road-150",
+      "Road-250",
+      "Road-350-W",
+      "Road-550-W",
+      "Road-650",
+      "Road-750",
+      "Short-Sleeve Classic Jersey",
+      "Sport-100",
+      "Touring Tire",
+      "Touring Tire Tube",
+      "Touring-1000",
+      "Touring-2000",
+      "Touring-3000",
+      "Water Bottle",
+      "Women's Mountain Shorts"
+    ],
+    "add_ons": [
+      "All-Purpose Bike Stand",
+      "Bike Wash",
+      "Classic Vest",
+      "Cycling Cap",
+      "Fender Set - Mountain",
+      "HL Mountain Tire",
+      "HL Road Tire",
+      "Half-Finger Gloves",
+      "Hitch Rack - 4-Bike",
+      "Hydration Pack",
+      "LL Mountain Tire",
+      "LL Road Tire",
+      "Long-Sleeve Logo Jersey",
+      "ML Mountain Tire",
+      "ML Road Tire",
+      "Mountain Bottle Cage",
+      "Mountain Tire Tube",
+      "Patch kit",
+      "Racing Socks",
+      "Road Bottle Cage",
+      "Road Tire Tube",
+      "Short-Sleeve Classic Jersey",
+      "Sport-100",
+      "Touring Tire",
+      "Touring Tire Tube",
+      "Water Bottle",
+      "Women's Mountain Shorts"
+    ],
+    "item_ids": "0 is padding, 1 is nothing, item k of `items` is k + 2",
+    "profile": [
+      "age_years",
+      "yearly_income",
+      "total_children",
+      "children_at_home",
+      "cars_owned",
+      "gender",
+      "marital_status",
+      "education",
+      "occupation",
+      "house_owner",
+      "commute_distance",
+      "country"
+    ],
+    "training_days": [
+      "2012-12-28",
+      "2013-12-31"
+    ],
+    "rows": 40415,
+    "epochs_run": 103,
+    "best_epoch": 95,
+    "hit_epoch_cap": false
+  }
+}

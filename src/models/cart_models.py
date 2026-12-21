@@ -74,11 +74,11 @@ def build_network(name: str, items: int, add_ons: int, profile: int, seed: int):
                                              keras.layers.Dense(16, activation="relu")(person)])
     hidden = keras.layers.Dropout(0.2)(keras.layers.Dense(64, activation="relu")(joined))
     model = keras.Model(inputs, keras.layers.Dense(add_ons, activation="softmax")(hidden))
-    model.compile(optimizer=keras.optimizers.Adam(1e-3), loss="sparse_categorical_crossentropy")
+    model.compile(optimizer=keras.optimizers.Adam(3e-3), loss="sparse_categorical_crossentropy")
     return model
 
 
-def fit_network(name, fit: Examples, valid: Examples, encoder, seed: int, max_epochs: int = 200, patience: int = 8):
+def fit_network(name, fit: Examples, valid: Examples, encoder, seed: int, max_epochs: int = 500, patience: int = 8):
     import keras
 
     x_fit, x_valid = network_inputs(name, fit, encoder), network_inputs(name, valid, encoder)
@@ -132,7 +132,7 @@ def _boosting(trees: int, seed: int, **options):
 
 
 def fit_and_score(name: str, fit: Examples, valid: Examples, full: Examples, test: Examples, seed: int,
-                  max_epochs: int = 200, max_trees: int = 300):
+                  max_epochs: int = 500, max_trees: int = 300):
     """Stage 1 on `fit` measured on `valid`, stage 2 on `full` scored on `test`."""
     size, details = len(fit.add_ons), {}
     if name == "popularity":

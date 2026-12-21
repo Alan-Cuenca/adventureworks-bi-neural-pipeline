@@ -10,11 +10,14 @@ order before T and scored on the quarter.
 """
 import argparse
 import json
+import os
 import time
 
 import joblib
 import numpy as np
 import pandas as pd
+
+os.environ.setdefault("TF_NUM_INTRAOP_THREADS", "4")  # small layers: more threads only get in each other's way
 
 from src.config import DATA_SOURCE, EXTRACTS_DIR, OUTPUT_DIR
 from src.data.extract import read_extract
@@ -32,7 +35,7 @@ TEST_STARTS = pd.to_datetime(["2013-04-01", "2013-07-01", "2013-10-01"])
 VALID_DAYS = 28
 ONE_DAY = pd.Timedelta(days=1)
 SEEDS = (0,) if IS_SAMPLE else (0, 1, 2)
-MAX_EPOCHS = 20 if IS_SAMPLE else 200
+MAX_EPOCHS = 20 if IS_SAMPLE else 500
 MAX_TREES = 20 if IS_SAMPLE else 300
 METRICS = ("valid_mrr", "valid_hit_3", "hit_1", "hit_3", "mrr")
 TASK_DIR = OUTPUT_DIR / "cart"
