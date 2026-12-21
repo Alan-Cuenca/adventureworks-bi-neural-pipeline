@@ -1,0 +1,365 @@
+{
+  "inputs": {
+    "every input": {
+      "2013-08-01": 0.7676264673080727,
+      "2013-09-01": 0.8004336553998019,
+      "2013-10-01": 0.8159376802795206
+    },
+    "without gender, marital status and age": {
+      "2013-08-01": 0.7732063077690862,
+      "2013-09-01": 0.8028014588781569,
+      "2013-10-01": 0.8219921247806581
+    },
+    "orders only, no profile": {
+      "2013-08-01": 0.7121519098475132,
+      "2013-09-01": 0.7444829007771686,
+      "2013-10-01": 0.7651520266381621
+    }
+  },
+  "contacted_share": 0.2,
+  "cutoff": "2013-10-01",
+  "groups": {
+    "every input": {
+      "gender": {
+        "F": {
+          "customers": 7236,
+          "ordered": 0.18463239358761746,
+          "mean_probability": 0.15365244448184967,
+          "contacted": 0.20107794361525705,
+          "buyers_reached": 0.5254491017964071,
+          "roc_auc": 0.8194560032477419
+        },
+        "M": {
+          "customers": 7333,
+          "ordered": 0.17128051275057957,
+          "mean_probability": 0.15178324282169342,
+          "contacted": 0.198963589254057,
+          "buyers_reached": 0.535828025477707,
+          "roc_auc": 0.8263717404770414
+        }
+      },
+      "marital_status": {
+        "M": {
+          "customers": 7896,
+          "ordered": 0.17983789260385005,
+          "mean_probability": 0.15932992100715637,
+          "contacted": 0.21365248226950354,
+          "buyers_reached": 0.5345070422535211,
+          "roc_auc": 0.8099375592654133
+        },
+        "S": {
+          "customers": 6673,
+          "ordered": 0.17563314850891654,
+          "mean_probability": 0.14488032460212708,
+          "contacted": 0.1838753184474749,
+          "buyers_reached": 0.5255972696245734,
+          "roc_auc": 0.8381367830732608
+        }
+      },
+      "age": {
+        "under 45": {
+          "customers": 8596,
+          "ordered": 0.18334108887854816,
+          "mean_probability": 0.1583026796579361,
+          "contacted": 0.20823638901814798,
+          "buyers_reached": 0.5336294416243654,
+          "roc_auc": 0.8217984872807207
+        },
+        "45 to 59": {
+          "customers": 4336,
+          "ordered": 0.17804428044280443,
+          "mean_probability": 0.14807426929473877,
+          "contacted": 0.19764760147601476,
+          "buyers_reached": 0.5168393782383419,
+          "roc_auc": 0.819204567261562
+        },
+        "60 or more": {
+          "customers": 1637,
+          "ordered": 0.14905314599877825,
+          "mean_probability": 0.13563577830791473,
+          "contacted": 0.16310323762981063,
+          "buyers_reached": 0.5532786885245902,
+          "roc_auc": 0.8356477940051545
+        }
+      },
+      "country": {
+        "Australia": {
+          "customers": 3238,
+          "ordered": 0.31099444101297097,
+          "mean_probability": 0.23024190962314606,
+          "contacted": 0.4119827053736875,
+          "buyers_reached": 0.6146971201588878,
+          "roc_auc": 0.6824656806211293
+        },
+        "Canada": {
+          "customers": 1306,
+          "ordered": 0.27029096477794795,
+          "mean_probability": 0.26658183336257935,
+          "contacted": 0.39203675344563554,
+          "buyers_reached": 0.5864022662889519,
+          "roc_auc": 0.6948060248090865
+        },
+        "France": {
+          "customers": 1379,
+          "ordered": 0.1319796954314721,
+          "mean_probability": 0.126108318567276,
+          "contacted": 0.13923132704858593,
+          "buyers_reached": 0.5274725274725275,
+          "roc_auc": 0.9146768018948471
+        },
+        "Germany": {
+          "customers": 1355,
+          "ordered": 0.16309963099630997,
+          "mean_probability": 0.142815962433815,
+          "contacted": 0.19335793357933578,
+          "buyers_reached": 0.6515837104072398,
+          "roc_auc": 0.8941599431795509
+        },
+        "United Kingdom": {
+          "customers": 1548,
+          "ordered": 0.22609819121447028,
+          "mean_probability": 0.1814001500606537,
+          "contacted": 0.23449612403100775,
+          "buyers_reached": 0.4857142857142857,
+          "roc_auc": 0.7239804435964703
+        },
+        "United States": {
+          "customers": 5743,
+          "ordered": 0.08340588542573568,
+          "mean_probability": 0.08409368991851807,
+          "contacted": 0.04370538046317256,
+          "buyers_reached": 0.29018789144050106,
+          "roc_auc": 0.8523000203057282
+        }
+      }
+    },
+    "without gender, marital status and age": {
+      "gender": {
+        "F": {
+          "customers": 7236,
+          "ordered": 0.18463239358761746,
+          "mean_probability": 0.1503109335899353,
+          "contacted": 0.20301271420674405,
+          "buyers_reached": 0.5359281437125748,
+          "roc_auc": 0.8281618542575866
+        },
+        "M": {
+          "customers": 7333,
+          "ordered": 0.17128051275057957,
+          "mean_probability": 0.14818952977657318,
+          "contacted": 0.197054411564162,
+          "buyers_reached": 0.5318471337579618,
+          "roc_auc": 0.8317717215060649
+        }
+      },
+      "marital_status": {
+        "M": {
+          "customers": 7896,
+          "ordered": 0.17983789260385005,
+          "mean_probability": 0.15210211277008057,
+          "contacted": 0.20542046605876393,
+          "buyers_reached": 0.5380281690140845,
+          "roc_auc": 0.8206182741911631
+        },
+        "S": {
+          "customers": 6673,
+          "ordered": 0.17563314850891654,
+          "mean_probability": 0.14586025476455688,
+          "contacted": 0.19361606473849843,
+          "buyers_reached": 0.5290102389078498,
+          "roc_auc": 0.8408322284561353
+        }
+      },
+      "age": {
+        "under 45": {
+          "customers": 8596,
+          "ordered": 0.18334108887854816,
+          "mean_probability": 0.15402252972126007,
+          "contacted": 0.2055607259190321,
+          "buyers_reached": 0.5266497461928934,
+          "roc_auc": 0.8264618313158923
+        },
+        "45 to 59": {
+          "customers": 4336,
+          "ordered": 0.17804428044280443,
+          "mean_probability": 0.14558151364326477,
+          "contacted": 0.2011070110701107,
+          "buyers_reached": 0.5323834196891192,
+          "roc_auc": 0.8254748114419962
+        },
+        "60 or more": {
+          "customers": 1637,
+          "ordered": 0.14905314599877825,
+          "mean_probability": 0.133845254778862,
+          "contacted": 0.1679902260232132,
+          "buyers_reached": 0.5860655737704918,
+          "roc_auc": 0.8555246960799312
+        }
+      },
+      "country": {
+        "Australia": {
+          "customers": 3238,
+          "ordered": 0.31099444101297097,
+          "mean_probability": 0.2258259654045105,
+          "contacted": 0.3922174181593576,
+          "buyers_reached": 0.5908639523336644,
+          "roc_auc": 0.7017288661129156
+        },
+        "Canada": {
+          "customers": 1306,
+          "ordered": 0.27029096477794795,
+          "mean_probability": 0.26782265305519104,
+          "contacted": 0.4127105666156202,
+          "buyers_reached": 0.5977337110481586,
+          "roc_auc": 0.6883525708289613
+        },
+        "France": {
+          "customers": 1379,
+          "ordered": 0.1319796954314721,
+          "mean_probability": 0.11627582460641861,
+          "contacted": 0.14793328498912256,
+          "buyers_reached": 0.6043956043956044,
+          "roc_auc": 0.9188585015652685
+        },
+        "Germany": {
+          "customers": 1355,
+          "ordered": 0.16309963099630997,
+          "mean_probability": 0.1284264326095581,
+          "contacted": 0.18523985239852397,
+          "buyers_reached": 0.6606334841628959,
+          "roc_auc": 0.8981301922478393
+        },
+        "United Kingdom": {
+          "customers": 1548,
+          "ordered": 0.22609819121447028,
+          "mean_probability": 0.18090705573558807,
+          "contacted": 0.25129198966408267,
+          "buyers_reached": 0.5228571428571429,
+          "roc_auc": 0.7476079179585023
+        },
+        "United States": {
+          "customers": 5743,
+          "ordered": 0.08340588542573568,
+          "mean_probability": 0.08339136838912964,
+          "contacted": 0.04544663068082883,
+          "buyers_reached": 0.29018789144050106,
+          "roc_auc": 0.8513093228674226
+        }
+      }
+    },
+    "orders only, no profile": {
+      "gender": {
+        "F": {
+          "customers": 7236,
+          "ordered": 0.18463239358761746,
+          "mean_probability": 0.1703007072210312,
+          "contacted": 0.20356550580431176,
+          "buyers_reached": 0.5988023952095808,
+          "roc_auc": 0.7625896934943671
+        },
+        "M": {
+          "customers": 7333,
+          "ordered": 0.17128051275057957,
+          "mean_probability": 0.16863131523132324,
+          "contacted": 0.196508932224192,
+          "buyers_reached": 0.5788216560509554,
+          "roc_auc": 0.7505993282597325
+        }
+      },
+      "marital_status": {
+        "M": {
+          "customers": 7896,
+          "ordered": 0.17983789260385005,
+          "mean_probability": 0.16745060682296753,
+          "contacted": 0.1945288753799392,
+          "buyers_reached": 0.5492957746478874,
+          "roc_auc": 0.7338813843530609
+        },
+        "S": {
+          "customers": 6673,
+          "ordered": 0.17563314850891654,
+          "mean_probability": 0.1718386709690094,
+          "contacted": 0.20650382136969878,
+          "buyers_reached": 0.6373720136518771,
+          "roc_auc": 0.7846764441835894
+        }
+      },
+      "age": {
+        "under 45": {
+          "customers": 8596,
+          "ordered": 0.18334108887854816,
+          "mean_probability": 0.1730024814605713,
+          "contacted": 0.21265704979060027,
+          "buyers_reached": 0.5932741116751269,
+          "roc_auc": 0.752721195424241
+        },
+        "45 to 59": {
+          "customers": 4336,
+          "ordered": 0.17804428044280443,
+          "mean_probability": 0.1675948053598404,
+          "contacted": 0.19626383763837638,
+          "buyers_reached": 0.5958549222797928,
+          "roc_auc": 0.7610325331612033
+        },
+        "60 or more": {
+          "customers": 1637,
+          "ordered": 0.14905314599877825,
+          "mean_probability": 0.15580271184444427,
+          "contacted": 0.14355528405620036,
+          "buyers_reached": 0.5409836065573771,
+          "roc_auc": 0.756628576135949
+        }
+      },
+      "country": {
+        "Australia": {
+          "customers": 3238,
+          "ordered": 0.31099444101297097,
+          "mean_probability": 0.18877071142196655,
+          "contacted": 0.24830142063001853,
+          "buyers_reached": 0.5571002979145978,
+          "roc_auc": 0.6990486139827127
+        },
+        "Canada": {
+          "customers": 1306,
+          "ordered": 0.27029096477794795,
+          "mean_probability": 0.21600528061389923,
+          "contacted": 0.37442572741194485,
+          "buyers_reached": 0.5637393767705382,
+          "roc_auc": 0.6517929068485089
+        },
+        "France": {
+          "customers": 1379,
+          "ordered": 0.1319796954314721,
+          "mean_probability": 0.16009598970413208,
+          "contacted": 0.1899927483683829,
+          "buyers_reached": 0.7307692307692307,
+          "roc_auc": 0.8969126111983254
+        },
+        "Germany": {
+          "customers": 1355,
+          "ordered": 0.16309963099630997,
+          "mean_probability": 0.15472941100597382,
+          "contacted": 0.15424354243542435,
+          "buyers_reached": 0.7239819004524887,
+          "roc_auc": 0.9031179423336286
+        },
+        "United Kingdom": {
+          "customers": 1548,
+          "ordered": 0.22609819121447028,
+          "mean_probability": 0.1631459891796112,
+          "contacted": 0.17635658914728683,
+          "buyers_reached": 0.3914285714285714,
+          "roc_auc": 0.6685416169806822
+        },
+        "United States": {
+          "customers": 5743,
+          "ordered": 0.08340588542573568,
+          "mean_probability": 0.1554146409034729,
+          "contacted": 0.15270764408845552,
+          "buyers_reached": 0.7035490605427975,
+          "roc_auc": 0.7939436579500099
+        }
+      }
+    }
+  }
+}
