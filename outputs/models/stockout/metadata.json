@@ -1,0 +1,45 @@
+{
+  "task": "stockout",
+  "model": "lstm",
+  "window_days": 28,
+  "horizon_days": 7,
+  "step_features": [
+    "units_in",
+    "units_out",
+    "balance",
+    "online_units",
+    "reseller_units",
+    "stocked_out",
+    "days_to_month_end"
+  ],
+  "features": [
+    "balance",
+    "out_mean_7",
+    "out_mean_28",
+    "out_max_28",
+    "out_std_28",
+    "in_mean_28",
+    "reseller_share_28",
+    "stockout_days_28",
+    "days_since_stockout",
+    "cover_days",
+    "days_to_month_end",
+    "month_end_ahead",
+    "list_price",
+    "safety_stock",
+    "reorder_point",
+    "category"
+  ],
+  "training_days": [
+    "2011-03-01",
+    "2014-01-21"
+  ],
+  "validation_days": [
+    "2013-10-23",
+    "2014-01-21"
+  ],
+  "rows": 107144,
+  "epochs_run": 18,
+  "best_epoch": 10,
+  "hit_epoch_cap": false
+}

@@ -1,0 +1,37 @@
+{
+  "customers": {
+    "file": "customers.csv.gz",
+    "rows": 1169,
+    "sha256": "9c2018038d3bcb0d1822bcb903756118432717510b98938740f4682f746ec5bc"
+  },
+  "internet_sales": {
+    "file": "internet_sales.csv.gz",
+    "rows": 2498,
+    "sha256": "2aea94047721b966ff93ee1f3b81c4fef527d22e3dfe16caeb7a8bce64a349be"
+  },
+  "inventory_daily": {
+    "file": "inventory_daily.csv.gz",
+    "rows": 25620,
+    "sha256": "c347dbe33701eccf125d21b59641f20b84c1a7a8e8476d1ff0bef69ae69c81bf"
+  },
+  "products": {
+    "file": "products.csv.gz",
+    "rows": 162,
+    "sha256": "14c194d83ce06c826305ff7f328e8f71f135b92a719eb73d22d9fbd2dee7d16a"
+  },
+  "reseller_sales": {
+    "file": "reseller_sales.csv.gz",
+    "rows": 4039,
+    "sha256": "8d2cfa00cfd0d713b3090d95009cc40a45d8b2cb148fdff2fdebb39b559e64be"
+  },
+  "resellers": {
+    "file": "resellers.csv.gz",
+    "rows": 403,
+    "sha256": "5c2349c323675ad76d3279db5a9db5adb53889d47234bc3cbc2431c15784159b"
+  },
+  "sales_quota": {
+    "file": "sales_quota.csv.gz",
+    "rows": 163,
+    "sha256": "abe809be78b2fc7b738dafb5a2871e031776518103e45084902d613b55c502ab"
+  }
+}

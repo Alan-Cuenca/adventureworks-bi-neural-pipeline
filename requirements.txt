@@ -5,9 +5,8 @@ matplotlib==3.11.2
 numpy==2.5.5
 pandas==3.1.2
 python-dotenv==1.2.4
-# The saved preprocessors must be read with the version that wrote them
+# The saved encoders must be read with the version that wrote them
 scikit-learn==1.10.0
-seaborn==0.13.2
 streamlit==1.68.0
 tensorflow==2.22.0; platform_system != "Linux"
 tensorflow-cpu==2.22.0; platform_system == "Linux"

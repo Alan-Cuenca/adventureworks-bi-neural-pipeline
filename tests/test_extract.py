@@ -1,6 +1,6 @@
 import pytest
 
-from src.data.extract_interacciones import build_connection_string
+from src.data.connection import build_connection_string
 
 DRIVER = "ODBC Driver 18 for SQL Server"
 

@@ -20,7 +20,11 @@ jobs:
           cache: pip
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
+      - name: Validate the extracts
+        run: |
+          python -m src.data.validate
+          python -m src.data.validate --sample
       - name: Tests
         run: pytest -q
-      - name: Whole pipeline on the sample
+      - name: The three tasks on the sample
         run: python main.py --sample
